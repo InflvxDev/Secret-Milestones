@@ -1,0 +1,1453 @@
+{
+  "criteria": {
+    "any": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "arrow": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/arrow",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "bad_respawn_point": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/bad_respawn_point",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cactus": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/cactus",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "campfire": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/campfire",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cramming": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/cramming",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "drown": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/drown",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ender_pearl": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/ender_pearl",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "explosion": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/explosion",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "fall": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/fall",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "falling_anvil": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/falling_anvil",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "falling_stalactite": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/falling_stalactite",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "fireball": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/fireball",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "fireworks": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/fireworks",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "fly_into_wall": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/fly_into_wall",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "freeze": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/freeze",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "hot_floor": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/hot_floor",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "in_fire": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/in_fire",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "in_wall": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/in_wall",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "indirect_magic": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/indirect_magic",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lava": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/lava",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lightning_bolt": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/lightning_bolt",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "magic": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/magic",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mob_attack": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/mob_attack",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mob_attack_no_aggro": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/mob_attack_no_aggro",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "mob_projectile": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/mob_projectile",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "on_fire": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/on_fire",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "out_of_world": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/out_of_world",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "player_explosion": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/player_explosion",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sonic_boom": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/sonic_boom",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "spear": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/spear",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "spit": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/spit",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "stalagmite": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/stalagmite",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "starve": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/starve",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sting": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/sting",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sulfur_cube_hot": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/sulfur_cube_hot",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sweet_berry_bush": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/sweet_berry_bush",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "thorns": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/thorns",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "thrown": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/thrown",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trident": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/trident",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "unattributed_fireball": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/unattributed_fireball",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "wind_charge": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/wind_charge",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "wither": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/wither",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "wither_skull": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:type_specific/player": {
+              "stats": [
+                {
+                  "type": "minecraft:custom",
+                  "stat": "minecraft:time_since_death",
+                  "value": {
+                    "max": 0
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#secret_milestones:death/wither_skull",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "any",
+      "arrow",
+      "bad_respawn_point",
+      "cactus",
+      "campfire",
+      "cramming",
+      "drown",
+      "ender_pearl",
+      "explosion",
+      "fall",
+      "falling_anvil",
+      "falling_stalactite",
+      "fireball",
+      "fireworks",
+      "fly_into_wall",
+      "freeze",
+      "hot_floor",
+      "in_fire",
+      "in_wall",
+      "indirect_magic",
+      "lava",
+      "lightning_bolt",
+      "magic",
+      "mob_attack",
+      "mob_attack_no_aggro",
+      "mob_projectile",
+      "on_fire",
+      "out_of_world",
+      "player_explosion",
+      "sonic_boom",
+      "spear",
+      "spit",
+      "stalagmite",
+      "starve",
+      "sting",
+      "sulfur_cube_hot",
+      "sweet_berry_bush",
+      "thorns",
+      "thrown",
+      "trident",
+      "unattributed_fireball",
+      "wind_charge",
+      "wither",
+      "wither_skull"
+    ]
+  ],
+  "rewards": {
+    "function": "secret_milestones:milestone/death_all/on_death"
+  }
+}

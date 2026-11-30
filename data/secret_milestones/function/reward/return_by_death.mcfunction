@@ -1,0 +1,3 @@
+# Recompensa del hito 2. Si la cambias, cambia también item/return_by_death/hand y su item en milestone/registry.
+# Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere. custom_data es lo que reconoce item/return_by_death.
+give @s minecraft:recovery_compass[minecraft:custom_name={text:"Return by Death",color:"#9B59D0",italic:false},minecraft:lore=[{text:"Suéltala (Q): vuelves a donde moriste",color:"gray",italic:false},{text:"Una vez por muerte. No se pierde al morir.",color:"gray",italic:false}],minecraft:max_stack_size=1,minecraft:enchantment_glint_override=true,minecraft:custom_data={secret_milestones:"return_by_death"}] 1

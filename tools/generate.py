@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Secret-Milestones - genera lo repetitivo de los hitos 2, 3, 5, 6, 8, 9, 11, 12, 13 y 14.
+"""Secret-Milestones - genera lo repetitivo de los hitos 2, 3, 4, 6, 7, 9, 10, 12, 13, 14 y 15.
 
-Hito 2 (Españita Chaos Bow): advancement/bow_kill.json y gen/bow_*.
-Hito 8 (Debris Finder): advancement/debris_place.json, gen/debris_* y gen/radar.
-Hito 6 (RedKeyStone): gen/red_* (lista de componentes y qué gira la llave).
-Hito 5 (Woodozer): gen/log_*, gen/fell_start y gen/fell/ (tipos de tronco y la tala).
-Hito 14 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
-Hito 3 (Terra Magnet): gen/soil_* y tags/item/soil.json (bloques blandos y lo que atrae).
-Hito 11 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada dirección).
-Hito 13 (Aegis Heart): advancement/hurt_*, gen/hurt_* y tags/entity_type/ (tramos de daño y atacantes).
-Hito 9 (Thorfinn Harvest): gen/harvest_*, tags/block/harvest_* y tags/item/harvest_* (cultivos, metas y la cadena).
-Hito 12 (Eternal Feast): gen/feast_* (lista de comidas y el ítem, que se vuelve a llenar al comerlo).
+Hito 2 (Return by Death): advancement/death.json, gen/death_* y tags/damage_type/death/ (formas de morir).
+Hito 3 (Españita Chaos Bow): advancement/bow_kill.json y gen/bow_*.
+Hito 9 (Debris Finder): advancement/debris_place.json, gen/debris_* y gen/radar.
+Hito 7 (RedKeyStone): gen/red_* (lista de componentes y qué gira la llave).
+Hito 6 (Woodozer): gen/log_*, gen/fell_start y gen/fell/ (tipos de tronco y la tala).
+Hito 15 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
+Hito 4 (Terra Magnet): gen/soil_* y tags/item/soil.json (bloques blandos y lo que atrae).
+Hito 12 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada dirección).
+Hito 14 (Aegis Heart): advancement/hurt_*, gen/hurt_* y tags/entity_type/ (tramos de daño y atacantes).
+Hito 10 (Thorfinn Harvest): gen/harvest_*, tags/block/harvest_* y tags/item/harvest_* (cultivos, metas y la cadena).
+Hito 13 (Eternal Feast): gen/feast_* (lista de comidas y el ítem, que se vuelve a llenar al comerlo).
 Uso: python tools/generate.py
 
 Casos especiales:
@@ -129,7 +130,7 @@ def generate(folder, mobs):
     )
 
 
-# --- Hito 8: posición exacta del debris colocado
+# --- Hito 9: posición exacta del debris colocado
 # placed_block evalúa con origen en el centro del bloque, así que la distancia al
 # jugador en cada eje dice en qué franja [k, k+1) está. Quedan 8 bloques posibles
 # (+ o - en cada eje) y debris_candidates prueba cuál es.
@@ -221,7 +222,7 @@ def generate_debris():
     print(f"radar: {len(cells)} bloques")
 
 
-# --- Hito 6: craftear 1000 de cada componente de redstone, y la llave RedKeyStone
+# --- Hito 7: craftear 1000 de cada componente de redstone, y la llave RedKeyStone
 # Sin el bloque de redstone: se craftea y descraftea en bucle con solo 9 de redstone.
 # El crafter (bloque) no suma: no hay jugador que craftee.
 RED_ITEMS = """
@@ -307,7 +308,7 @@ def generate_redstone():
     print(f"redstone: {len(RED_ITEMS)} componentes, {len(ROTATE)} bloques que gira la llave")
 
 
-# --- Hito 5: talar 100.000 troncos, y el Woodozer que tala el árbol entero
+# --- Hito 6: talar 100.000 troncos, y el Woodozer que tala el árbol entero
 # Solo troncos y tallos de árbol: la madera (6 caras) y los pelados no salen en árboles naturales.
 LOGS = """
 oak_log spruce_log birch_log jungle_log acacia_log dark_oak_log mangrove_log
@@ -389,7 +390,7 @@ def generate_logs():
     print(f"troncos: {len(LOGS)} tipos")
 
 
-# --- Hito 14: minar en las cuevas profundas, y la DeepMine Crown
+# --- Hito 15: minar en las cuevas profundas, y la DeepMine Crown
 # (bloque, meta, nombre en el panel, cómo se protege)
 # Metas según cuánto sale de cada uno por chunk en deepslate (datos de 26.4): diamante ~29,
 # hierro ~28 más las vetas, oro ~26, redstone ~41, lapislázuli ~17, cobre ~8 (casi todo está sobre Y=0).
@@ -467,7 +468,7 @@ def generate_deep():
     print(f"cuevas profundas: {len(DEEP)} bloques")
 
 
-# --- Hito 3: excavar 250.000 bloques blandos, y la Terra Magnet que atrae lo que excava
+# --- Hito 4: excavar 250.000 bloques blandos, y la Terra Magnet que atrae lo que excava
 SOIL = """
 dirt grass_block coarse_dirt podzol mycelium rooted_dirt dirt_path sand red_sand gravel clay
 snow snow_block soul_sand soul_soil mud muddy_mangrove_roots
@@ -514,7 +515,7 @@ def generate_soil():
     print(f"bloques blandos: {len(SOIL)} tipos")
 
 
-# Hito 11 (Dash Shadow): el empuje del dash. item/dash_shadow/try deja en sm.dgo la dirección
+# Hito 12 (Dash Shadow): el empuje del dash. item/dash_shadow/try deja en sm.dgo la dirección
 # (código (f+1)*3 + s + 2: f adelante +1 / atrás -1, s izquierda +1 / derecha -1) y en sm.dpb
 # el tramo de la cámara (pitch de -90 a 90 de a DASH_STEP grados). Para cada par hay una entrada
 # del encantamiento con el vector ya calculado en coordenadas locales (como ^ ^ ^: x izquierda,
@@ -577,7 +578,7 @@ def generate_dash():
     print(f"dash: {len(entries)} direcciones")
 
 
-# Hito 13 (Aegis Heart): daño recibido antes de la armadura (damage.dealt de entity_hurt_player).
+# Hito 14 (Aegis Heart): daño recibido antes de la armadura (damage.dealt de entity_hurt_player).
 # Ninguna estadística guarda ese daño, así que cada tipo tiene un advancement con un criterio por
 # tramo de daño, y gen/hurt_<k> suma el valor del tramo que se cumplió. Todo va en décimas de vida
 # (1 corazón = 20). Tramos: de 0,5 en 0,5 hasta 40 de vida (exacto para el daño vanilla, que va
@@ -637,7 +638,7 @@ def generate_hurt():
     print(f"daño: {len(HURT)} tipos, {len(buckets)} tramos, {len(values)} atacantes")
 
 
-# Hito 9 (Thorfinn Harvest): cosechar cultivos maduros, y la cadena del boomerang.
+# Hito 10 (Thorfinn Harvest): cosechar cultivos maduros, y la cadena del boomerang.
 # Cultivos: (bloque, producto, mínimo de producto si está maduro, edad madura, semilla, meta, nombre).
 # Para saber si estaba maduro se mira lo que soltó en ese tick: el trigo y la remolacha solo sueltan su
 # producto maduros; la zanahoria, la papa y la verruga sueltan 1 verdes y 2 o más maduras.
@@ -758,7 +759,7 @@ def generate_harvest():
     print(f"cosecha: {len(CROPS)} cultivos y {len(FRUITS)} frutos")
 
 
-# --- Hito 12: comer 500 de cada comida, y el Eternal Feast que no se acaba
+# --- Hito 13: comer 500 de cada comida, y el Eternal Feast que no se acaba
 # Cuenta minecraft.used (se suma al terminar de comer). La torta no es un ítem que se use: va por la
 # estadística eat_cake_slice (cada porción). Sin la manzana de oro encantada: no se craftea, solo sale
 # en cofres, y 500 sería casi imposible.
@@ -864,6 +865,76 @@ def generate_food():
     print(f"banquete: {len(keys)} comidas")
 
 
+# --- Hito 2: morir de todas las formas posibles en survival, y el Return by Death
+# Una forma = un tipo de daño (damage_type) que da el golpe final. El predicate de daño solo mira tags,
+# así que cada tipo tiene su propio tag en tags/damage_type/death/. El advancement death salta con el
+# golpe que mata (entity_hurt_player llega después de morir, con time_since_death en 0).
+# Revisado en el código de 26.4. No entran porque en survival no matan a un jugador, o no sin PvP:
+#   dry_out         solo a los mobs de agua fuera del agua
+#   falling_block   solo dañan al caer el yunque y la estalactita, y tienen su propio tipo
+#   dragon_breath   no lo usa nada: el aliento del dragón hace indirect_magic
+#   generic         solo /damage y entidades que no son jugadores
+#   generic_kill    /kill
+#   outside_border  el borde del mundo no se puede cruzar
+#   player_attack   PvP
+#   mace_smash      solo el mazo de un jugador (PvP)
+DEATHS = """
+arrow bad_respawn_point cactus campfire cramming drown ender_pearl explosion fall falling_anvil
+falling_stalactite fireball fireworks fly_into_wall freeze hot_floor in_fire in_wall indirect_magic lava
+lightning_bolt magic mob_attack mob_attack_no_aggro mob_projectile on_fire out_of_world player_explosion
+sonic_boom spear spit stalagmite starve sting sulfur_cube_hot sweet_berry_bush thorns thrown trident
+unattributed_fireball wind_charge wither wither_skull
+""".split()
+# El hambre solo mata en Difícil (en Normal deja medio corazón): fuera de Difícil no se pide
+DEATH_HARD = "starve"
+# Del golpe que mata: time_since_death vuelve a 0 al morir, y vivo vale 1 o más
+DEAD = {
+    "type": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {
+        "minecraft:type_specific/player": {
+            "stats": [{"type": "minecraft:custom", "stat": "minecraft:time_since_death", "value": {"max": 0}}]
+        }
+    },
+}
+
+
+def generate_death():
+    base = os.path.join("data", NS)
+    # "any": cualquier muerte (también /kill o el PvP), para el Return by Death
+    criteria = {"any": {"trigger": "minecraft:entity_hurt_player", "conditions": {"player": DEAD}}}
+    for k in DEATHS:
+        criteria[k] = {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "player": DEAD,
+                "damage": {"type": {"tags": [{"id": f"#{NS}:death/{k}", "expected": True}]}},
+            },
+        }
+        write(os.path.join(base, "tags", "damage_type", "death", f"{k}.json"),
+              json.dumps({"values": [f"minecraft:{k}"]}, indent=2) + "\n")
+    advancement = {
+        "criteria": criteria,
+        "requirements": [list(criteria)],
+        "rewards": {"function": f"{NS}:milestone/death_all/on_death"},
+    }
+    write(os.path.join(base, "advancement", "death.json"), json.dumps(advancement, indent=2) + "\n")
+    hits = [HEADER + "# De qué murió (el tipo de daño del golpe final)\n"]
+    for k in DEATHS:
+        hits.append(
+            f"execute if entity @s[advancements={{{NS}:death={{{k}=true}}}}] "
+            f'run function {NS}:milestone/death_all/hit {{k:"{k}"}}\n'
+        )
+    write(os.path.join(base, "function", "gen", "death_hits.mcfunction"), "".join(hits))
+    write(
+        os.path.join(base, "function", "gen", "death_goal.mcfunction"),
+        HEADER + f"# Formas de morir sin contar el hambre ({DEATH_HARD}, solo en Difícil), y con ella\n"
+        + f"scoreboard players set #death_goal sm.calc {len(DEATHS) - 1}\n"
+        + f"scoreboard players set #death_total sm.calc {len(DEATHS)}\n",
+    )
+    print(f"muertes: {len(DEATHS)} formas")
+
+
 # --- Estadísticas para StatsCraft (si está instalado) ---------------------------------------------
 # Lo que ven los jugadores en StatsCraft cuando el admin activa la estadística de un hito. Nunca sale el
 # nombre de la recompensa: el hito se llama "Hito Secreto #N" (N = su número en milestone/registry) y el
@@ -910,6 +981,8 @@ def stats_list():
     return [
         ("stone_1m", "Minar piedra (stone)", B, "block/stone", [part("Piedra (stone)", "stone", ".valid", g=1000000)]),
         ("bow_all", "Matar con arco a cada tipo de mob", I, "item/arrow", [part("Tipos de mob", "bow", "")]),
+        ("death_all", "Morir de cada forma posible en survival", I, "item/bone",
+         [part("Formas de morir", fn="death_all", g=len(DEATHS))]),
         ("debris_beacon", "Minar ancient debris", B, "block/ancient_debris_side", [part("Ancient debris", "debris", ".valid", g=5904)]),
         ("treasure_500", "Pescar tesoros en aguas abiertas", I, "item/name_tag", [part("Tesoros pescados", "fishing", ".valid", g=500)]),
         ("farlands", "Llegar lejos del centro del mundo (X o Z), en el Overworld o el End", I, "item/map",
@@ -972,6 +1045,7 @@ def generate_stats():
 
 
 generate_stats()
+generate_death()
 generate_food()
 generate_harvest()
 generate_hurt()

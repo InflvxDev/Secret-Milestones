@@ -1,0 +1,7 @@
+# Interno: {u, id}. El hambre solo mata en Difícil (#diff = 3): ahí también se pide.
+$execute if data storage secret_milestones:claimed death_all[{u:$(u)}] run return 0
+$execute if score #diff sm.calc matches 3 unless data storage secret_milestones:deaths p$(id).starve run return 0
+# Sin espacio no se marca como cobrado: se reintenta cada segundo
+execute unless function secret_milestones:player/space run return run title @s actionbar {text:"Te espera una recompensa secreta: libera un espacio del inventario",color:"#9B59D0"}
+$data modify storage secret_milestones:claimed death_all append value {u:$(u)}
+function secret_milestones:milestone/death_all/complete

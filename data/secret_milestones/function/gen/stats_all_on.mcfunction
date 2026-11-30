@@ -1,6 +1,7 @@
 # GENERADO por tools/generate.py: no editar a mano
 # Interno: activa la estadística de todos los hitos
 data modify storage secret_milestones:link on.treasure_500 set value 1b
+data modify storage secret_milestones:link on.death_all set value 1b
 data modify storage secret_milestones:link on.bow_all set value 1b
 data modify storage secret_milestones:link on.soil_250k set value 1b
 data modify storage secret_milestones:link on.farlands set value 1b
