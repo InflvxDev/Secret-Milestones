@@ -1,6 +1,6 @@
 # Interno: {u}. Cuenta haber cobrado los 3 hitos de armas, no tenerlas encima:
 # perder una no lo quita, y las de "Obtener recompensa" del panel no cuentan.
-# Arco (hito 3), espada (hito 16) y mazo (hito 11).
+# Arco (hito 4), espada (hito 17) y mazo (hito 12).
 $execute if data storage secret_milestones:claimed weapon_set[{u:$(u)}] run return 0
 $execute unless data storage secret_milestones:claimed bow_all[{u:$(u)}] run return 0
 $execute unless data storage secret_milestones:claimed armor_set[{u:$(u)}] run return 0

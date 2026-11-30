@@ -1,6 +1,6 @@
 # Interno: {u}. Cuenta haber cobrado los 4 hitos de herramientas, no tenerlas encima:
 # perder una no lo quita, y las de "Obtener recompensa" del panel no cuentan.
-# El pico vale cualquiera de los dos: Chunk Destroyer (8) o Debris Finder (9).
+# El pico vale cualquiera de los dos: Chunk Destroyer (9) o Debris Finder (10).
 $execute if data storage secret_milestones:claimed tool_set[{u:$(u)}] run return 0
 $execute unless data storage secret_milestones:claimed stone_1m[{u:$(u)}] unless data storage secret_milestones:claimed debris_beacon[{u:$(u)}] run return 0
 $execute unless data storage secret_milestones:claimed log_100k[{u:$(u)}] run return 0

@@ -1,4 +1,4 @@
-# Recompensa del hito 7. Si la cambias, cambia también su item en milestone/registry.
+# Recompensa del hito 8. Si la cambias, cambia también su item en milestone/registry.
 # Es una caña con zanahoria (así se detecta el clic derecho) con el modelo de la antorcha de redstone.
 # custom_data es lo que reconoce item/red_power.
 # Sigue siendo irrompible (montado en un cerdo la gastaría), pero sin mostrarlo: en su lugar va la explicación.

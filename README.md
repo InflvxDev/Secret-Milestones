@@ -7,28 +7,29 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 ## Hitos
 | # | Hito | Recompensa |
 |---|---|---|
-| 1 | Pescar 500 tesoros en aguas abiertas | **Anzuelo del Abismo**: caña irrompible con Suerte marina V y Atracción III, saca tesoros también en agua cerrada (revive las fish farms antiguas) |
-| 2 | Morir de todas las formas posibles en survival (43) | **Return by Death**: brújula de recuperación que no se pierde al morir; al soltarla vuelve a tu inventario y te lleva a donde moriste, una vez por muerte |
-| 3 | Matar con arco cada tipo de mob (88) | **Españita Chaos Bow**: arco con Poder V, Irrompibilidad III, Infinidad y Reparación |
-| 4 | Excavar 250.000 bloques blandos (tierra, arena, grava, nieve, barro...) | **Terra Magnet**: pala de netherita irrompible con Eficiencia V y Toque de seda; lo que excava con ella va directo al inventario |
-| 5 | Llegar al borde del mundo (las Farlands): 29.999.900 bloques en X o Z | **Farlands Explorer**: botas de netherita irrompibles con todas las protecciones y todos los encantamientos de botas, dan Velocidad II puestas |
-| 6 | Talar 100.000 troncos | **Woodozer**: hacha de netherita irrompible con Filo V, Eficiencia V y Fortuna III que tala el árbol entero |
-| 7 | Craftear 1000 de cada componente de redstone (16) | **RedKeyStone**: llave irrompible (sin mostrarlo, en su lugar trae una explicación corta) que gira repetidores, comparadores, pistones, observadores, dispensadores, droppers y tolvas sin romperlos |
-| 8 | Minar 1.000.000 de piedra (`minecraft:stone`) | **Chunk Destroyer Infinitum**: pico de netherita irrompible con Eficiencia X y Toque de seda |
-| 9 | Minar 5904 de ancient debris: un beacon de netherita completo (164 bloques x 36) | **Debris Finder**: pico de netherita irrompible con Eficiencia V, Fortuna V, radar de debris y Resistencia al fuego en la mano |
-| 10 | Cosechar cultivos maduros: 10.000 de trigo, zanahoria, papa, remolacha y verruga del Nether, y 5.000 melones y calabazas | **Thorfinn Harvest**: azada de netherita irrompible con Fortuna V y Eficiencia V; clic derecho en un cultivo la lanza como un boomerang que cosecha en cadena, replanta y vuelve con lo cosechado |
-| 11 | Conseguir las 4 herramientas secretas (un pico de los hitos 8 o 9, y los hitos 4, 6 y 10) | **Españita Chaos Mace**: mazo irrompible con Densidad V, Brecha IV y Carga de viento III; sus golpes pesados a veces lanzan por el aire a los mobs cercanos |
-| 12 | Recorrer 300 km agachado, 1000 km corriendo y saltar 100.000 veces | **Dash Shadow**: pantalones de netherita irrompibles con todas las protecciones, Sigilo rápido V y Espinas III; doble espacio con WASD apretada da un dash hacia esa dirección |
-| 13 | Comer 500 de cada comida del juego (40) | **Eternal Feast**: estofado que nunca se acaba; llena el hambre y la saturación y quita los efectos negativos, cada 15 segundos |
-| 14 | Aguantar daño (antes de la armadura): 50.000 corazones de golpes, 25.000 de proyectiles, 10.000 de explosiones, 10.000 de fuego y lava y 5.000 de jefes | **Aegis Heart**: pechera de netherita irrompible con todas las protecciones y Espinas III; puesta da Resistencia II y te hace inmune al Wither |
-| 15 | Minar en las cuevas profundas: 100.000 de deepslate, 25.000 de tuff y menas de deepslate: 3500 de diamante, 5000 de redstone, 3000 de oro, 3000 de hierro, 2000 de lapislázuli y 1000 de cobre | **DeepMine Crown**: casco de netherita irrompible con todas las protecciones, Respiración III, Afinidad acuática y Espinas III, da Visión nocturna e inmunidad a la Oscuridad puesto |
-| 16 | Conseguir las 4 piezas de armadura secretas (hitos 5, 12, 14 y 15) | **Españita Chaos Sword**: espada de netherita irrompible con Filo V, Castigo V, Perdición de los artrópodos V, Botín V y Barrido V; en la mano da Fuerza II, y sus golpes a veces dan un efecto negativo |
-| 17 | Sobrevivir 1000 días del juego sin morir, en tiempo jugado | **Kars Totem**: tótem encantado que vuelve cada vez que te salva y da Regeneración I en la segunda mano |
-| 18 | Conseguir las 3 armas secretas (hitos 3, 11 y 16) | **Españita Chaos Trident**: tridente irrompible con Lealtad III, Canalización, Empalamiento V y Botín V; lanzado normal sale con Propulsión aunque no llueva, y agachado al lanzarlo vuela y a veces le cae un rayo a lo que golpea aunque no haya tormenta |
+| 1 | Abrir 500 cofres de botín de estructuras que nadie había abierto | **CleptoKey**: llave encantada que en la segunda mano duplica el botín de los cofres que nadie había abierto; no abre bóvedas |
+| 2 | Pescar 500 tesoros en aguas abiertas | **Anzuelo del Abismo**: caña irrompible con Suerte marina V y Atracción III, saca tesoros también en agua cerrada (revive las fish farms antiguas) |
+| 3 | Morir de todas las formas posibles en survival (43) | **Return by Death**: brújula de recuperación que no se pierde al morir; al soltarla vuelve a tu inventario y te lleva a donde moriste, una vez por muerte |
+| 4 | Matar con arco cada tipo de mob (88) | **Españita Chaos Bow**: arco con Poder V, Irrompibilidad III, Infinidad y Reparación |
+| 5 | Excavar 250.000 bloques blandos (tierra, arena, grava, nieve, barro...) | **Terra Magnet**: pala de netherita irrompible con Eficiencia V y Toque de seda; lo que excava con ella va directo al inventario |
+| 6 | Llegar al borde del mundo (las Farlands): 29.999.900 bloques en X o Z | **Farlands Explorer**: botas de netherita irrompibles con todas las protecciones y todos los encantamientos de botas, dan Velocidad II puestas |
+| 7 | Talar 100.000 troncos | **Woodozer**: hacha de netherita irrompible con Filo V, Eficiencia V y Fortuna III que tala el árbol entero |
+| 8 | Craftear 1000 de cada componente de redstone (16) | **RedKeyStone**: llave irrompible (sin mostrarlo, en su lugar trae una explicación corta) que gira repetidores, comparadores, pistones, observadores, dispensadores, droppers y tolvas sin romperlos |
+| 9 | Minar 1.000.000 de piedra (`minecraft:stone`) | **Chunk Destroyer Infinitum**: pico de netherita irrompible con Eficiencia X y Toque de seda |
+| 10 | Minar 5904 de ancient debris: un beacon de netherita completo (164 bloques x 36) | **Debris Finder**: pico de netherita irrompible con Eficiencia V, Fortuna V, radar de debris y Resistencia al fuego en la mano |
+| 11 | Cosechar cultivos maduros: 10.000 de trigo, zanahoria, papa, remolacha y verruga del Nether, y 5.000 melones y calabazas | **Thorfinn Harvest**: azada de netherita irrompible con Fortuna V y Eficiencia V; clic derecho en un cultivo la lanza como un boomerang que cosecha en cadena, replanta y vuelve con lo cosechado |
+| 12 | Conseguir las 4 herramientas secretas (un pico de los hitos 9 o 10, y los hitos 5, 7 y 11) | **Españita Chaos Mace**: mazo irrompible con Densidad V, Brecha IV y Carga de viento III; sus golpes pesados a veces lanzan por el aire a los mobs cercanos |
+| 13 | Recorrer 300 km agachado, 1000 km corriendo y saltar 100.000 veces | **Dash Shadow**: pantalones de netherita irrompibles con todas las protecciones, Sigilo rápido V y Espinas III; doble espacio con WASD apretada da un dash hacia esa dirección |
+| 14 | Comer 500 de cada comida del juego (40) | **Eternal Feast**: estofado que nunca se acaba; llena el hambre y la saturación y quita los efectos negativos, cada 15 segundos |
+| 15 | Aguantar daño (antes de la armadura): 50.000 corazones de golpes, 25.000 de proyectiles, 10.000 de explosiones, 10.000 de fuego y lava y 5.000 de jefes | **Aegis Heart**: pechera de netherita irrompible con todas las protecciones y Espinas III; puesta da Resistencia II y te hace inmune al Wither |
+| 16 | Minar en las cuevas profundas: 100.000 de deepslate, 25.000 de tuff y menas de deepslate: 3500 de diamante, 5000 de redstone, 3000 de oro, 3000 de hierro, 2000 de lapislázuli y 1000 de cobre | **DeepMine Crown**: casco de netherita irrompible con todas las protecciones, Respiración III, Afinidad acuática y Espinas III, da Visión nocturna e inmunidad a la Oscuridad puesto |
+| 17 | Conseguir las 4 piezas de armadura secretas (hitos 6, 13, 15 y 16) | **Españita Chaos Sword**: espada de netherita irrompible con Filo V, Castigo V, Perdición de los artrópodos V, Botín V y Barrido V; en la mano da Fuerza II, y sus golpes a veces dan un efecto negativo |
+| 18 | Sobrevivir 1000 días del juego sin morir, en tiempo jugado | **Kars Totem**: tótem encantado que vuelve cada vez que te salva y da Regeneración I en la segunda mano |
+| 19 | Conseguir las 3 armas secretas (hitos 4, 12 y 17) | **Españita Chaos Trident**: tridente irrompible con Lealtad III, Canalización, Empalamiento V y Botín V; lanzado normal sale con Propulsión aunque no llueva, y agachado al lanzarlo vuela y a veces le cae un rayo a lo que golpea aunque no haya tormenta |
 
 - Cada jugador cobra cada hito **una sola vez**.
 - **Cuenta desde que se instala** el datapack: todos empiezan en 0.
-- Del hito 8 solo cuenta `stone`: no deepslate, granito, cobblestone ni otras variantes. En creativo no suma.
+- Del hito 9 solo cuenta `stone`: no deepslate, granito, cobblestone ni otras variantes. En creativo no suma.
 - El aviso solo lo ve quien lo consigue.
 - Con el inventario lleno, muerto o en espectador, la recompensa queda esperando.
 
@@ -51,6 +52,19 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 - **No entran** porque en survival no matan a un jugador, o solo con PvP: golpes y mazo de otro jugador, `/kill`, `/damage`, el borde del mundo y secarse fuera del agua (solo mobs acuáticos). Morir en el aliento del dragón cuenta como daño mágico con dueño.
 - Cada forma cuenta una vez. En creativo no cuenta. Que te salve un tótem no es morir.
 - La lista está en `tools/generate.py` (`DEATHS`). Después de editarla ejecuta `python tools/generate.py`.
+
+## CleptoKey
+- **Doble botín:** con ella en la **segunda mano**, cada cofre, barril o vagoneta con cofre que nadie había abierto da el doble: se vuelve a tirar la tabla de botín de ese cofre y lo extra va **directo a tu inventario** (lo que no entra cae a tus pies). El cofre trae su botín normal, como siempre.
+- Solo cuenta lo que cuenta para el hito: los cofres de estructuras la primera vez que se abren. Un cofre doble se duplica entero (cada mitad tira su botín). En creativo no.
+- **No abre bóvedas:** la bóveda solo acepta una llave idéntica a la normal, y esta tiene nombre y datos propios, así que la rechaza. No se puede gastar por accidente en una trial chamber.
+- Es una llave de trial por dentro, con brillo para distinguirla. No se apila.
+
+## Reglas del hito de los cofres de botín
+- Cuentan los **cofres, barriles y vagonetas con cofre** de cualquier estructura (aldeas, mineshafts, trial chambers, ciudades antiguas, templos, fortalezas, bastiones, ciudades del End, barcos, ruinas, mansiones, campamentos...), solo **la primera vez que se abren**: es cuando el juego genera el botín, y pasa una sola vez. Uno ya abierto por cualquiera no cuenta.
+- **Romperlo o vaciarlo con una tolva** genera el botín sin abrirlo: no cuenta para nadie.
+- Un **cofre doble** son 2 (cada mitad tiene su botín).
+- **No entran** el cofre bonus del spawn, el dispensador del templo de la jungla ni las bóvedas de las trial chambers.
+- En creativo no cuenta. La lista está en `tools/generate.py` (`LOOT`). Después de editarla ejecuta `python tools/generate.py`.
 
 ## Reglas del hito del arco
 - La flecha de un **arco** tiene que dar el **golpe final**. No cuentan ballesta, dispensador, cuerpo a cuerpo, quemado por Fuego ni muerto por la poción de la flecha.
@@ -190,7 +204,7 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 - La Náusea solo se nota en jugadores, y los mobs muertos vivientes son inmunes al Wither. La piedra de afilar le quita los encantamientos, también el Caos.
 
 ## Reglas del hito de la armadura
-- Cuenta haber **cobrado** los 4 hitos de armadura: DeepMine Crown (15), Aegis Heart (14), Dash Shadow (12) y Farlands Explorer (5). No hace falta tenerlas encima, y perder una no lo quita.
+- Cuenta haber **cobrado** los 4 hitos de armadura: DeepMine Crown (16), Aegis Heart (15), Dash Shadow (13) y Farlands Explorer (6). No hace falta tenerlas encima, y perder una no lo quita.
 - Las que se sacan con "Obtener recompensa" del panel no cuentan.
 - Si ya cobró las 4 antes de esta versión, la espada llega sola en el siguiente segundo.
 
@@ -222,7 +236,7 @@ Por Thorfinn, de Vinland Saga.
 - **Ojo:** la piedra de afilar le quita los encantamientos, también el Caos.
 
 ## Reglas del hito de las herramientas
-- Cuenta haber **cobrado** los 4 hitos de herramientas: un pico (Chunk Destroyer Infinitum, 8, **o** Debris Finder, 9), Woodozer (6), Terra Magnet (4) y Thorfinn Harvest (10). No hace falta tenerlas encima, y perder una no lo quita.
+- Cuenta haber **cobrado** los 4 hitos de herramientas: un pico (Chunk Destroyer Infinitum, 9, **o** Debris Finder, 10), Woodozer (7), Terra Magnet (5) y Thorfinn Harvest (11). No hace falta tenerlas encima, y perder una no lo quita.
 - Las que se sacan con "Obtener recompensa" del panel no cuentan.
 - Si ya cobró las 4 antes de esta versión, el mazo llega solo en el siguiente segundo.
 
@@ -237,7 +251,7 @@ Por Thorfinn, de Vinland Saga.
 - **Ojo:** la piedra de afilar le quita los encantamientos, también el Caos.
 
 ## Reglas del hito de las armas
-- Cuenta haber **cobrado** los 3 hitos de armas: Españita Chaos Bow (3), Españita Chaos Sword (16) y Españita Chaos Mace (11). No hace falta tenerlas encima, y perder una no lo quita.
+- Cuenta haber **cobrado** los 3 hitos de armas: Españita Chaos Bow (4), Españita Chaos Sword (17) y Españita Chaos Mace (12). No hace falta tenerlas encima, y perder una no lo quita.
 - Las que se sacan con "Obtener recompensa" del panel no cuentan.
 - Si ya cobró las 3 antes de esta versión, el tridente llega solo en el siguiente segundo.
 
