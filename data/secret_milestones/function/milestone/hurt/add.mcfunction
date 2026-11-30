@@ -1,6 +1,6 @@
 # Interno: {k}. @s recibió #hp décimas de vida de daño del tipo k (antes de la armadura).
 # Lo llama gen/hurt_<k>, que dispara el advancement hurt_<k> justo al recibir el golpe.
-# Solo en survival o aventura y sin AFK (lo mismo que el hito 13).
+# Solo en survival o aventura y sin AFK (lo mismo que el hito 14).
 execute unless function secret_milestones:milestone/movement/active run return 0
 data modify storage secret_milestones:tmp zone set value {}
 execute store result storage secret_milestones:tmp zone.id int 1 run scoreboard players get @s sm.id

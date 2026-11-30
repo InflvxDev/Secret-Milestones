@@ -1,4 +1,4 @@
-# Interno: recompensa del advancement ore_place. @s colocó una mena (de los hitos 16 o 17).
+# Interno: recompensa del advancement ore_place. @s colocó una mena (de los hitos 17 o 18).
 # Anota la posición exacta y qué mena es, para todo el server, sin restarle progreso a nadie.
 # El mismo método que el debris (milestone/debris_beacon/on_place).
 scoreboard players set #hits sm.calc 0

@@ -1,0 +1,51 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:ominous_trial_key",
+          "predicates": {
+            "minecraft:custom_data": "{secret_milestones:\"master_key\"}"
+          }
+        }
+      }
+    },
+    "vault": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "minecraft:vault"
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:ominous_trial_key",
+                "predicates": {
+                  "minecraft:custom_data": "{secret_milestones:\"master_key\"}"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "use",
+      "vault"
+    ]
+  ],
+  "rewards": {
+    "function": "secret_milestones:item/master_key/use"
+  }
+}

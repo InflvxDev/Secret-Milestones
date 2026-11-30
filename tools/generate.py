@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Secret-Milestones - genera lo repetitivo de los hitos 1, 3, 4, 5, 7, 8, 10, 11, 13, 14, 15, 16 y 17.
+"""Secret-Milestones - genera lo repetitivo de los hitos 1, 3, 5, 6, 8, 9, 11, 12, 14, 15, 16, 17 y 18.
 
 Hito 3 (Return by Death): advancement/death.json, gen/death_* y tags/damage_type/death/ (formas de morir).
 Hito 1 (CleptoKey): advancement/loot_open.json y gen/loot_hits (cofres de botín).
-Hito 4 (Españita Chaos Bow): advancement/bow_kill.json y gen/bow_*.
-Hito 10 (Debris Finder): advancement/debris_place.json, gen/debris_* y gen/radar.
-Hito 8 (RedKeyStone): gen/red_* (lista de componentes y qué gira la llave).
-Hito 7 (Woodozer): gen/log_*, gen/fell_start y gen/fell/ (tipos de tronco y la tala).
-Hito 16 (Forge Pick): gen/ore_* y loot_table/blocks/ (lo que funde el pico, copiado del jar de Minecraft).
-Hito 17 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
-Hito 5 (Terra Magnet): gen/soil_* y tags/item/soil.json (bloques blandos y lo que atrae).
-Hito 13 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada dirección).
-Hito 15 (Aegis Heart): advancement/hurt_*, gen/hurt_* y tags/entity_type/ (tramos de daño y atacantes).
-Hito 11 (Thorfinn Harvest): gen/harvest_*, tags/block/harvest_* y tags/item/harvest_* (cultivos, metas y la cadena).
-Hito 14 (Eternal Feast): gen/feast_* (lista de comidas y el ítem, que se vuelve a llenar al comerlo).
+Hito 5 (Españita Chaos Bow): advancement/bow_kill.json y gen/bow_*.
+Hito 11 (Debris Finder): advancement/debris_place.json, gen/debris_* y gen/radar.
+Hito 9 (RedKeyStone): gen/red_* (lista de componentes y qué gira la llave).
+Hito 8 (Woodozer): gen/log_*, gen/fell_start y gen/fell/ (tipos de tronco y la tala).
+Hito 17 (Forge Pick): gen/ore_* y loot_table/blocks/ (lo que funde el pico, copiado del jar de Minecraft).
+Hito 18 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
+Hito 6 (Terra Magnet): gen/soil_* y tags/item/soil.json (bloques blandos y lo que atrae).
+Hito 14 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada dirección).
+Hito 16 (Aegis Heart): advancement/hurt_*, gen/hurt_* y tags/entity_type/ (tramos de daño y atacantes).
+Hito 12 (Thorfinn Harvest): gen/harvest_*, tags/block/harvest_* y tags/item/harvest_* (cultivos, metas y la cadena).
+Hito 15 (Eternal Feast): gen/feast_* (lista de comidas y el ítem, que se vuelve a llenar al comerlo).
 Uso: python tools/generate.py
 
 Casos especiales:
@@ -132,7 +132,7 @@ def generate(folder, mobs):
     )
 
 
-# --- Hito 10: posición exacta del debris colocado
+# --- Hito 11: posición exacta del debris colocado
 # placed_block evalúa con origen en el centro del bloque, así que la distancia al
 # jugador en cada eje dice en qué franja [k, k+1) está. Quedan 8 bloques posibles
 # (+ o - en cada eje) y debris_candidates prueba cuál es.
@@ -224,7 +224,7 @@ def generate_debris():
     print(f"radar: {len(cells)} bloques")
 
 
-# --- Hito 8: craftear 1000 de cada componente de redstone, y la llave RedKeyStone
+# --- Hito 9: craftear 1000 de cada componente de redstone, y la llave RedKeyStone
 # Sin el bloque de redstone: se craftea y descraftea en bucle con solo 9 de redstone.
 # El crafter (bloque) no suma: no hay jugador que craftee.
 RED_ITEMS = """
@@ -310,7 +310,7 @@ def generate_redstone():
     print(f"redstone: {len(RED_ITEMS)} componentes, {len(ROTATE)} bloques que gira la llave")
 
 
-# --- Hito 7: talar 100.000 troncos, y el Woodozer que tala el árbol entero
+# --- Hito 8: talar 100.000 troncos, y el Woodozer que tala el árbol entero
 # Solo troncos y tallos de árbol: la madera (6 caras) y los pelados no salen en árboles naturales.
 LOGS = """
 oak_log spruce_log birch_log jungle_log acacia_log dark_oak_log mangrove_log
@@ -392,7 +392,7 @@ def generate_logs():
     print(f"troncos: {len(LOGS)} tipos")
 
 
-# --- Hito 17: minar en las cuevas profundas, y la DeepMine Crown
+# --- Hito 18: minar en las cuevas profundas, y la DeepMine Crown
 # (bloque, meta, nombre en el panel, cómo se protege)
 # Metas según cuánto sale de cada uno por chunk en deepslate (datos de 26.4): diamante ~29,
 # hierro ~28 más las vetas, oro ~26, redstone ~41, lapislázuli ~17, cobre ~8 (casi todo está sobre Y=0).
@@ -470,7 +470,7 @@ def generate_deep():
     print(f"cuevas profundas: {len(DEEP)} bloques")
 
 
-# --- Hito 5: excavar 250.000 bloques blandos, y la Terra Magnet que atrae lo que excava
+# --- Hito 6: excavar 250.000 bloques blandos, y la Terra Magnet que atrae lo que excava
 SOIL = """
 dirt grass_block coarse_dirt podzol mycelium rooted_dirt dirt_path sand red_sand gravel clay
 snow snow_block soul_sand soul_soil mud muddy_mangrove_roots
@@ -517,7 +517,7 @@ def generate_soil():
     print(f"bloques blandos: {len(SOIL)} tipos")
 
 
-# Hito 13 (Dash Shadow): el empuje del dash. item/dash_shadow/try deja en sm.dgo la dirección
+# Hito 14 (Dash Shadow): el empuje del dash. item/dash_shadow/try deja en sm.dgo la dirección
 # (código (f+1)*3 + s + 2: f adelante +1 / atrás -1, s izquierda +1 / derecha -1) y en sm.dpb
 # el tramo de la cámara (pitch de -90 a 90 de a DASH_STEP grados). Para cada par hay una entrada
 # del encantamiento con el vector ya calculado en coordenadas locales (como ^ ^ ^: x izquierda,
@@ -580,7 +580,7 @@ def generate_dash():
     print(f"dash: {len(entries)} direcciones")
 
 
-# Hito 15 (Aegis Heart): daño recibido antes de la armadura (damage.dealt de entity_hurt_player).
+# Hito 16 (Aegis Heart): daño recibido antes de la armadura (damage.dealt de entity_hurt_player).
 # Ninguna estadística guarda ese daño, así que cada tipo tiene un advancement con un criterio por
 # tramo de daño, y gen/hurt_<k> suma el valor del tramo que se cumplió. Todo va en décimas de vida
 # (1 corazón = 20). Tramos: de 0,5 en 0,5 hasta 40 de vida (exacto para el daño vanilla, que va
@@ -640,7 +640,7 @@ def generate_hurt():
     print(f"daño: {len(HURT)} tipos, {len(buckets)} tramos, {len(values)} atacantes")
 
 
-# Hito 11 (Thorfinn Harvest): cosechar cultivos maduros, y la cadena del boomerang.
+# Hito 12 (Thorfinn Harvest): cosechar cultivos maduros, y la cadena del boomerang.
 # Cultivos: (bloque, producto, mínimo de producto si está maduro, edad madura, semilla, meta, nombre).
 # Para saber si estaba maduro se mira lo que soltó en ese tick: el trigo y la remolacha solo sueltan su
 # producto maduros; la zanahoria, la papa y la verruga sueltan 1 verdes y 2 o más maduras.
@@ -761,7 +761,7 @@ def generate_harvest():
     print(f"cosecha: {len(CROPS)} cultivos y {len(FRUITS)} frutos")
 
 
-# --- Hito 14: comer 500 de cada comida, y el Eternal Feast que no se acaba
+# --- Hito 15: comer 500 de cada comida, y el Eternal Feast que no se acaba
 # Cuenta minecraft.used (se suma al terminar de comer). La torta no es un ítem que se use: va por la
 # estadística eat_cake_slice (cada porción). Sin la manzana de oro encantada: no se craftea, solo sale
 # en cofres, y 500 sería casi imposible.
@@ -983,7 +983,7 @@ def generate_loot():
     print(f"botín: {len(LOOT)} tipos de cofre")
 
 
-# --- Hito 16: minar las menas de piedra (las de deepslate son del hito 17), y la Forge Pick que funde al minar
+# --- Hito 17: minar las menas de piedra (las de deepslate son del hito 18), y la Forge Pick que funde al minar
 # Las mismas reglas que las menas del DeepMine: con Toque de seda no cuentan (la mena solo se consigue así,
 # y al romperla sin él ya no vuelve), así cada mena natural cuenta una sola vez. Fortuna no ayuda: se
 # cuentan bloques. Metas según cuánto sale de cada una en piedra: el oro y la redstone salen sobre todo en
@@ -1105,7 +1105,7 @@ def generate_forge():
     print(f"forge pick: {n} tablas de bloques funden")
 
 
-# --- Hitos 16 y 17: las menas colocadas no cuentan al minarlas (el mismo método que el debris del hito 10)
+# --- Hitos 17 y 18: las menas colocadas no cuentan al minarlas (el mismo método que el debris del hito 11)
 # Con o sin Toque de seda cuentan las menas naturales. Cada mena colocada se anota por su posición exacta
 # y de qué mena es (storage ore_marks), para todo el server: al minarla no cuenta para nadie, y colocar no
 # resta progreso. placed_block evalúa con origen en el centro del bloque: la distancia al jugador en cada eje
@@ -1224,6 +1224,8 @@ def stats_list():
     B, I = "minecraft:blocks", "minecraft:items"
     return [
         ("stone_1m", "Minar piedra (stone)", B, "block/stone", [part("Piedra (stone)", "stone", ".valid", g=1000000)]),
+        ("vault_open", "Abrir bóvedas de las cámaras de pruebas", B, "block/vault_front_on",
+         [part("Bóvedas normales", "vaults", ".n", g=100), part("Bóvedas ominosas", "vaults", ".o", g=30)]),
         ("bow_all", "Matar con arco a cada tipo de mob", I, "item/arrow", [part("Tipos de mob", "bow", "")]),
         ("death_all", "Morir de cada forma posible en survival", I, "item/bone",
          [part("Formas de morir", fn="death_all", g=len(DEATHS))]),

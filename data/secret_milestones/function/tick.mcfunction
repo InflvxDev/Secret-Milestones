@@ -5,24 +5,24 @@ execute as @a unless score @s sm.leave matches 0 run function secret_milestones:
 execute as @a[scores={sm.admin=1..}] run function secret_milestones:admin/trigger
 execute as @a[tag=sm.admin] run function secret_milestones:admin/session
 
-# Hito 9: solo corre para quien minó o colocó stone en este tick
+# Hito 10: solo corre para quien minó o colocó stone en este tick
 execute as @a[scores={sm.placed=1..}] run function secret_milestones:milestone/stone_1m/on_place
 execute as @a[scores={sm.mined=1..}] run function secret_milestones:milestone/stone_1m/on_mine
-# Hito 10: solo corre para quien minó debris en este tick
+# Hito 11: solo corre para quien minó debris en este tick
 execute as @a[scores={sm.dmined=1..}] run function secret_milestones:milestone/debris_beacon/on_mine
-# Hito 7: solo corre para quien taló troncos en este tick (y ahí el Woodozer tala el árbol)
+# Hito 8: solo corre para quien taló troncos en este tick (y ahí el Woodozer tala el árbol)
 function secret_milestones:gen/log_mined
 execute as @a[scores={sm.lmined=1..}] run function secret_milestones:milestone/log_100k/on_mine
-# Hito 17: solo corre para quien minó deepslate, tuff o menas de deepslate en este tick
+# Hito 18: solo corre para quien minó deepslate, tuff o menas de deepslate en este tick
 function secret_milestones:gen/deep_mined
-# Hito 16: solo corre para quien minó menas de piedra en este tick
+# Hito 17: solo corre para quien minó menas de piedra en este tick
 function secret_milestones:gen/ore_mined
-# Hito 5: solo corre para quien excavó bloques blandos en este tick (y ahí atrae la Terra Magnet)
+# Hito 6: solo corre para quien excavó bloques blandos en este tick (y ahí atrae la Terra Magnet)
 function secret_milestones:gen/soil_mined
 execute as @a[scores={sm.smined=1..}] run function secret_milestones:milestone/soil_250k/on_mine
-# Hito 11: solo corre para quien cosechó en este tick (mira lo que soltó para saber si estaba maduro)
+# Hito 12: solo corre para quien cosechó en este tick (mira lo que soltó para saber si estaba maduro)
 function secret_milestones:gen/harvest_mined
-# Hito 13: cada tick, para revisar qué teclas aprieta mientras se mueve
+# Hito 14: cada tick, para revisar qué teclas aprieta mientras se mueve
 execute as @a[scores={sm.crouch=1..}] run function secret_milestones:milestone/movement/crouch
 execute as @a[scores={sm.sprint=1..}] run function secret_milestones:milestone/movement/sprint
 execute as @a[scores={sm.jump=1..}] run function secret_milestones:milestone/movement/jump
@@ -66,6 +66,11 @@ scoreboard players remove @a[scores={sm.dgt=1..}] sm.dgt 1
 scoreboard players set @a[scores={sm.dgt=0,sm.dgo=1..}] sm.dgo 0
 # Thorfinn Harvest: el boomerang vuela, corta la cadena y vuelve (el lanzamiento va por advancement/thorfinn_use)
 execute as @e[type=minecraft:item_display,tag=sm.hb] at @s run function secret_milestones:item/thorfinn/fly
+# Hito 4: solo corre para quien abrió una bóveda en este tick
+execute as @a[scores={sm.vk.n=1..}] run function secret_milestones:milestone/vault_open/used {k:"n"}
+execute as @a[scores={sm.vk.o=1..}] run function secret_milestones:milestone/vault_open/used {k:"o"}
+# sm.mkuse: 5 mientras mantiene el clic derecho con TheMasterKey; baja a 0 al soltar (una bóveda por clic)
+scoreboard players remove @a[scores={sm.mkuse=1..}] sm.mkuse 1
 # sm.huse: 2 mientras mantiene el clic derecho con la azada; baja a 0 al soltar (un lanzamiento por clic)
 scoreboard players remove @a[scores={sm.huse=1..}] sm.huse 1
 # Españita Chaos Trident: cada tridente nuevo se revisa una vez (lanzado normal sale con Propulsión; agachado vuela y puede invocar rayos).
