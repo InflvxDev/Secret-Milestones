@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:basalt"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "minecraft:blocks/basalt",
+  "modifier": [
+    {
+      "type": "minecraft:furnace_smelt",
+      "condition": {
+        "type": "minecraft:match_tool",
+        "predicate": {
+          "predicates": {
+            "minecraft:custom_data": {
+              "secret_milestones": "forge_pick"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

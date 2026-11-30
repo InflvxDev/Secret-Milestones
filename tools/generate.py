@@ -7,7 +7,7 @@ Hito 4 (Españita Chaos Bow): advancement/bow_kill.json y gen/bow_*.
 Hito 10 (Debris Finder): advancement/debris_place.json, gen/debris_* y gen/radar.
 Hito 8 (RedKeyStone): gen/red_* (lista de componentes y qué gira la llave).
 Hito 7 (Woodozer): gen/log_*, gen/fell_start y gen/fell/ (tipos de tronco y la tala).
-Hito 16 (Forge Pick): gen/ore_* y loot_table/blocks/ de hierro, oro y cobre (menas y el fundido).
+Hito 16 (Forge Pick): gen/ore_* y loot_table/blocks/ (lo que funde el pico, copiado del jar de Minecraft).
 Hito 17 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
 Hito 5 (Terra Magnet): gen/soil_* y tags/item/soil.json (bloques blandos y lo que atrae).
 Hito 13 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada dirección).
@@ -998,16 +998,11 @@ ORES = [
     ("gold_ore", 1500, "Oro"),
     ("emerald_ore", 500, "Esmeralda"),
 ]
-# Forge Pick: lo que funde (mena -> material crudo, lingote, cantidad base o None si es 1), también en deepslate.
-# Reemplaza loot_table/blocks/ de esas menas: igual que las de 26.4, con una rama más para la Forge Pick.
-SMELT = [
-    ("iron_ore", "raw_iron", "iron_ingot", None),
-    ("deepslate_iron_ore", "raw_iron", "iron_ingot", None),
-    ("gold_ore", "raw_gold", "gold_ingot", None),
-    ("deepslate_gold_ore", "raw_gold", "gold_ingot", None),
-    ("copper_ore", "raw_copper", "copper_ingot", (2, 5)),
-    ("deepslate_copper_ore", "raw_copper", "copper_ingot", (2, 5)),
-]
+# Forge Pick (Fundición): todo bloque que suelte algo horneable lo suelta ya fundido (arena -> vidrio, patata ->
+# patata asada, hierro crudo -> lingote...). Se copian las tablas de loot_table/blocks/ del jar de Minecraft y se
+# les añade un furnace_smelt solo con este pico. La Fortuna queda como en vanilla: donde ya aplicaba (menas,
+# cultivos) sale la misma cantidad, ya fundida; donde no aplicaba sigue sin aplicar.
+JAR = os.environ.get("MC_JAR", os.path.expandvars(r"%APPDATA%/.minecraft/versions/26.4-pre-2/26.4-pre-2.jar"))
 
 
 def generate_ores():
@@ -1039,33 +1034,75 @@ def generate_ores():
         HEADER + "# Interno: lo que dejó gen/ore_progress en tmp row\n"
         + f'$data modify storage {NS}:tmp line set value {{text:"  $(done)/{len(ORES)} menas",color:"#FF7A1A",extra:[{",".join(extra)}]}}\n',
     )
-    # Fundido: Toque de seda da la mena, la Forge Pick el lingote (con la misma Fortuna) y lo demás el material crudo
-    forge = {"type": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:custom_data": {NS: "forge_pick"}}}}
-    for ore, raw, ingot, count in SMELT:
-        mods = []
-        if count:
-            mods.append({"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "max": count[1], "min": count[0]}})
-        mods += [
-            {"type": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"},
-            {"type": "minecraft:explosion_decay"},
-        ]
-        table = {
-            "type": "minecraft:block",
-            "pools": [{
-                "entries": [{
-                    "type": "minecraft:alternatives",
-                    "children": [
-                        {"type": "minecraft:item", "condition": "minecraft:tool/can_silk_touch", "name": f"minecraft:{ore}"},
-                        {"type": "minecraft:item", "condition": forge, "modifier": mods, "name": f"minecraft:{ingot}"},
-                        {"type": "minecraft:item", "modifier": mods, "name": f"minecraft:{raw}"},
-                    ],
-                }],
-                "rolls": 1,
-            }],
-            "random_sequence": f"minecraft:blocks/{ore}",
-        }
-        write(os.path.join("data", "minecraft", "loot_table", "blocks", f"{ore}.json"), json.dumps(table, indent=2) + "\n")
-    print(f"menas: {len(ORES)} de piedra, {len(SMELT)} que funde la Forge Pick")
+    print(f"menas: {len(ORES)} de piedra")
+
+
+def smelt_inputs(z):
+    """Ítems que tienen receta de horno (smelting), con los tags resueltos."""
+    def tag(name, seen=()):
+        ns, path = name.split(":") if ":" in name else ("minecraft", name)
+        data = json.loads(z.read(f"data/{ns}/tags/item/{path}.json"))
+        out = set()
+        for v in data["values"]:
+            v = v["id"] if isinstance(v, dict) else v
+            out |= tag(v[1:], seen) if v.startswith("#") else {v}
+        return out
+
+    items = set()
+    for f in z.namelist():
+        if f.startswith("data/minecraft/recipe/") and f.endswith(".json"):
+            r = json.loads(z.read(f))
+            if r.get("type") != "minecraft:smelting":
+                continue
+            ing = r["ingredient"]
+            for v in ing if isinstance(ing, list) else [ing]:
+                items |= tag(v[1:]) if v.startswith("#") else {v}
+    return items
+
+
+def generate_forge():
+    import zipfile
+    out = os.path.join("data", "minecraft", "loot_table", "blocks")
+    if not os.path.isfile(JAR):
+        print(f"forge pick: no está el jar ({JAR}), se dejan las tablas como están")
+        return
+    z = zipfile.ZipFile(JAR)
+    smeltable = smelt_inputs(z)
+
+    def names(node):
+        if isinstance(node, dict):
+            # Lo que solo sale con Toque de seda o tijeras no cuenta: la Forge Pick no tiene ninguno
+            cond = json.dumps(node.get("condition", ""))
+            if "can_silk_touch" in cond or "can_shear" in cond:
+                return
+            if node.get("type") == "minecraft:item" and "name" in node:
+                yield node["name"]
+            for v in node.values():
+                yield from names(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from names(v)
+
+    smelt = {"type": "minecraft:furnace_smelt",
+             "condition": {"type": "minecraft:match_tool",
+                           "predicate": {"predicates": {"minecraft:custom_data": {NS: "forge_pick"}}}}}
+    full = os.path.join(ROOT, out)
+    if os.path.isdir(full):
+        for f in os.listdir(full):
+            os.remove(os.path.join(full, f))
+    n = 0
+    prefix = "data/minecraft/loot_table/blocks/"
+    for f in sorted(z.namelist()):
+        if not (f.startswith(prefix) and f.endswith(".json")):
+            continue
+        table = json.loads(z.read(f))
+        if not any(i in smeltable for i in names(table.get("pools", []))):
+            continue
+        mods = table.get("modifier", [])
+        table["modifier"] = (mods if isinstance(mods, list) else [mods]) + [smelt]
+        write(os.path.join(out, f[len(prefix):]), json.dumps(table, indent=2) + "\n")
+        n += 1
+    print(f"forge pick: {n} tablas de bloques funden")
 
 
 # --- Hitos 16 y 17: las menas colocadas no cuentan al minarlas (el mismo método que el debris del hito 10)
@@ -1259,6 +1296,7 @@ generate_stats()
 generate_death()
 generate_loot()
 generate_ores()
+generate_forge()
 generate_ore_marks()
 generate_food()
 generate_harvest()

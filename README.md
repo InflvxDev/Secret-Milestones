@@ -22,7 +22,7 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 | 13 | Recorrer 300 km agachado, 1000 km corriendo y saltar 100.000 veces | **Dash Shadow**: pantalones de netherita irrompibles con todas las protecciones, Sigilo rápido V y Espinas III; doble espacio con WASD apretada da un dash hacia esa dirección |
 | 14 | Comer 500 de cada comida del juego (40) | **Eternal Feast**: estofado que nunca se acaba; llena el hambre y la saturación y quita los efectos negativos, cada 15 segundos |
 | 15 | Aguantar daño (antes de la armadura): 50.000 corazones de golpes, 25.000 de proyectiles, 10.000 de explosiones, 10.000 de fuego y lava y 5.000 de jefes | **Aegis Heart**: pechera de netherita irrompible con todas las protecciones y Espinas III; puesta da Resistencia II y te hace inmune al Wither |
-| 16 | Minar menas de piedra (no de deepslate): 15.000 de carbón, 15.000 de cobre, 8000 de hierro, 2000 de redstone, 1500 de lapislázuli, 1500 de oro y 500 de esmeralda | **Forge Pick**: pico de netherita irrompible con Fortuna III y Eficiencia V que funde al minar: el hierro, el oro y el cobre salen como lingotes |
+| 16 | Minar menas de piedra (no de deepslate): 15.000 de carbón, 15.000 de cobre, 8000 de hierro, 2000 de redstone, 1500 de lapislázuli, 1500 de oro y 500 de esmeralda | **Forge Pick**: pico de netherita irrompible con Fortuna III y Eficiencia V con **Fundición**: todo lo que mina y se puede hornear sale ya fundido |
 | 17 | Minar en las cuevas profundas: 100.000 de deepslate, 25.000 de tuff y menas de deepslate: 3500 de diamante, 5000 de redstone, 3000 de oro, 3000 de hierro, 2000 de lapislázuli y 1000 de cobre | **DeepMine Crown**: casco de netherita irrompible con todas las protecciones, Respiración III, Afinidad acuática y Espinas III, da Visión nocturna e inmunidad a la Oscuridad puesto |
 | 18 | Conseguir las 4 piezas de armadura secretas (hitos 6, 13, 15 y 17) | **Españita Chaos Sword**: espada de netherita irrompible con Filo V, Castigo V, Perdición de los artrópodos V, Botín V y Barrido V; en la mano da Fuerza II, y sus golpes a veces dan un efecto negativo |
 | 19 | Sobrevivir 1000 días del juego sin morir, en tiempo jugado | **Kars Totem**: tótem encantado que vuelve cada vez que te salva y da Regeneración I en la segunda mano |
@@ -144,10 +144,11 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 - En creativo no suma. La lista está en `tools/generate.py` (`LOGS`). Después de editarla ejecuta `python tools/generate.py`.
 
 ## Forge Pick
-- **Funde al minar:** las menas de hierro, oro y cobre (también las de deepslate) sueltan **lingotes** en vez del material crudo. Fortuna III funciona igual que con el crudo: salen la misma cantidad, pero ya fundidos.
-- Lo demás lo mina como un pico de netherita normal con Fortuna III y Eficiencia V. No trae Toque de seda.
+- **Fundición:** todo bloque que suelte algo que se pueda hornear lo suelta **ya fundido**, como si pasara por un horno: arena → vidrio, hierro/oro/cobre crudo → lingote, piedra → piedra (el adoquín ya horneado), troncos → carbón vegetal, arcilla → ladrillos, cactus → tinte verde, patatas → patatas asadas, terracota → terracota esmaltada, debris → chatarra de netherita, etc.
+- **Fortuna** solo aplica donde ya aplicaba en vanilla (menas, cultivos): sale la misma cantidad, pero fundida. Donde no aplicaba (arena, troncos...) sigue sin aplicar.
+- Lo que no se puede hornear lo mina como un pico de netherita normal con Fortuna III y Eficiencia V. No trae Toque de seda.
 - Cuenta como pico para el set de herramientas (hito 12), igual que el Chunk Destroyer o el Debris Finder.
-- **Otros packs:** esto reemplaza las tablas de botín de esas 6 menas (`loot_table/blocks/`), iguales a las de 26.4 con una rama más para este pico. Si otro datapack también las cambia, solo funciona el que carga de último.
+- **Otros packs:** esto reemplaza las tablas de botín de esos bloques (`loot_table/blocks/`, unas 90): son copia de las de 26.4 con un `furnace_smelt` más que solo actúa con este pico. Si otro datapack también cambia alguna, solo funciona la del que carga de último. `tools/generate.py` las copia del jar de Minecraft (ruta en `JAR`, o la variable `MC_JAR`); si no lo encuentra, las deja como están.
 
 ## Reglas del hito de las menas de piedra
 - Hay que llegar a la meta de **cada una**: 15.000 de carbón, 15.000 de cobre, 8000 de hierro, 2000 de redstone, 1500 de lapislázuli, 1500 de oro y 500 de esmeralda. Lo que pasa de la meta en una no suma para otra.

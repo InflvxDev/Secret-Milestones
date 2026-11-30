@@ -13,38 +13,6 @@
             },
             {
               "type": "minecraft:item",
-              "condition": {
-                "type": "minecraft:match_tool",
-                "predicate": {
-                  "predicates": {
-                    "minecraft:custom_data": {
-                      "secret_milestones": "forge_pick"
-                    }
-                  }
-                }
-              },
-              "modifier": [
-                {
-                  "type": "minecraft:set_count",
-                  "count": {
-                    "type": "minecraft:uniform",
-                    "max": 5,
-                    "min": 2
-                  }
-                },
-                {
-                  "type": "minecraft:apply_bonus",
-                  "enchantment": "minecraft:fortune",
-                  "formula": "minecraft:ore_drops"
-                },
-                {
-                  "type": "minecraft:explosion_decay"
-                }
-              ],
-              "name": "minecraft:copper_ingot"
-            },
-            {
-              "type": "minecraft:item",
               "modifier": [
                 {
                   "type": "minecraft:set_count",
@@ -71,5 +39,20 @@
       "rolls": 1
     }
   ],
-  "random_sequence": "minecraft:blocks/copper_ore"
+  "random_sequence": "minecraft:blocks/copper_ore",
+  "modifier": [
+    {
+      "type": "minecraft:furnace_smelt",
+      "condition": {
+        "type": "minecraft:match_tool",
+        "predicate": {
+          "predicates": {
+            "minecraft:custom_data": {
+              "secret_milestones": "forge_pick"
+            }
+          }
+        }
+      }
+    }
+  ]
 }

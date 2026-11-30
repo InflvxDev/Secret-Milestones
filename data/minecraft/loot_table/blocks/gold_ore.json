@@ -13,30 +13,6 @@
             },
             {
               "type": "minecraft:item",
-              "condition": {
-                "type": "minecraft:match_tool",
-                "predicate": {
-                  "predicates": {
-                    "minecraft:custom_data": {
-                      "secret_milestones": "forge_pick"
-                    }
-                  }
-                }
-              },
-              "modifier": [
-                {
-                  "type": "minecraft:apply_bonus",
-                  "enchantment": "minecraft:fortune",
-                  "formula": "minecraft:ore_drops"
-                },
-                {
-                  "type": "minecraft:explosion_decay"
-                }
-              ],
-              "name": "minecraft:gold_ingot"
-            },
-            {
-              "type": "minecraft:item",
               "modifier": [
                 {
                   "type": "minecraft:apply_bonus",
@@ -55,5 +31,20 @@
       "rolls": 1
     }
   ],
-  "random_sequence": "minecraft:blocks/gold_ore"
+  "random_sequence": "minecraft:blocks/gold_ore",
+  "modifier": [
+    {
+      "type": "minecraft:furnace_smelt",
+      "condition": {
+        "type": "minecraft:match_tool",
+        "predicate": {
+          "predicates": {
+            "minecraft:custom_data": {
+              "secret_milestones": "forge_pick"
+            }
+          }
+        }
+      }
+    }
+  ]
 }
