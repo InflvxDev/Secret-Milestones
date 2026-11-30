@@ -15,6 +15,7 @@ data modify storage secret_milestones:link on.tool_set set value 1b
 data modify storage secret_milestones:link on.movement set value 1b
 data modify storage secret_milestones:link on.feast_500 set value 1b
 data modify storage secret_milestones:link on.hurt set value 1b
+data modify storage secret_milestones:link on.ore_mine set value 1b
 data modify storage secret_milestones:link on.deep_mine set value 1b
 data modify storage secret_milestones:link on.armor_set set value 1b
 data modify storage secret_milestones:link on.life_1000 set value 1b

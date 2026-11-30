@@ -1,5 +1,5 @@
 # Interno: {u, ...} (la fila del panel trae el UUID). Qué herramientas cobró cada jugador.
-# El pico vale cualquiera de los dos: Chunk Destroyer o Debris Finder.
+# El pico vale cualquiera de los tres: Chunk Destroyer, Debris Finder o Forge Pick.
 scoreboard players set #n sm.calc 0
 data modify storage secret_milestones:tmp row.p set value "✘"
 data modify storage secret_milestones:tmp row.a set value "✘"
@@ -7,6 +7,7 @@ data modify storage secret_milestones:tmp row.s set value "✘"
 data modify storage secret_milestones:tmp row.o set value "✘"
 $execute if data storage secret_milestones:claimed stone_1m[{u:$(u)}] run data modify storage secret_milestones:tmp row.p set value "✔"
 $execute if data storage secret_milestones:claimed debris_beacon[{u:$(u)}] run data modify storage secret_milestones:tmp row.p set value "✔"
+$execute if data storage secret_milestones:claimed ore_mine[{u:$(u)}] run data modify storage secret_milestones:tmp row.p set value "✔"
 $execute if data storage secret_milestones:claimed log_100k[{u:$(u)}] run data modify storage secret_milestones:tmp row.a set value "✔"
 $execute if data storage secret_milestones:claimed soil_250k[{u:$(u)}] run data modify storage secret_milestones:tmp row.s set value "✔"
 $execute if data storage secret_milestones:claimed harvest[{u:$(u)}] run data modify storage secret_milestones:tmp row.o set value "✔"

@@ -59,7 +59,7 @@ scoreboard objectives add sm.red dummy
 # RedKeyStone: clic derecho con la caña con zanahoria y espera entre giros
 scoreboard objectives add sm.wrench minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add sm.wcd dummy
-# Hito 18: ticks vivo desde la última muerte (solo conectado), y muertes desde el último segundo.
+# Hito 19: ticks vivo desde la última muerte (solo conectado), y muertes desde el último segundo.
 # Meta: 1000 días de 24000 ticks.
 scoreboard objectives add sm.life dummy
 scoreboard objectives add sm.died deathCount
@@ -81,12 +81,15 @@ scoreboard objectives add sm.log dummy
 # Cuántos troncos le cuenta a cada jugador cada zona de 16x16x16, y cuántos tala el Woodozer de una vez
 scoreboard players set #log_cap sm.calc 1000
 scoreboard players set #fell_cap sm.calc 256
-# Hito 16: lo minado y colocado de cada bloque, cuántos llegaron a su meta, y el cupo por zona
+# Hito 17: lo minado y colocado de cada bloque, cuántos llegaron a su meta, y el cupo por zona
 # de los que se pueden poner y romper (natural: el deepslate llena la zona, una mancha de tuff tiene ~600)
 function secret_milestones:gen/deep_load
 scoreboard objectives add sm.deep dummy
 scoreboard players set #cap_deepslate sm.calc 5500
 scoreboard players set #cap_tuff sm.calc 2000
+# Hito 16: lo minado de cada mena de piedra y cuántas llegaron a su meta (metas en tools/generate.py)
+function secret_milestones:gen/ore_load
+scoreboard objectives add sm.ore dummy
 # DeepMine Crown: la tenía puesta el tick anterior
 scoreboard objectives add sm.crown dummy
 # Hito 5: bloques blandos excavados y colocados de cada tipo, el total del tick y el progreso válido
@@ -133,7 +136,7 @@ scoreboard players set #hcap_fir sm.calc 1000
 scoreboard players set #hcap_bos sm.calc 0
 # Aegis Heart: la tenía puesta el tick anterior
 scoreboard objectives add sm.aworn dummy
-# Hito 17: Españita Chaos Sword. La tenía en la mano el tick anterior, y su probabilidad de caos en milésimas:
+# Hito 18: Españita Chaos Sword. La tenía en la mano el tick anterior, y su probabilidad de caos en milésimas:
 # empieza en #chaos_base, sube #chaos_step por cada golpe sin suerte hasta #chaos_max, y al salir vuelve a empezar.
 scoreboard objectives add sm.sheld dummy
 scoreboard objectives add sm.chaos dummy
@@ -167,7 +170,7 @@ scoreboard objectives add sm.food dummy
 scoreboard players set #feast_boost sm.calc 20
 # sm.fsync: ticks que faltan para volver a mandarle el Eternal Feast al cliente (item/eternal_feast/sync)
 scoreboard objectives add sm.fsync dummy
-# Hito 19: Españita Chaos Trident. Probabilidad de caos de cada impacto del tridente lanzado, en milésimas (como el mazo):
+# Hito 20: Españita Chaos Trident. Probabilidad de caos de cada impacto del tridente lanzado, en milésimas (como el mazo):
 # empieza en #tchaos_base, sube #tchaos_step por impacto sin suerte hasta #tchaos_max. sm.tproc: el rayo va a salir.
 # Propulsión (lanzarlo sin agacharse): sm.tgo = empujar este tick, sm.tfall = sin daño de caída (ticks),
 # sm.tcd = espera hasta la siguiente (#tide_cd, en ticks; 0 = sin espera, se puede spamear como la vanilla).
@@ -200,6 +203,7 @@ execute unless data storage secret_milestones:claimed farlands run data modify s
 execute unless data storage secret_milestones:claimed redstone_1000 run data modify storage secret_milestones:claimed redstone_1000 set value []
 execute unless data storage secret_milestones:claimed life_1000 run data modify storage secret_milestones:claimed life_1000 set value []
 execute unless data storage secret_milestones:claimed log_100k run data modify storage secret_milestones:claimed log_100k set value []
+execute unless data storage secret_milestones:claimed ore_mine run data modify storage secret_milestones:claimed ore_mine set value []
 execute unless data storage secret_milestones:claimed deep_mine run data modify storage secret_milestones:claimed deep_mine set value []
 execute unless data storage secret_milestones:claimed soil_250k run data modify storage secret_milestones:claimed soil_250k set value []
 execute unless data storage secret_milestones:claimed movement run data modify storage secret_milestones:claimed movement set value []

@@ -13,8 +13,10 @@ execute as @a[scores={sm.dmined=1..}] run function secret_milestones:milestone/d
 # Hito 7: solo corre para quien taló troncos en este tick (y ahí el Woodozer tala el árbol)
 function secret_milestones:gen/log_mined
 execute as @a[scores={sm.lmined=1..}] run function secret_milestones:milestone/log_100k/on_mine
-# Hito 16: solo corre para quien minó deepslate, tuff o menas de deepslate en este tick
+# Hito 17: solo corre para quien minó deepslate, tuff o menas de deepslate en este tick
 function secret_milestones:gen/deep_mined
+# Hito 16: solo corre para quien minó menas de piedra en este tick
+function secret_milestones:gen/ore_mined
 # Hito 5: solo corre para quien excavó bloques blandos en este tick (y ahí atrae la Terra Magnet)
 function secret_milestones:gen/soil_mined
 execute as @a[scores={sm.smined=1..}] run function secret_milestones:milestone/soil_250k/on_mine

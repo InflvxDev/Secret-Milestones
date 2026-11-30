@@ -1,0 +1,15 @@
+# GENERADO por tools/generate.py: no editar a mano
+# Interno: en el bloque de una mena. Deja cuál es en tmp pl.b
+execute if block ~ ~ ~ minecraft:coal_ore run return run data modify storage secret_milestones:tmp pl.b set value "coal_ore"
+execute if block ~ ~ ~ minecraft:copper_ore run return run data modify storage secret_milestones:tmp pl.b set value "copper_ore"
+execute if block ~ ~ ~ minecraft:iron_ore run return run data modify storage secret_milestones:tmp pl.b set value "iron_ore"
+execute if block ~ ~ ~ minecraft:redstone_ore run return run data modify storage secret_milestones:tmp pl.b set value "redstone_ore"
+execute if block ~ ~ ~ minecraft:lapis_ore run return run data modify storage secret_milestones:tmp pl.b set value "lapis_ore"
+execute if block ~ ~ ~ minecraft:gold_ore run return run data modify storage secret_milestones:tmp pl.b set value "gold_ore"
+execute if block ~ ~ ~ minecraft:emerald_ore run return run data modify storage secret_milestones:tmp pl.b set value "emerald_ore"
+execute if block ~ ~ ~ minecraft:deepslate_diamond_ore run return run data modify storage secret_milestones:tmp pl.b set value "deepslate_diamond_ore"
+execute if block ~ ~ ~ minecraft:deepslate_redstone_ore run return run data modify storage secret_milestones:tmp pl.b set value "deepslate_redstone_ore"
+execute if block ~ ~ ~ minecraft:deepslate_gold_ore run return run data modify storage secret_milestones:tmp pl.b set value "deepslate_gold_ore"
+execute if block ~ ~ ~ minecraft:deepslate_iron_ore run return run data modify storage secret_milestones:tmp pl.b set value "deepslate_iron_ore"
+execute if block ~ ~ ~ minecraft:deepslate_copper_ore run return run data modify storage secret_milestones:tmp pl.b set value "deepslate_copper_ore"
+execute if block ~ ~ ~ minecraft:deepslate_lapis_ore run return run data modify storage secret_milestones:tmp pl.b set value "deepslate_lapis_ore"

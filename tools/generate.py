@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Secret-Milestones - genera lo repetitivo de los hitos 1, 3, 4, 5, 7, 8, 10, 11, 13, 14, 15 y 16.
+"""Secret-Milestones - genera lo repetitivo de los hitos 1, 3, 4, 5, 7, 8, 10, 11, 13, 14, 15, 16 y 17.
 
 Hito 3 (Return by Death): advancement/death.json, gen/death_* y tags/damage_type/death/ (formas de morir).
 Hito 1 (CleptoKey): advancement/loot_open.json y gen/loot_hits (cofres de botín).
@@ -7,7 +7,8 @@ Hito 4 (Españita Chaos Bow): advancement/bow_kill.json y gen/bow_*.
 Hito 10 (Debris Finder): advancement/debris_place.json, gen/debris_* y gen/radar.
 Hito 8 (RedKeyStone): gen/red_* (lista de componentes y qué gira la llave).
 Hito 7 (Woodozer): gen/log_*, gen/fell_start y gen/fell/ (tipos de tronco y la tala).
-Hito 16 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
+Hito 16 (Forge Pick): gen/ore_* y loot_table/blocks/ de hierro, oro y cobre (menas y el fundido).
+Hito 17 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
 Hito 5 (Terra Magnet): gen/soil_* y tags/item/soil.json (bloques blandos y lo que atrae).
 Hito 13 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada dirección).
 Hito 15 (Aegis Heart): advancement/hurt_*, gen/hurt_* y tags/entity_type/ (tramos de daño y atacantes).
@@ -391,7 +392,7 @@ def generate_logs():
     print(f"troncos: {len(LOGS)} tipos")
 
 
-# --- Hito 16: minar en las cuevas profundas, y la DeepMine Crown
+# --- Hito 17: minar en las cuevas profundas, y la DeepMine Crown
 # (bloque, meta, nombre en el panel, cómo se protege)
 # Metas según cuánto sale de cada uno por chunk en deepslate (datos de 26.4): diamante ~29,
 # hierro ~28 más las vetas, oro ~26, redstone ~41, lapislázuli ~17, cobre ~8 (casi todo está sobre Y=0).
@@ -982,6 +983,165 @@ def generate_loot():
     print(f"botín: {len(LOOT)} tipos de cofre")
 
 
+# --- Hito 16: minar las menas de piedra (las de deepslate son del hito 17), y la Forge Pick que funde al minar
+# Las mismas reglas que las menas del DeepMine: con Toque de seda no cuentan (la mena solo se consigue así,
+# y al romperla sin él ya no vuelve), así cada mena natural cuenta una sola vez. Fortuna no ayuda: se
+# cuentan bloques. Metas según cuánto sale de cada una en piedra: el oro y la redstone salen sobre todo en
+# deepslate, y la esmeralda solo en las montañas. El diamante no entra: en piedra casi no sale.
+# (bloque, meta, nombre en el panel)
+ORES = [
+    ("coal_ore", 15000, "Carbón"),
+    ("copper_ore", 15000, "Cobre"),
+    ("iron_ore", 8000, "Hierro"),
+    ("redstone_ore", 2000, "Redstone"),
+    ("lapis_ore", 1500, "Lapislázuli"),
+    ("gold_ore", 1500, "Oro"),
+    ("emerald_ore", 500, "Esmeralda"),
+]
+# Forge Pick: lo que funde (mena -> material crudo, lingote, cantidad base o None si es 1), también en deepslate.
+# Reemplaza loot_table/blocks/ de esas menas: igual que las de 26.4, con una rama más para la Forge Pick.
+SMELT = [
+    ("iron_ore", "raw_iron", "iron_ingot", None),
+    ("deepslate_iron_ore", "raw_iron", "iron_ingot", None),
+    ("gold_ore", "raw_gold", "gold_ingot", None),
+    ("deepslate_gold_ore", "raw_gold", "gold_ingot", None),
+    ("copper_ore", "raw_copper", "copper_ingot", (2, 5)),
+    ("deepslate_copper_ore", "raw_copper", "copper_ingot", (2, 5)),
+]
+
+
+def generate_ores():
+    fn = os.path.join("data", NS, "function", "gen")
+    write(
+        os.path.join(fn, "ore_load.mcfunction"),
+        HEADER + "# Lo minado de cada mena de piedra desde el último tick\n"
+        + "".join(f"scoreboard objectives add sm.or.{b} minecraft.mined:minecraft.{b}\n" for b, *_ in ORES)
+        + f"scoreboard players set #ore_goal sm.calc {len(ORES)}\n",
+    )
+    write(os.path.join(fn, "ore_uninstall.mcfunction"),
+          HEADER + "".join(f"scoreboard objectives remove sm.or.{b}\n" for b, *_ in ORES))
+    write(
+        os.path.join(fn, "ore_mined.mcfunction"),
+        HEADER + "# Cada tick: lo minado de cada mena de piedra\n"
+        + "".join(f'execute as @a[scores={{sm.or.{b}=1..}}] run function {NS}:milestone/ore_mine/ore {{k:"{b}",g:{g}}}\n'
+                  for b, g, _ in ORES),
+    )
+    prog = [HEADER, "# Interno: {id}. Fila del panel\n",
+            f"$execute store result storage {NS}:tmp row.done int 1 run data get storage {NS}:ores p$(id).done\n"]
+    for b, *_ in ORES:
+        prog.append(f"$execute store result storage {NS}:tmp row.{b} int 1 run data get storage {NS}:ores p$(id).{b}\n")
+    prog.append(f"function {NS}:gen/ore_progress_text with storage {NS}:tmp row\n")
+    write(os.path.join(fn, "ore_progress.mcfunction"), "".join(prog))
+    rows = [ORES[i:i + 4] for i in range(0, len(ORES), 4)]
+    extra = ['{text:"\\n' + "  ·  ".join(f"{n} $({b})/{g}" for b, g, n in row) + '",color:"gray"}' for row in rows]
+    write(
+        os.path.join(fn, "ore_progress_text.mcfunction"),
+        HEADER + "# Interno: lo que dejó gen/ore_progress en tmp row\n"
+        + f'$data modify storage {NS}:tmp line set value {{text:"  $(done)/{len(ORES)} menas",color:"#FF7A1A",extra:[{",".join(extra)}]}}\n',
+    )
+    # Fundido: Toque de seda da la mena, la Forge Pick el lingote (con la misma Fortuna) y lo demás el material crudo
+    forge = {"type": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:custom_data": {NS: "forge_pick"}}}}
+    for ore, raw, ingot, count in SMELT:
+        mods = []
+        if count:
+            mods.append({"type": "minecraft:set_count", "count": {"type": "minecraft:uniform", "max": count[1], "min": count[0]}})
+        mods += [
+            {"type": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"},
+            {"type": "minecraft:explosion_decay"},
+        ]
+        table = {
+            "type": "minecraft:block",
+            "pools": [{
+                "entries": [{
+                    "type": "minecraft:alternatives",
+                    "children": [
+                        {"type": "minecraft:item", "condition": "minecraft:tool/can_silk_touch", "name": f"minecraft:{ore}"},
+                        {"type": "minecraft:item", "condition": forge, "modifier": mods, "name": f"minecraft:{ingot}"},
+                        {"type": "minecraft:item", "modifier": mods, "name": f"minecraft:{raw}"},
+                    ],
+                }],
+                "rolls": 1,
+            }],
+            "random_sequence": f"minecraft:blocks/{ore}",
+        }
+        write(os.path.join("data", "minecraft", "loot_table", "blocks", f"{ore}.json"), json.dumps(table, indent=2) + "\n")
+    print(f"menas: {len(ORES)} de piedra, {len(SMELT)} que funde la Forge Pick")
+
+
+# --- Hitos 16 y 17: las menas colocadas no cuentan al minarlas (el mismo método que el debris del hito 10)
+# Con o sin Toque de seda cuentan las menas naturales. Cada mena colocada se anota por su posición exacta
+# y de qué mena es (storage ore_marks), para todo el server: al minarla no cuenta para nadie, y colocar no
+# resta progreso. placed_block evalúa con origen en el centro del bloque: la distancia al jugador en cada eje
+# dice en qué franja [k, k+1) está, y gen/ore_candidates prueba los 8 bloques posibles.
+def ore_blocks():
+    return [b for b, *_ in ORES] + [b for b, _, _, k in DEEP if k == "ore"]
+
+
+def generate_ore_marks():
+    base = os.path.join("data", NS)
+    blocks = ore_blocks()
+    write(os.path.join(base, "tags", "block", "ores.json"),
+          json.dumps({"values": [f"minecraft:{b}" for b in blocks]}, indent=2) + "\n")
+    criteria, groups, hits = {}, [], [HEADER + "# En qué franja de cada eje quedó la mena colocada\n"]
+    for axis in "xyz":
+        group = []
+        for k in range(PLACE_REACH + 1):
+            far = k == PLACE_REACH
+            name = f"{axis}{k}"
+            band = {"min": float(k)} if far else {"min": float(k), "max": k + 1 - 1e-9}
+            criteria[name] = {
+                "trigger": "minecraft:placed_block",
+                "conditions": {
+                    "location": {
+                        "type": "minecraft:all_of",
+                        "terms": [
+                            {"type": "minecraft:match_block", "blocks": f"#{NS}:ores"},
+                            {
+                                "type": "minecraft:entity_properties",
+                                "entity": "this",
+                                "predicate": {"minecraft:distance": {axis: band}},
+                            },
+                        ],
+                    }
+                },
+            }
+            group.append(name)
+            hits.append(
+                f"execute if entity @s[advancements={{{NS}:ore_place={{{name}=true}}}}] "
+                f'run function {NS}:milestone/debris_beacon/hit {{axis:"{axis}",o:"{k + 0.5 - 1e-6:.6f}",e:"{k + 0.5 + 1e-6:.6f}"}}\n'
+            )
+        groups.append(group)
+    advancement = {"criteria": criteria, "requirements": groups, "rewards": {"function": f"{NS}:milestone/ore_mark/on_place"}}
+    write(os.path.join(base, "advancement", "ore_place.json"), json.dumps(advancement, indent=2) + "\n")
+    fn = os.path.join(base, "function", "gen")
+    write(os.path.join(fn, "ore_place_hits.mcfunction"), "".join(hits))
+    cand = [HEADER + "# Interno: {x, y, z, xe, ye, ze}. Los bloques donde pudo quedar, el más probable primero\n"]
+    edges = sorted([(i, j, k) for i in (0, 1) for j in (0, 1) for k in (0, 1)], key=sum)
+    for edge in edges:
+        for sx in ("", "-"):
+            for sy in ("", "-"):
+                for sz in ("", "-"):
+                    where = " ".join(
+                        f"~{sign}$({axis}{'e' if e else ''})" for sign, axis, e in zip((sx, sy, sz), "xyz", edge)
+                    )
+                    cand.append(
+                        f"$execute if score #found sm.calc matches 0 positioned {where} "
+                        f"if block ~ ~ ~ #{NS}:ores run function {NS}:milestone/ore_mark/candidate\n"
+                    )
+    write(os.path.join(fn, "ore_candidates.mcfunction"), "".join(cand))
+    write(
+        os.path.join(fn, "ore_kind.mcfunction"),
+        HEADER + "# Interno: en el bloque de una mena. Deja cuál es en tmp pl.b\n"
+        + "".join(f'execute if block ~ ~ ~ minecraft:{b} run return run data modify storage {NS}:tmp pl.b set value "{b}"\n'
+                  for b in blocks),
+    )
+    around = [HEADER + "# Las 27 zonas alrededor del jugador, primero la suya\n"]
+    for x, y, z in [(x, y, z) for x in (0, -1, 1) for y in (0, -1, 1) for z in (0, -1, 1)]:
+        around.append(f"execute if score #left sm.calc matches 1.. run function {NS}:milestone/ore_mark/scan {{x:{x},y:{y},z:{z}}}\n")
+    write(os.path.join(fn, "ore_around.mcfunction"), "".join(around))
+    print(f"menas colocadas: {len(blocks)} menas que se anotan")
+
+
 # --- Estadísticas para StatsCraft (si está instalado) ---------------------------------------------
 # Lo que ven los jugadores en StatsCraft cuando el admin activa la estadística de un hito. Nunca sale el
 # nombre de la recompensa: el hito se llama "Hito Secreto #N" (N = su número en milestone/registry) y el
@@ -1040,6 +1200,8 @@ def stats_list():
         ("life_1000", "Sobrevivir sin morir (tiempo jugado, sin AFK)", I, "item/clock_00",
          [part("Días sin morir", "life", "", f="g", g=24000000)]),
         ("log_100k", "Talar troncos", B, "block/oak_log", [part("Troncos", "logs", ".valid", g=100000)]),
+        ("ore_mine", "Minar menas de piedra (no de deepslate)", B, "block/iron_ore",
+         [part(name, "ores", "." + b, g=goal) for b, goal, name in ORES]),
         ("deep_mine", "Minar en las cuevas profundas", B, "block/deepslate", deep),
         ("soil_250k", "Excavar bloques blandos (tierra, arena, grava, nieve, barro...)", B, "block/dirt",
          [part("Bloques blandos", "soils", ".valid", g=250000)]),
@@ -1096,6 +1258,8 @@ def generate_stats():
 generate_stats()
 generate_death()
 generate_loot()
+generate_ores()
+generate_ore_marks()
 generate_food()
 generate_harvest()
 generate_hurt()
