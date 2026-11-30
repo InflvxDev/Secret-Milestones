@@ -1,5 +1,5 @@
 # Interno: recompensa y aviso. Solo lo ve @s, para no revelar el secreto.
-# También lo usa "Probar hito" del panel, por eso aquí no se marca como cobrado.
+# También lo usa "Probar hito" del panel, por eso aquí no se marca como obtenido.
 function secret_milestones:reward/eternal_feast
 title @s times 10 80 20
 title @s subtitle {text:"Eternal Feast",color:"#FFA94D"}

@@ -29,8 +29,9 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 | 20 | Conseguir las 4 piezas de armadura secretas (hitos 7, 14, 17 y 19) | **Españita Chaos Sword**: espada de netherita irrompible con Filo V, Castigo V, Perdición de los artrópodos V, Botín V y Barrido V; en la mano da Fuerza II, y sus golpes a veces dan un efecto negativo |
 | 21 | Sobrevivir 1000 días del juego sin morir, en tiempo jugado | **Kars Totem**: tótem encantado que vuelve cada vez que te salva y da Regeneración I en la segunda mano |
 | 22 | Conseguir las 3 armas secretas (hitos 5, 13 y 20) | **Españita Chaos Trident**: tridente irrompible con Lealtad III, Canalización, Empalamiento V y Botín V; lanzado normal sale con Propulsión aunque no llueva, y agachado al lanzarlo vuela y a veces le cae un rayo a lo que golpea aunque no haya tormenta |
+| 23 | **Hito de Platino:** completar todos los demás hitos (se anuncia a todo el servidor) | **Relicario de Platino**: estrella del Nether encantada; clic derecho para recuperar una recompensa de hito perdida, cada una una sola vez |
 
-- Cada jugador cobra cada hito **una sola vez**.
+- Cada jugador obtiene cada hito **una sola vez**.
 - **Cuenta desde que se instala** el datapack: todos empiezan en 0.
 - Del hito 10 solo cuenta `stone`: no deepslate, granito, cobblestone ni otras variantes. En creativo no suma.
 - El aviso solo lo ve quien lo consigue.
@@ -246,9 +247,9 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 - La Náusea solo se nota en jugadores, y los mobs muertos vivientes son inmunes al Wither. La piedra de afilar le quita los encantamientos, también el Caos.
 
 ## Reglas del hito de la armadura
-- Cuenta haber **cobrado** los 4 hitos de armadura: DeepMine Crown (17), Aegis Heart (15), Dash Shadow (13) y Farlands Explorer (6). No hace falta tenerlas encima, y perder una no lo quita.
+- Cuenta haber **obtenido** los 4 hitos de armadura: DeepMine Crown (17), Aegis Heart (15), Dash Shadow (13) y Farlands Explorer (6). No hace falta tenerlas encima, y perder una no lo quita.
 - Las que se sacan con "Obtener recompensa" del panel no cuentan.
-- Si ya cobró las 4 antes de esta versión, la espada llega sola en el siguiente segundo.
+- Si ya obtuvo las 4 antes de esta versión, la espada llega sola en el siguiente segundo.
 
 ## Thorfinn Harvest
 Por Thorfinn, de Vinland Saga.
@@ -278,9 +279,9 @@ Por Thorfinn, de Vinland Saga.
 - **Ojo:** la piedra de afilar le quita los encantamientos, también el Caos.
 
 ## Reglas del hito de las herramientas
-- Cuenta haber **cobrado** los 4 hitos de herramientas: un pico (Chunk Destroyer Infinitum, 10, Debris Finder, 11, **o** Forge Pick, 18), Woodozer (8), Terra Magnet (6) y Thorfinn Harvest (12). No hace falta tenerlas encima, y perder una no lo quita.
+- Cuenta haber **obtenido** los 4 hitos de herramientas: un pico (Chunk Destroyer Infinitum, 10, Debris Finder, 11, **o** Forge Pick, 18), Woodozer (8), Terra Magnet (6) y Thorfinn Harvest (12). No hace falta tenerlas encima, y perder una no lo quita.
 - Las que se sacan con "Obtener recompensa" del panel no cuentan.
-- Si ya cobró las 4 antes de esta versión, el mazo llega solo en el siguiente segundo.
+- Si ya obtuvo las 4 antes de esta versión, el mazo llega solo en el siguiente segundo.
 
 ## Españita Chaos Trident
 - **Encantamientos:** Lealtad III, Canalización, Empalamiento V y Botín V. En vanilla el tridente no acepta Botín. Sin maldiciones. Trae también **Caos**, un encantamiento propio del datapack (otro que el de la espada y el del mazo, con el mismo nombre) que es el que invoca los rayos y hace la Propulsión.
@@ -293,9 +294,9 @@ Por Thorfinn, de Vinland Saga.
 - **Ojo:** la piedra de afilar le quita los encantamientos, también el Caos.
 
 ## Reglas del hito de las armas
-- Cuenta haber **cobrado** los 3 hitos de armas: Españita Chaos Bow (4), Españita Chaos Sword (18) y Españita Chaos Mace (12). No hace falta tenerlas encima, y perder una no lo quita.
+- Cuenta haber **obtenido** los 3 hitos de armas: Españita Chaos Bow (4), Españita Chaos Sword (18) y Españita Chaos Mace (12). No hace falta tenerlas encima, y perder una no lo quita.
 - Las que se sacan con "Obtener recompensa" del panel no cuentan.
-- Si ya cobró las 3 antes de esta versión, el tridente llega solo en el siguiente segundo.
+- Si ya obtuvo las 3 antes de esta versión, el tridente llega solo en el siguiente segundo.
 
 ## Eternal Feast
 - **No se gasta:** al comerlo vuelve a la misma mano, listo para el siguiente. Se come como cualquier comida (1,6 segundos) y **siempre se puede comer**, aunque no tengas hambre. Si justo al terminar de comer ves un cuenco vacío, es solo visual: en menos de un segundo vuelve a verse lleno.
@@ -309,6 +310,23 @@ Por Thorfinn, de Vinland Saga.
 - **Torta:** cuenta cada porción comida (una torta son 7).
 - **No entra la manzana de oro encantada:** no se craftea y solo sale en cofres, así que 500 sería casi imposible.
 - En creativo no suma. La lista está en `tools/generate.py` (`FOODS`). Después de editarla ejecuta `python tools/generate.py`, y cambia también los textos en `milestone/registry`.
+
+## Relicario de Platino
+- **Clic derecho:** abre una lista con las recompensas de los hitos que obtuviste. Elige una y la recibes.
+- **Cada recompensa se recupera una sola vez.** Las que ya recuperaste salen tachadas.
+- **Sin duplicar:** no la da si ya la tienes encima (inventario, armadura o segunda mano) ni en el cofre de ender. Es para lo que se perdió (lava, vacío, muerte, desapareció del suelo).
+- No se puede recuperar el propio Relicario. La lista usa `/trigger sm.relic`, que no necesita OP.
+
+## Reglas del hito de platino
+- Cuenta haber **obtenido** todos los demás hitos (no tener sus recompensas): perder una no lo quita, y las de "Obtener recompensa" del panel no cuentan.
+- Se ajusta solo: la lista sale de `milestone/registry` (`gen/platinum`, `python tools/generate.py`), así que un hito nuevo también entra.
+- **Es el único hito que se anuncia a todo el servidor**, con el nombre del jugador. "Probar hito" del panel no lo anuncia.
+
+## Objetos de hito ajenos
+- Una recompensa de hito solo la puede tener **quien obtuvo ese hito**. Si a otro jugador le llega (se la pasan, la recoge del suelo o la saca de un cofre), **sale de su inventario** al instante y cae delante de él, tal cual (encantamientos, nombre, todo). Tarda 5 segundos en poder recogerse.
+- Revisa inventario, armadura y segunda mano. En cofres, el cofre de ender, shulkers o en el suelo no hace nada: guardarla está permitido, tenerla encima no.
+- **Exentos:** creativo, espectador y los OP. Un datapack no puede saber quién es OP, así que usa la etiqueta `sm.op`: se pone sola al abrir el panel (`/function secret_milestones:menu`, que requiere OP), o a mano con `/tag <jugador> add sm.op` (y `/tag <jugador> remove sm.op` para quitarla).
+- El arco (Chaos Bow) y el Chunk Destroyer se reconocen por sus encantamientos (Infinidad con Reparación, Eficiencia X), que en survival no se pueden conseguir; el resto, por su marca interna. La lista sale de `milestone/registry` (`tools/generate.py`, `REWARD_PRED`).
 
 ## Contra los generadores de stone
 - **Cupo por zona:** cada zona de 16x16x16 (según dónde está parado el jugador) le cuenta hasta 5500 stone a cada jugador. En una zona natural caben 4096 bloques. Un generador fijo deja de sumar a los 5500, sin avisar.
@@ -332,7 +350,7 @@ Si también está instalado [StatsCraft](../StatsCraft), el admin puede mostrarl
 
 - **Activar estadística** (en el detalle de cada hito) lo muestra en StatsCraft, en **★ Hitos Secretos**. El mismo botón lo desactiva. En la lista, los hitos activos salen con **◆ Estadística**, y abajo están **Activar todas** y **Desactivar todas**.
 - **Sin spoilers:** el hito sale como **Hito Secreto #N** (su número en esta lista), con el ícono de lo que se pide (piedra, trigo...), nunca con el nombre ni el ícono de la recompensa.
-- Cada jugador ve **qué se pide** y **cuánto lleva**, pero la meta sale como **???**: `12345 / ???`. Al llegar a la meta de una parte sale **✔ Completado** (sin el número, para no revelarla). En la lista de hitos, **✔** marca los que ya cobró.
+- Cada jugador ve **qué se pide** y **cuánto lleva**, pero la meta sale como **???**: `12345 / ???`. Al llegar a la meta de una parte sale **✔ Completado** (sin el número, para no revelarla). En la lista de hitos, **✔** marca los que ya obtuvo.
 - Los hitos que piden varias cosas abren una lista con cada parte y lo que lleva en cada una, y cada parte tiene su ranking: cuevas profundas (8), menas de piedra (7), bóvedas (2), aldeanos (3), cosecha (7), daño (5), movimiento (3), redstone (16 + total) y banquete (40 + total). El ranking incluye a los desconectados.
 - Lo que muestra cada hito está en `tools/generate.py` (`stats_list`; el número de cada hito es su posición en `milestone/registry`, que va de más fácil a más difícil). Después de editarlo ejecuta `python tools/generate.py`.
 - **Si falta StatsCraft:** el panel avisa arriba en rojo y los botones de estadísticas dan un error de admin sin cambiar nada. Todo lo demás funciona igual. Lo activado queda guardado para cuando se instale.
@@ -341,7 +359,7 @@ Si también está instalado [StatsCraft](../StatsCraft), el admin puede mostrarl
 ## Notas
 - Con **Wearbound**, el pico necesita el tier de diamante desbloqueado, como cualquier pico de netherita.
 - En el yunque, un libro de Eficiencia baja el Chunk Destroyer a Eficiencia V (regla de vanilla).
-- Desinstalar: `/function secret_milestones:uninstall` y después quitar el datapack. Se conservan el progreso, los cupos y quién cobró, por si se reinstala.
+- Desinstalar: `/function secret_milestones:uninstall` y después quitar el datapack. Se conservan el progreso, los cupos y quién obtuvo, por si se reinstala.
 
 ## Agregar un hito
 1. La condición: un score (como `sm.valid`) o un predicate.

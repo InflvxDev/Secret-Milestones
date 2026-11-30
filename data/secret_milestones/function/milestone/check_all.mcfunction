@@ -1,5 +1,5 @@
 # Interno: una línea por hito.
-# Se usa @e y no @a para saltar a los muertos: cobran al reaparecer.
+# Se usa @e y no @a para saltar a los muertos: obtienen al reaparecer.
 scoreboard players set #t sm.calc 0
 # Cada 5 segundos #t5 vale 0 (para la Regeneración del Kars Totem)
 scoreboard players add #t5 sm.calc 1
@@ -49,9 +49,11 @@ execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.harv=1..}] if
 # Hito 15: primero se suma lo comido
 execute as @a run function secret_milestones:milestone/feast_500/tally
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.food=1..}] if score @s sm.food >= #food_goal sm.calc run function secret_milestones:milestone/feast_500/check
-# Hito 20: va al final para que, si una pieza se cobra en este segundo, la espada llegue en el mismo
+# Hito 20: va al final para que, si una pieza se obtiene en este segundo, la espada llegue en el mismo
 execute as @e[type=minecraft:player,gamemode=!spectator] run function secret_milestones:milestone/armor_set/check
 # Hito 13: igual, con las 4 herramientas
 execute as @e[type=minecraft:player,gamemode=!spectator] run function secret_milestones:milestone/tool_set/check
-# Hito 22: después de la espada y el mazo, para que si uno se cobra en este segundo el tridente llegue en el mismo
+# Hito 22: después de la espada y el mazo, para que si uno se obtiene en este segundo el tridente llegue en el mismo
 execute as @e[type=minecraft:player,gamemode=!spectator] run function secret_milestones:milestone/weapon_set/check
+# Hito 23: al final de todo, para que si el último hito se obtiene en este segundo el platino llegue en el mismo
+execute as @e[type=minecraft:player,gamemode=!spectator] run function secret_milestones:milestone/platinum/check

@@ -76,6 +76,12 @@ execute as @a[scores={sm.vt.k=1..}] run function secret_milestones:milestone/vil
 execute as @e[type=minecraft:player,scores={sm.cgq=1..}] at @s run function secret_milestones:item/control_gem/drop
 execute as @a[gamemode=!spectator] if items entity @s weapon.* minecraft:emerald[minecraft:custom_data~{secret_milestones:"control_gem"}] run function secret_milestones:item/control_gem/hold
 scoreboard players remove @a[scores={sm.cgheld=1..}] sm.cgheld 1
+# Hito 23: botones del Relicario, y su clic derecho mantenido (baja a 0 al soltar)
+execute as @a[scores={sm.relic=1..}] run function secret_milestones:item/relic/pick
+scoreboard players remove @a[scores={sm.ruse=1..}] sm.ruse 1
+# Objetos de hito: quien no obtuvo ese hito no los puede tener. Exentos: creativo, espectador y los OP
+# (sm.op: lo pone /function secret_milestones:menu, que requiere OP, o /tag <jugador> add sm.op)
+execute as @e[type=minecraft:player,gamemode=!creative,gamemode=!spectator,tag=!sm.op,tag=!sm.admin] run function secret_milestones:gen/guard
 # sm.mkuse: 5 mientras mantiene el clic derecho con TheMasterKey; baja a 0 al soltar (una bóveda por clic)
 scoreboard players remove @a[scores={sm.mkuse=1..}] sm.mkuse 1
 # sm.huse: 2 mientras mantiene el clic derecho con la azada; baja a 0 al soltar (un lanzamiento por clic)

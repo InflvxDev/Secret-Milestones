@@ -1,0 +1,25 @@
+# GENERADO por tools/generate.py: no editar a mano
+# Interno: @s no está exento (milestone/guard). Revisa cada objeto de hito que tenga encima.
+execute if function secret_milestones:gen/reward_has/cleptokey run function secret_milestones:guard/check {m:"loot_500",p:'*[minecraft:custom_data~{secret_milestones:"cleptokey"}]'}
+execute if function secret_milestones:gen/reward_has/abyss_hook run function secret_milestones:guard/check {m:"treasure_500",p:'*[minecraft:custom_data~{secret_milestones:"abyss_hook"}]'}
+execute if function secret_milestones:gen/reward_has/return_by_death run function secret_milestones:guard/check {m:"death_all",p:'*[minecraft:custom_data~{secret_milestones:"return_by_death"}]'}
+execute if function secret_milestones:gen/reward_has/master_key run function secret_milestones:guard/check {m:"vault_open",p:'*[minecraft:custom_data~{secret_milestones:"master_key"}]'}
+execute if function secret_milestones:gen/reward_has/chaos_bow run function secret_milestones:guard/check {m:"bow_all",p:'minecraft:bow[minecraft:enchantments~[{enchantments:"minecraft:infinity"},{enchantments:"minecraft:mending"}]]'}
+execute if function secret_milestones:gen/reward_has/terra_magnet run function secret_milestones:guard/check {m:"soil_250k",p:'*[minecraft:custom_data~{secret_milestones:"terra_magnet"}]'}
+execute if function secret_milestones:gen/reward_has/farlands_explorer run function secret_milestones:guard/check {m:"farlands",p:'*[minecraft:custom_data~{secret_milestones:"farlands_explorer"}]'}
+execute if function secret_milestones:gen/reward_has/woodozer run function secret_milestones:guard/check {m:"log_100k",p:'*[minecraft:custom_data~{secret_milestones:"woodozer"}]'}
+execute if function secret_milestones:gen/reward_has/red_power run function secret_milestones:guard/check {m:"redstone_1000",p:'*[minecraft:custom_data~{secret_milestones:"red_power"}]'}
+execute if function secret_milestones:gen/reward_has/chunk_destroyer run function secret_milestones:guard/check {m:"stone_1m",p:'minecraft:netherite_pickaxe[minecraft:enchantments~[{enchantments:"minecraft:efficiency",levels:{min:10}}]]'}
+execute if function secret_milestones:gen/reward_has/debris_finder run function secret_milestones:guard/check {m:"debris_beacon",p:'*[minecraft:custom_data~{secret_milestones:"debris_finder"}]'}
+execute if function secret_milestones:gen/reward_has/thorfinn_harvest run function secret_milestones:guard/check {m:"harvest",p:'*[minecraft:custom_data~{secret_milestones:"thorfinn_harvest"}]'}
+execute if function secret_milestones:gen/reward_has/chaos_mace run function secret_milestones:guard/check {m:"tool_set",p:'*[minecraft:custom_data~{secret_milestones:"chaos_mace"}]'}
+execute if function secret_milestones:gen/reward_has/dash_shadow run function secret_milestones:guard/check {m:"movement",p:'*[minecraft:custom_data~{secret_milestones:"dash_shadow"}]'}
+execute if function secret_milestones:gen/reward_has/eternal_feast run function secret_milestones:guard/check {m:"feast_500",p:'*[minecraft:custom_data~{secret_milestones:"eternal_feast"}]'}
+execute if function secret_milestones:gen/reward_has/control_gem run function secret_milestones:guard/check {m:"villager_deal",p:'*[minecraft:custom_data~{secret_milestones:"control_gem"}]'}
+execute if function secret_milestones:gen/reward_has/aegis_heart run function secret_milestones:guard/check {m:"hurt",p:'*[minecraft:custom_data~{secret_milestones:"aegis_heart"}]'}
+execute if function secret_milestones:gen/reward_has/forge_pick run function secret_milestones:guard/check {m:"ore_mine",p:'*[minecraft:custom_data~{secret_milestones:"forge_pick"}]'}
+execute if function secret_milestones:gen/reward_has/deepmine_crown run function secret_milestones:guard/check {m:"deep_mine",p:'*[minecraft:custom_data~{secret_milestones:"deepmine_crown"}]'}
+execute if function secret_milestones:gen/reward_has/chaos_sword run function secret_milestones:guard/check {m:"armor_set",p:'*[minecraft:custom_data~{secret_milestones:"chaos_sword"}]'}
+execute if function secret_milestones:gen/reward_has/kars_totem run function secret_milestones:guard/check {m:"life_1000",p:'*[minecraft:custom_data~{secret_milestones:"kars_totem"}]'}
+execute if function secret_milestones:gen/reward_has/chaos_trident run function secret_milestones:guard/check {m:"weapon_set",p:'*[minecraft:custom_data~{secret_milestones:"chaos_trident"}]'}
+execute if function secret_milestones:gen/reward_has/platinum_relic run function secret_milestones:guard/check {m:"platinum",p:'*[minecraft:custom_data~{secret_milestones:"platinum_relic"}]'}

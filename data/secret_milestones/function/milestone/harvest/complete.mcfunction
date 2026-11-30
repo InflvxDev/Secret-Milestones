@@ -1,5 +1,5 @@
 # Interno: recompensa y aviso. Solo lo ve @s, para no revelar el secreto.
-# También lo usa "Probar hito" del panel, por eso aquí no se marca como cobrado.
+# También lo usa "Probar hito" del panel, por eso aquí no se marca como obtenido.
 function secret_milestones:reward/thorfinn_harvest
 title @s times 10 80 20
 title @s subtitle {text:"Thorfinn Harvest",color:"gold"}

@@ -47,6 +47,10 @@ scoreboard objectives add sm.vgk dummy
 scoreboard objectives add sm.cgq minecraft.dropped:minecraft.emerald
 scoreboard objectives add sm.cgcd dummy
 scoreboard objectives add sm.cgheld dummy
+# Hito 23: meta (gen/platinum_load), botones del Relicario y su clic derecho mantenido (como sm.huse)
+function secret_milestones:gen/platinum_load
+scoreboard objectives add sm.relic trigger
+scoreboard objectives add sm.ruse dummy
 # TheMasterKey: tick del mundo en que se recarga, y el clic derecho mantenido (como sm.huse)
 scoreboard objectives add sm.mkcd dummy
 scoreboard objectives add sm.mkuse dummy
@@ -211,7 +215,7 @@ execute unless data storage secret_milestones:players list run data modify stora
 # Una sola vez: devuelve lo que la versión anterior restó por colocar
 execute unless data storage secret_milestones:db {refunded:1b} run function secret_milestones:milestone/stone_1m/refund
 
-# Quién cobró cada hito, por UUID (así no se repite al cambiar de nick)
+# Quién obtuvo cada hito, por UUID (así no se repite al cambiar de nick)
 execute unless data storage secret_milestones:claimed stone_1m run data modify storage secret_milestones:claimed stone_1m set value []
 execute unless data storage secret_milestones:claimed death_all run data modify storage secret_milestones:claimed death_all set value []
 execute unless data storage secret_milestones:claimed loot_500 run data modify storage secret_milestones:claimed loot_500 set value []
@@ -234,6 +238,7 @@ execute unless data storage secret_milestones:claimed harvest run data modify st
 execute unless data storage secret_milestones:claimed tool_set run data modify storage secret_milestones:claimed tool_set set value []
 execute unless data storage secret_milestones:claimed feast_500 run data modify storage secret_milestones:claimed feast_500 set value []
 execute unless data storage secret_milestones:claimed weapon_set run data modify storage secret_milestones:claimed weapon_set set value []
+execute unless data storage secret_milestones:claimed platinum run data modify storage secret_milestones:claimed platinum set value []
 
 # Estadísticas para StatsCraft (si está instalado): qué muestra cada hito, y cuáles activó el admin
 # (on.<id> = 1b). Va después de gen/bow_goal porque usa su meta.

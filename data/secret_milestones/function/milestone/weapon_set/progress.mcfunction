@@ -1,4 +1,4 @@
-# Interno: {u, ...} (la fila del panel trae el UUID). Qué armas cobró cada jugador.
+# Interno: {u, ...} (la fila del panel trae el UUID). Qué armas obtuvo cada jugador.
 scoreboard players set #n sm.calc 0
 data modify storage secret_milestones:tmp row.b set value "✘"
 data modify storage secret_milestones:tmp row.s set value "✘"

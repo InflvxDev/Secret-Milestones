@@ -1,5 +1,5 @@
 # Desinstalar: /function secret_milestones:uninstall y después quitar el datapack.
-# No borra claimed, players, stone, zones, bow, deaths, loot, vaults, villagers, ores, ore_marks, ore_orphans, debris*, fishing, farlands, redstone, life, logs, log_zones, deep, deep_zones, soils, soil_zones, moves, jump_zones, hurt, hurt_zones, harvest, fruit_marks, feast ni link (qué estadísticas activó el admin): sin esos registros, al reinstalar se
+# No borra claimed, players, stone, zones, bow, deaths, loot, vaults, villagers, relic, ores, ore_marks, ore_orphans, debris*, fishing, farlands, redstone, life, logs, log_zones, deep, deep_zones, soils, soil_zones, moves, jump_zones, hurt, hurt_zones, harvest, fruit_marks, feast ni link (qué estadísticas activó el admin): sin esos registros, al reinstalar se
 # repetirían premios, se perdería el progreso y se vaciarían los cupos de los generadores.
 scoreboard objectives remove sm.calc
 scoreboard objectives remove sm.leave
@@ -18,6 +18,10 @@ scoreboard objectives remove sm.vk.o
 scoreboard objectives remove sm.vn
 scoreboard objectives remove sm.vo
 scoreboard objectives remove sm.mkcd
+scoreboard objectives remove sm.relic
+scoreboard objectives remove sm.ruse
+data remove storage secret_milestones:tmp g
+data remove storage secret_milestones:tmp rp
 scoreboard objectives remove sm.vt.t
 scoreboard objectives remove sm.vt.k
 scoreboard objectives remove sm.vgt
@@ -113,6 +117,7 @@ data remove storage secret_milestones:tmp hv
 data remove storage secret_milestones:tmp fr
 kill @e[type=minecraft:marker,tag=sm.aim]
 tag @a remove sm.admin
+tag @a remove sm.op
 data remove storage secret_milestones:tmp who
 data remove storage secret_milestones:tmp ui
 data remove storage secret_milestones:tmp reg

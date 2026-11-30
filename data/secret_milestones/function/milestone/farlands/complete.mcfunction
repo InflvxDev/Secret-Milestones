@@ -1,5 +1,5 @@
 # Interno: recompensa y aviso. Solo lo ve @s, para no revelar el secreto.
-# También lo usa "Probar hito" del panel, por eso aquí no se marca como cobrado.
+# También lo usa "Probar hito" del panel, por eso aquí no se marca como obtenido.
 function secret_milestones:reward/farlands_explorer
 title @s times 10 80 20
 title @s subtitle {text:"Farlands Explorer",color:"aqua"}

@@ -14,6 +14,7 @@ Hito 14 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada direcci
 Hito 17 (Aegis Heart): advancement/hurt_*, gen/hurt_* y tags/entity_type/ (tramos de daño y atacantes).
 Hito 12 (Thorfinn Harvest): gen/harvest_*, tags/block/harvest_* y tags/item/harvest_* (cultivos, metas y la cadena).
 Hito 15 (Eternal Feast): gen/feast_* (lista de comidas y el ítem, que se vuelve a llenar al comerlo).
+Hito 23 (Platino): gen/platinum* (cuenta los otros hitos), gen/reward_has/, gen/reward_ender/ y gen/guard* (objetos de hito).
 Uso: python tools/generate.py
 
 Casos especiales:
@@ -1260,6 +1261,8 @@ def stats_list():
         ("tool_set", "Conseguir las herramientas secretas", I, "item/iron_pickaxe", [part("Herramientas conseguidas", fn="tool_set", g=4)]),
         ("feast_500", "Comer de cada comida del juego", I, "item/cooked_beef", food),
         ("weapon_set", "Conseguir las armas secretas", I, "item/iron_sword", [part("Armas conseguidas", fn="weapon_set", g=3)]),
+        ("platinum", "Completar todos los hitos secretos", I, "item/nether_star",
+         [part("Hitos obtenidos", fn="platinum", g=len(registry()) - 1)]),
     ]
 
 
@@ -1297,7 +1300,70 @@ def generate_stats():
     print(f"estadísticas: {len(hitos)} hitos, {sum(len(h['parts']) for h in hitos)} rankings")
 
 
+# --- Hito 23 (Platino) y los objetos de hito ---------------------------------------------------------
+# Cómo se reconoce cada recompensa en un inventario. Casi todas llevan custom_data con su nombre; el arco y el
+# Chunk Destroyer no, y se reconocen por encantamientos que en survival no se pueden juntar.
+REWARD_PRED = {
+    "chaos_bow": 'minecraft:bow[minecraft:enchantments~[{enchantments:"minecraft:infinity"},{enchantments:"minecraft:mending"}]]',
+    "chunk_destroyer": 'minecraft:netherite_pickaxe[minecraft:enchantments~[{enchantments:"minecraft:efficiency",levels:{min:10}}]]',
+}
+PLATINUM = "platinum"
+
+
+def registry():
+    """(id, reward) de cada hito, en el orden de milestone/registry."""
+    with open(os.path.join(ROOT, "data", NS, "function", "milestone", "registry.mcfunction"), encoding="utf-8") as f:
+        return re.findall(r'milestones append value \{id:"([a-z0-9_]+)",reward:"([a-z0-9_]+)"', f.read())
+
+
+def reward_pred(r):
+    return REWARD_PRED.get(r, f'*[minecraft:custom_data~{{{NS}:"{r}"}}]')
+
+
+def generate_platinum():
+    fn = os.path.join("data", NS, "function", "gen")
+    hitos = registry()
+    others = [m for m, _ in hitos if m != PLATINUM]
+    # Cuántos hitos obtuvo {u} (todos menos el de platino), en #n
+    write(
+        os.path.join(fn, "platinum.mcfunction"),
+        HEADER + "# Interno: {u}. Cuántos de los otros hitos obtuvo, en #n\nscoreboard players set #n sm.calc 0\n"
+        + "".join(f"$execute if data storage {NS}:claimed {m}[{{u:$(u)}}] run scoreboard players add #n sm.calc 1\n" for m in others),
+    )
+    write(os.path.join(fn, "platinum_load.mcfunction"),
+          HEADER + "# Meta del hito de platino: todos los demás hitos\n"
+          + f"scoreboard players set #plat_goal sm.calc {len(others)}\n")
+    # ¿Tiene @s la recompensa r encima? (inventario, armadura y segunda mano)
+    for m, r in hitos:
+        pr = reward_pred(r)
+        write(
+            os.path.join(fn, "reward_has", f"{r}.mcfunction"),
+            HEADER + f"# Interno: 1 si @s tiene encima la recompensa del hito {m}\n"
+            + "".join(f"execute if items entity @s {s} {pr} run return 1\n" for s in ("container.*", "armor.*", "weapon.offhand"))
+            + "return fail\n",
+        )
+        write(os.path.join(fn, "reward_ender", f"{r}.mcfunction"),
+              HEADER + f"# Interno: 1 si @s tiene en el cofre de ender la recompensa del hito {m}\n"
+              + f"execute if items entity @s enderchest.* {pr} run return 1\nreturn fail\n")
+    # Cada tick, para quien no está exento: los objetos de hitos que no obtuvo salen de su inventario
+    write(
+        os.path.join(fn, "guard.mcfunction"),
+        HEADER + "# Interno: @s no está exento (milestone/guard). Revisa cada objeto de hito que tenga encima.\n"
+        + "".join(f"execute if function {NS}:gen/reward_has/{r} run function {NS}:guard/check "
+                  + "{m:\"" + m + "\",p:'" + reward_pred(r) + "'}\n" for m, r in hitos),
+    )
+    # Todos los espacios donde puede estar (para sacarlo de uno en uno)
+    slots = [f"container.{i}" for i in range(36)] + ["armor.head", "armor.chest", "armor.legs", "armor.feet", "weapon.offhand"]
+    write(
+        os.path.join(fn, "guard_eject.mcfunction"),
+        HEADER + "# Interno: {p}. Saca de @s todo lo que coincide con p\n"
+        + "".join(f'$execute if items entity @s {s} $(p) run function {NS}:guard/drop {{s:"{s}"}}\n' for s in slots),
+    )
+    print(f"platino: {len(others)} hitos, {len(hitos)} recompensas vigiladas")
+
+
 generate_stats()
+generate_platinum()
 generate_death()
 generate_loot()
 generate_ores()

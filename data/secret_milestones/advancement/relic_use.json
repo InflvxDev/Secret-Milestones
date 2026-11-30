@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:nether_star",
+          "predicates": {
+            "minecraft:custom_data": "{secret_milestones:\"platinum_relic\"}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "secret_milestones:item/relic/use"
+  }
+}

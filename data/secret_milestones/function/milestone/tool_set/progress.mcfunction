@@ -1,4 +1,4 @@
-# Interno: {u, ...} (la fila del panel trae el UUID). Qué herramientas cobró cada jugador.
+# Interno: {u, ...} (la fila del panel trae el UUID). Qué herramientas obtuvo cada jugador.
 # El pico vale cualquiera de los tres: Chunk Destroyer, Debris Finder o Forge Pick.
 scoreboard players set #n sm.calc 0
 data modify storage secret_milestones:tmp row.p set value "✘"
