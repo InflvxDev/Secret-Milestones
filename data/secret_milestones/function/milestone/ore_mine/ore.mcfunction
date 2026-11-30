@@ -1,4 +1,4 @@
-# Interno: {k, g}. @s minó una mena de piedra (las de deepslate son del hito 18).
+# Interno: {k, g}. @s minó una mena de piedra (las de deepslate son del hito 19).
 # Con o sin Toque de seda cuenta. Las que alguien colocó no cuentan (ore_mark/check): así poner y romper
 # la misma mena no sirve, y colocar menas de decoración no resta.
 $scoreboard players operation #mined sm.calc = @s sm.or.$(k)

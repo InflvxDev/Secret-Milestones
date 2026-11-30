@@ -37,6 +37,16 @@ scoreboard objectives add sm.vk.n minecraft.used:minecraft.trial_key
 scoreboard objectives add sm.vk.o minecraft.used:minecraft.ominous_trial_key
 scoreboard objectives add sm.vn dummy
 scoreboard objectives add sm.vo dummy
+# Hito 16: trades y aldeanos matados desde el último tick, y lo guardado (trades, curas, matados)
+scoreboard objectives add sm.vt.t minecraft.custom:minecraft.traded_with_villager
+scoreboard objectives add sm.vt.k minecraft.killed:minecraft.villager
+scoreboard objectives add sm.vgt dummy
+scoreboard objectives add sm.vgc dummy
+scoreboard objectives add sm.vgk dummy
+# Control Gem: esmeraldas soltadas, tick del mundo en que se recarga, y si la tenía en la mano (como sm.held)
+scoreboard objectives add sm.cgq minecraft.dropped:minecraft.emerald
+scoreboard objectives add sm.cgcd dummy
+scoreboard objectives add sm.cgheld dummy
 # TheMasterKey: tick del mundo en que se recarga, y el clic derecho mantenido (como sm.huse)
 scoreboard objectives add sm.mkcd dummy
 scoreboard objectives add sm.mkuse dummy
@@ -67,7 +77,7 @@ scoreboard objectives add sm.red dummy
 # RedKeyStone: clic derecho con la caña con zanahoria y espera entre giros
 scoreboard objectives add sm.wrench minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add sm.wcd dummy
-# Hito 20: ticks vivo desde la última muerte (solo conectado), y muertes desde el último segundo.
+# Hito 21: ticks vivo desde la última muerte (solo conectado), y muertes desde el último segundo.
 # Meta: 1000 días de 24000 ticks.
 scoreboard objectives add sm.life dummy
 scoreboard objectives add sm.died deathCount
@@ -89,13 +99,13 @@ scoreboard objectives add sm.log dummy
 # Cuántos troncos le cuenta a cada jugador cada zona de 16x16x16, y cuántos tala el Woodozer de una vez
 scoreboard players set #log_cap sm.calc 1000
 scoreboard players set #fell_cap sm.calc 256
-# Hito 18: lo minado y colocado de cada bloque, cuántos llegaron a su meta, y el cupo por zona
+# Hito 19: lo minado y colocado de cada bloque, cuántos llegaron a su meta, y el cupo por zona
 # de los que se pueden poner y romper (natural: el deepslate llena la zona, una mancha de tuff tiene ~600)
 function secret_milestones:gen/deep_load
 scoreboard objectives add sm.deep dummy
 scoreboard players set #cap_deepslate sm.calc 5500
 scoreboard players set #cap_tuff sm.calc 2000
-# Hito 17: lo minado de cada mena de piedra y cuántas llegaron a su meta (metas en tools/generate.py)
+# Hito 18: lo minado de cada mena de piedra y cuántas llegaron a su meta (metas en tools/generate.py)
 function secret_milestones:gen/ore_load
 scoreboard objectives add sm.ore dummy
 # DeepMine Crown: la tenía puesta el tick anterior
@@ -128,7 +138,7 @@ scoreboard objectives add sm.dair dummy
 scoreboard objectives add sm.dgo dummy
 scoreboard objectives add sm.dpb dummy
 scoreboard objectives add sm.dgt dummy
-# Hito 16: daño recibido antes de la armadura, en décimas de vida (1 corazón = 20), de cada tipo:
+# Hito 17: daño recibido antes de la armadura, en décimas de vida (1 corazón = 20), de cada tipo:
 # golpes, proyectiles, explosiones, fuego y lava, y jefes. Metas en milestone/check_all.
 scoreboard objectives add sm.hmel dummy
 scoreboard objectives add sm.hpro dummy
@@ -145,7 +155,7 @@ scoreboard players set #hcap_fir sm.calc 1000
 scoreboard players set #hcap_bos sm.calc 0
 # Aegis Heart: la tenía puesta el tick anterior
 scoreboard objectives add sm.aworn dummy
-# Hito 19: Españita Chaos Sword. La tenía en la mano el tick anterior, y su probabilidad de caos en milésimas:
+# Hito 20: Españita Chaos Sword. La tenía en la mano el tick anterior, y su probabilidad de caos en milésimas:
 # empieza en #chaos_base, sube #chaos_step por cada golpe sin suerte hasta #chaos_max, y al salir vuelve a empezar.
 scoreboard objectives add sm.sheld dummy
 scoreboard objectives add sm.chaos dummy
@@ -179,7 +189,7 @@ scoreboard objectives add sm.food dummy
 scoreboard players set #feast_boost sm.calc 20
 # sm.fsync: ticks que faltan para volver a mandarle el Eternal Feast al cliente (item/eternal_feast/sync)
 scoreboard objectives add sm.fsync dummy
-# Hito 21: Españita Chaos Trident. Probabilidad de caos de cada impacto del tridente lanzado, en milésimas (como el mazo):
+# Hito 22: Españita Chaos Trident. Probabilidad de caos de cada impacto del tridente lanzado, en milésimas (como el mazo):
 # empieza en #tchaos_base, sube #tchaos_step por impacto sin suerte hasta #tchaos_max. sm.tproc: el rayo va a salir.
 # Propulsión (lanzarlo sin agacharse): sm.tgo = empujar este tick, sm.tfall = sin daño de caída (ticks),
 # sm.tcd = espera hasta la siguiente (#tide_cd, en ticks; 0 = sin espera, se puede spamear como la vanilla).
@@ -206,6 +216,7 @@ execute unless data storage secret_milestones:claimed stone_1m run data modify s
 execute unless data storage secret_milestones:claimed death_all run data modify storage secret_milestones:claimed death_all set value []
 execute unless data storage secret_milestones:claimed loot_500 run data modify storage secret_milestones:claimed loot_500 set value []
 execute unless data storage secret_milestones:claimed vault_open run data modify storage secret_milestones:claimed vault_open set value []
+execute unless data storage secret_milestones:claimed villager_deal run data modify storage secret_milestones:claimed villager_deal set value []
 execute unless data storage secret_milestones:claimed bow_all run data modify storage secret_milestones:claimed bow_all set value []
 execute unless data storage secret_milestones:claimed debris_beacon run data modify storage secret_milestones:claimed debris_beacon set value []
 execute unless data storage secret_milestones:claimed treasure_500 run data modify storage secret_milestones:claimed treasure_500 set value []

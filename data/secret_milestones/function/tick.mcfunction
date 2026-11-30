@@ -13,9 +13,9 @@ execute as @a[scores={sm.dmined=1..}] run function secret_milestones:milestone/d
 # Hito 8: solo corre para quien taló troncos en este tick (y ahí el Woodozer tala el árbol)
 function secret_milestones:gen/log_mined
 execute as @a[scores={sm.lmined=1..}] run function secret_milestones:milestone/log_100k/on_mine
-# Hito 18: solo corre para quien minó deepslate, tuff o menas de deepslate en este tick
+# Hito 19: solo corre para quien minó deepslate, tuff o menas de deepslate en este tick
 function secret_milestones:gen/deep_mined
-# Hito 17: solo corre para quien minó menas de piedra en este tick
+# Hito 18: solo corre para quien minó menas de piedra en este tick
 function secret_milestones:gen/ore_mined
 # Hito 6: solo corre para quien excavó bloques blandos en este tick (y ahí atrae la Terra Magnet)
 function secret_milestones:gen/soil_mined
@@ -69,6 +69,13 @@ execute as @e[type=minecraft:item_display,tag=sm.hb] at @s run function secret_m
 # Hito 4: solo corre para quien abrió una bóveda en este tick
 execute as @a[scores={sm.vk.n=1..}] run function secret_milestones:milestone/vault_open/used {k:"n"}
 execute as @a[scores={sm.vk.o=1..}] run function secret_milestones:milestone/vault_open/used {k:"o"}
+# Hito 16: solo corre para quien tradeó o mató aldeanos en este tick
+execute as @a[scores={sm.vt.t=1..}] run function secret_milestones:milestone/villager_deal/used {k:"t"}
+execute as @a[scores={sm.vt.k=1..}] run function secret_milestones:milestone/villager_deal/used {k:"k"}
+# Control Gem: al soltarla vuelve y repone el stock; en la mano da Héroe de la aldea
+execute as @e[type=minecraft:player,scores={sm.cgq=1..}] at @s run function secret_milestones:item/control_gem/drop
+execute as @a[gamemode=!spectator] if items entity @s weapon.* minecraft:emerald[minecraft:custom_data~{secret_milestones:"control_gem"}] run function secret_milestones:item/control_gem/hold
+scoreboard players remove @a[scores={sm.cgheld=1..}] sm.cgheld 1
 # sm.mkuse: 5 mientras mantiene el clic derecho con TheMasterKey; baja a 0 al soltar (una bóveda por clic)
 scoreboard players remove @a[scores={sm.mkuse=1..}] sm.mkuse 1
 # sm.huse: 2 mientras mantiene el clic derecho con la azada; baja a 0 al soltar (un lanzamiento por clic)

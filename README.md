@@ -19,15 +19,16 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 | 10 | Minar 1.000.000 de piedra (`minecraft:stone`) | **Chunk Destroyer Infinitum**: pico de netherita irrompible con Eficiencia X y Toque de seda |
 | 11 | Minar 5904 de ancient debris: un beacon de netherita completo (164 bloques x 36) | **Debris Finder**: pico de netherita irrompible con Eficiencia V, Fortuna V, radar de debris y Resistencia al fuego en la mano |
 | 12 | Cosechar cultivos maduros: 10.000 de trigo, zanahoria, papa, remolacha y verruga del Nether, y 5.000 melones y calabazas | **Thorfinn Harvest**: azada de netherita irrompible con Fortuna V y Eficiencia V; clic derecho en un cultivo la lanza como un boomerang que cosecha en cadena, replanta y vuelve con lo cosechado |
-| 13 | Conseguir las 4 herramientas secretas (un pico de los hitos 10, 11 o 17, y los hitos 6, 8 y 12) | **Españita Chaos Mace**: mazo irrompible con Densidad V, Brecha IV y Carga de viento III; sus golpes pesados a veces lanzan por el aire a los mobs cercanos |
+| 13 | Conseguir las 4 herramientas secretas (un pico de los hitos 10, 11 o 18, y los hitos 6, 8 y 12) | **Españita Chaos Mace**: mazo irrompible con Densidad V, Brecha IV y Carga de viento III; sus golpes pesados a veces lanzan por el aire a los mobs cercanos |
 | 14 | Recorrer 300 km agachado, 1000 km corriendo y saltar 100.000 veces | **Dash Shadow**: pantalones de netherita irrompibles con todas las protecciones, Sigilo rápido V y Espinas III; doble espacio con WASD apretada da un dash hacia esa dirección |
 | 15 | Comer 500 de cada comida del juego (40) | **Eternal Feast**: estofado que nunca se acaba; llena el hambre y la saturación y quita los efectos negativos, cada 15 segundos |
-| 16 | Aguantar daño (antes de la armadura): 50.000 corazones de golpes, 25.000 de proyectiles, 10.000 de explosiones, 10.000 de fuego y lava y 5.000 de jefes | **Aegis Heart**: pechera de netherita irrompible con todas las protecciones y Espinas III; puesta da Resistencia II y te hace inmune al Wither |
-| 17 | Minar menas de piedra (no de deepslate): 15.000 de carbón, 15.000 de cobre, 8000 de hierro, 2000 de redstone, 1500 de lapislázuli, 1500 de oro y 500 de esmeralda | **Forge Pick**: pico de netherita irrompible con Fortuna III y Eficiencia V con **Fundición**: todo lo que mina y se puede hornear sale ya fundido |
-| 18 | Minar en las cuevas profundas: 100.000 de deepslate, 25.000 de tuff y menas de deepslate: 3500 de diamante, 5000 de redstone, 3000 de oro, 3000 de hierro, 2000 de lapislázuli y 1000 de cobre | **DeepMine Crown**: casco de netherita irrompible con todas las protecciones, Respiración III, Afinidad acuática y Espinas III, da Visión nocturna e inmunidad a la Oscuridad puesto |
-| 19 | Conseguir las 4 piezas de armadura secretas (hitos 7, 14, 16 y 18) | **Españita Chaos Sword**: espada de netherita irrompible con Filo V, Castigo V, Perdición de los artrópodos V, Botín V y Barrido V; en la mano da Fuerza II, y sus golpes a veces dan un efecto negativo |
-| 20 | Sobrevivir 1000 días del juego sin morir, en tiempo jugado | **Kars Totem**: tótem encantado que vuelve cada vez que te salva y da Regeneración I en la segunda mano |
-| 21 | Conseguir las 3 armas secretas (hitos 5, 13 y 19) | **Españita Chaos Trident**: tridente irrompible con Lealtad III, Canalización, Empalamiento V y Botín V; lanzado normal sale con Propulsión aunque no llueva, y agachado al lanzarlo vuela y a veces le cae un rayo a lo que golpea aunque no haya tormenta |
+| 16 | Hacer 20.000 trades, curar 200 aldeanos zombi y matar 1000 aldeanos | **Control Gem**: esmeralda encantada que en la mano da Héroe de la aldea V; al soltarla vuelve a tu inventario y repone el stock de los aldeanos a 16 bloques (recarga de 5 min) |
+| 17 | Aguantar daño (antes de la armadura): 50.000 corazones de golpes, 25.000 de proyectiles, 10.000 de explosiones, 10.000 de fuego y lava y 5.000 de jefes | **Aegis Heart**: pechera de netherita irrompible con todas las protecciones y Espinas III; puesta da Resistencia II y te hace inmune al Wither |
+| 18 | Minar menas de piedra (no de deepslate): 15.000 de carbón, 15.000 de cobre, 8000 de hierro, 2000 de redstone, 1500 de lapislázuli, 1500 de oro y 500 de esmeralda | **Forge Pick**: pico de netherita irrompible con Fortuna III y Eficiencia V con **Fundición**: todo lo que mina y se puede hornear sale ya fundido |
+| 19 | Minar en las cuevas profundas: 100.000 de deepslate, 25.000 de tuff y menas de deepslate: 3500 de diamante, 5000 de redstone, 3000 de oro, 3000 de hierro, 2000 de lapislázuli y 1000 de cobre | **DeepMine Crown**: casco de netherita irrompible con todas las protecciones, Respiración III, Afinidad acuática y Espinas III, da Visión nocturna e inmunidad a la Oscuridad puesto |
+| 20 | Conseguir las 4 piezas de armadura secretas (hitos 7, 14, 17 y 19) | **Españita Chaos Sword**: espada de netherita irrompible con Filo V, Castigo V, Perdición de los artrópodos V, Botín V y Barrido V; en la mano da Fuerza II, y sus golpes a veces dan un efecto negativo |
+| 21 | Sobrevivir 1000 días del juego sin morir, en tiempo jugado | **Kars Totem**: tótem encantado que vuelve cada vez que te salva y da Regeneración I en la segunda mano |
+| 22 | Conseguir las 3 armas secretas (hitos 5, 13 y 20) | **Españita Chaos Trident**: tridente irrompible con Lealtad III, Canalización, Empalamiento V y Botín V; lanzado normal sale con Propulsión aunque no llueva, y agachado al lanzarlo vuela y a veces le cae un rayo a lo que golpea aunque no haya tormenta |
 
 - Cada jugador cobra cada hito **una sola vez**.
 - **Cuenta desde que se instala** el datapack: todos empiezan en 0.
@@ -79,6 +80,19 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 - Cuenta cuando la bóveda **acepta la llave y suelta el botín** (la estadística de vanilla de usar la llave). Cada bóveda da botín una sola vez a cada jugador, así que cada una cuenta una vez por jugador; la misma bóveda sí cuenta para cada jugador que la abra.
 - Abrirla con TheMasterKey no cuenta. En creativo no suma. Cuenta desde que se instala esta versión.
 - **Balance:** una trial chamber tiene unas 4–8 bóvedas normales y 2–4 ominosas, así que son unas 15–25 cámaras. Las ominosas piden llaves de los spawners ominosos (con el Presagio de prueba), por eso piden menos.
+
+## Control Gem
+- **En la mano** (principal o secundaria): **Héroe de la aldea V**, el máximo de vanilla. Los aldeanos calculan el descuento al abrir la tienda: tenla en la mano al abrirla.
+- **Suéltala** (Q): vuelve a tu inventario al instante y **repone el stock** de todos los aldeanos a 16 bloques que gastaron algún trade, como si hubieran trabajado en su bloque.
+- **Recarga:** 5 minutos en tiempo del mundo, y solo cuenta si repuso al menos un aldeano. Si la sueltas antes, te dice cuánto falta. Se cambia en `item/control_gem/pulse` (y el lore en `reward/control_gem`).
+- No repone al comerciante errante.
+
+## Reglas del hito de los aldeanos
+- Hay que llegar a **las tres metas**: 20.000 trades, 200 curas de aldeanos zombi y 1000 aldeanos matados.
+- **Trades:** cada vez que sacas el resultado de un trade (la estadística de vanilla), con aldeanos o con el comerciante errante.
+- **Curas:** cuenta para el que le dio la manzana de oro al aldeano zombi, cuando termina de curarse.
+- **Matados:** aldeanos (no los zombis ni el comerciante errante).
+- En creativo no suma. Cuenta desde que se instala esta versión.
 
 ## Reglas del hito del arco
 - La flecha de un **arco** tiene que dar el **golpe final**. No cuentan ballesta, dispensador, cuerpo a cuerpo, quemado por Fuego ni muerto por la poción de la flecha.
@@ -165,7 +179,7 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 
 ## Reglas del hito de las menas de piedra
 - Hay que llegar a la meta de **cada una**: 15.000 de carbón, 15.000 de cobre, 8000 de hierro, 2000 de redstone, 1500 de lapislázuli, 1500 de oro y 500 de esmeralda. Lo que pasa de la meta en una no suma para otra.
-- Solo las menas **de piedra**: las de deepslate son del hito 18 (DeepMine Crown). El diamante y las del Nether no entran: el diamante de piedra casi no sale (casi todo está en deepslate).
+- Solo las menas **de piedra**: las de deepslate son del hito 19 (DeepMine Crown). El diamante y las del Nether no entran: el diamante de piedra casi no sale (casi todo está en deepslate).
 - **Menas colocadas:** **Con o sin Toque de seda** cuentan las menas naturales. **Las colocadas no cuentan al minarlas**, las haya puesto quien sea: como el debris, cada mena colocada se anota por su posición exacta y de qué mena es, así poner y romper la misma mena no sirve. Colocar no resta progreso, y una mena colocada de decoración no le quita nada a quien mina al lado. Las menas colocadas antes de instalar esta versión, o con comandos, no están anotadas. Se cuentan bloques minados, no lo que sueltan: Fortuna no ayuda.
 - **Balance:** el oro y la redstone salen sobre todo en deepslate, y la esmeralda solo en las montañas, por eso piden menos.
 - En creativo no suma. La lista y las metas están en `tools/generate.py` (`ORES`). Después de editarla ejecuta `python tools/generate.py`, y cambia también los textos en `milestone/registry`.
@@ -178,7 +192,7 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 ## Reglas del hito de las cuevas profundas
 - Hay que llegar a la meta de **cada uno**: 100.000 de deepslate, 25.000 de tuff, y de menas de deepslate 3500 de diamante, 5000 de redstone, 3000 de oro, 3000 de hierro, 2000 de lapislázuli y 1000 de cobre. Lo que pasa de la meta en uno no suma para otro.
 - **Balance:** cada meta va según cuánto sale de esa mena en deepslate (datos de 26.4), así todas tardan parecido. El cobre es el más escaso porque casi todo está sobre Y=0: el de deepslate solo sale entre Y −16 y 8. Se cuentan bloques minados, no lo que sueltan: Fortuna no ayuda.
-- **Menas:** **Con o sin Toque de seda** cuentan las menas naturales. **Las colocadas no cuentan al minarlas**, las haya puesto quien sea: como el debris, cada mena colocada se anota por su posición exacta y de qué mena es, así poner y romper la misma mena no sirve. Colocar no resta progreso, y una mena colocada de decoración no le quita nada a quien mina al lado. Las menas colocadas antes de instalar esta versión, o con comandos, no están anotadas. Las menas normales (sin deepslate) son del hito 17.
+- **Menas:** **Con o sin Toque de seda** cuentan las menas naturales. **Las colocadas no cuentan al minarlas**, las haya puesto quien sea: como el debris, cada mena colocada se anota por su posición exacta y de qué mena es, así poner y romper la misma mena no sirve. Colocar no resta progreso, y una mena colocada de decoración no le quita nada a quien mina al lado. Las menas colocadas antes de instalar esta versión, o con comandos, no están anotadas. Las menas normales (sin deepslate) son del hito 18.
 - **Deepslate y tuff:** se pueden poner y romper, así que tienen cupo por zona de 16x16x16 y por jugador, como el stone: 5500 de deepslate y 2000 de tuff (una mancha natural tiene unos 600) (`#cap_deepslate` y `#cap_tuff` en `load`). Con Toque de seda sí cuentan. En el panel salen los colocados y lo que quedó fuera de cupo.
 - En creativo no suma. La lista y las metas están en `tools/generate.py` (`DEEP`). Después de editarla ejecuta `python tools/generate.py`, y cambia también los textos en `milestone/registry`.
 
@@ -264,7 +278,7 @@ Por Thorfinn, de Vinland Saga.
 - **Ojo:** la piedra de afilar le quita los encantamientos, también el Caos.
 
 ## Reglas del hito de las herramientas
-- Cuenta haber **cobrado** los 4 hitos de herramientas: un pico (Chunk Destroyer Infinitum, 10, Debris Finder, 11, **o** Forge Pick, 17), Woodozer (8), Terra Magnet (6) y Thorfinn Harvest (12). No hace falta tenerlas encima, y perder una no lo quita.
+- Cuenta haber **cobrado** los 4 hitos de herramientas: un pico (Chunk Destroyer Infinitum, 10, Debris Finder, 11, **o** Forge Pick, 18), Woodozer (8), Terra Magnet (6) y Thorfinn Harvest (12). No hace falta tenerlas encima, y perder una no lo quita.
 - Las que se sacan con "Obtener recompensa" del panel no cuentan.
 - Si ya cobró las 4 antes de esta versión, el mazo llega solo en el siguiente segundo.
 
@@ -319,7 +333,7 @@ Si también está instalado [StatsCraft](../StatsCraft), el admin puede mostrarl
 - **Activar estadística** (en el detalle de cada hito) lo muestra en StatsCraft, en **★ Hitos Secretos**. El mismo botón lo desactiva. En la lista, los hitos activos salen con **◆ Estadística**, y abajo están **Activar todas** y **Desactivar todas**.
 - **Sin spoilers:** el hito sale como **Hito Secreto #N** (su número en esta lista), con el ícono de lo que se pide (piedra, trigo...), nunca con el nombre ni el ícono de la recompensa.
 - Cada jugador ve **qué se pide** y **cuánto lleva**, pero la meta sale como **???**: `12345 / ???`. Al llegar a la meta de una parte sale **✔ Completado** (sin el número, para no revelarla). En la lista de hitos, **✔** marca los que ya cobró.
-- Los hitos que piden varias cosas abren una lista con cada parte y lo que lleva en cada una, y cada parte tiene su ranking: cuevas profundas (8), menas de piedra (7), bóvedas (2), cosecha (7), daño (5), movimiento (3), redstone (16 + total) y banquete (40 + total). El ranking incluye a los desconectados.
+- Los hitos que piden varias cosas abren una lista con cada parte y lo que lleva en cada una, y cada parte tiene su ranking: cuevas profundas (8), menas de piedra (7), bóvedas (2), aldeanos (3), cosecha (7), daño (5), movimiento (3), redstone (16 + total) y banquete (40 + total). El ranking incluye a los desconectados.
 - Lo que muestra cada hito está en `tools/generate.py` (`stats_list`; el número de cada hito es su posición en `milestone/registry`, que va de más fácil a más difícil). Después de editarlo ejecuta `python tools/generate.py`.
 - **Si falta StatsCraft:** el panel avisa arriba en rojo y los botones de estadísticas dan un error de admin sin cambiar nada. Todo lo demás funciona igual. Lo activado queda guardado para cuando se instale.
 - Cómo se conectan: StatsCraft agrega `statscraft:api/ping` al tag `#secret_milestones:link/statscraft`, y este datapack agrega `link/export`, `link/values` y `link/me` a los tags `#statscraft:ext/*`. Sin el otro datapack los tags solo tienen una función vacía, así que ninguno da error.

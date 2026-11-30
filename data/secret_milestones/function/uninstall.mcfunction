@@ -1,5 +1,5 @@
 # Desinstalar: /function secret_milestones:uninstall y después quitar el datapack.
-# No borra claimed, players, stone, zones, bow, deaths, loot, vaults, ores, ore_marks, ore_orphans, debris*, fishing, farlands, redstone, life, logs, log_zones, deep, deep_zones, soils, soil_zones, moves, jump_zones, hurt, hurt_zones, harvest, fruit_marks, feast ni link (qué estadísticas activó el admin): sin esos registros, al reinstalar se
+# No borra claimed, players, stone, zones, bow, deaths, loot, vaults, villagers, ores, ore_marks, ore_orphans, debris*, fishing, farlands, redstone, life, logs, log_zones, deep, deep_zones, soils, soil_zones, moves, jump_zones, hurt, hurt_zones, harvest, fruit_marks, feast ni link (qué estadísticas activó el admin): sin esos registros, al reinstalar se
 # repetirían premios, se perdería el progreso y se vaciarían los cupos de los generadores.
 scoreboard objectives remove sm.calc
 scoreboard objectives remove sm.leave
@@ -18,6 +18,14 @@ scoreboard objectives remove sm.vk.o
 scoreboard objectives remove sm.vn
 scoreboard objectives remove sm.vo
 scoreboard objectives remove sm.mkcd
+scoreboard objectives remove sm.vt.t
+scoreboard objectives remove sm.vt.k
+scoreboard objectives remove sm.vgt
+scoreboard objectives remove sm.vgc
+scoreboard objectives remove sm.vgk
+scoreboard objectives remove sm.cgq
+scoreboard objectives remove sm.cgcd
+scoreboard objectives remove sm.cgheld
 scoreboard objectives remove sm.mkuse
 data remove storage secret_milestones:tmp mk
 scoreboard objectives remove sm.rzq

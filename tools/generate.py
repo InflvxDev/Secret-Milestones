@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Secret-Milestones - genera lo repetitivo de los hitos 1, 3, 5, 6, 8, 9, 11, 12, 14, 15, 16, 17 y 18.
+"""Secret-Milestones - genera lo repetitivo de los hitos 1, 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18 y 19.
 
 Hito 3 (Return by Death): advancement/death.json, gen/death_* y tags/damage_type/death/ (formas de morir).
 Hito 1 (CleptoKey): advancement/loot_open.json y gen/loot_hits (cofres de botín).
@@ -7,11 +7,11 @@ Hito 5 (Españita Chaos Bow): advancement/bow_kill.json y gen/bow_*.
 Hito 11 (Debris Finder): advancement/debris_place.json, gen/debris_* y gen/radar.
 Hito 9 (RedKeyStone): gen/red_* (lista de componentes y qué gira la llave).
 Hito 8 (Woodozer): gen/log_*, gen/fell_start y gen/fell/ (tipos de tronco y la tala).
-Hito 17 (Forge Pick): gen/ore_* y loot_table/blocks/ (lo que funde el pico, copiado del jar de Minecraft).
-Hito 18 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
+Hito 18 (Forge Pick): gen/ore_* y loot_table/blocks/ (lo que funde el pico, copiado del jar de Minecraft).
+Hito 19 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
 Hito 6 (Terra Magnet): gen/soil_* y tags/item/soil.json (bloques blandos y lo que atrae).
 Hito 14 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada dirección).
-Hito 16 (Aegis Heart): advancement/hurt_*, gen/hurt_* y tags/entity_type/ (tramos de daño y atacantes).
+Hito 17 (Aegis Heart): advancement/hurt_*, gen/hurt_* y tags/entity_type/ (tramos de daño y atacantes).
 Hito 12 (Thorfinn Harvest): gen/harvest_*, tags/block/harvest_* y tags/item/harvest_* (cultivos, metas y la cadena).
 Hito 15 (Eternal Feast): gen/feast_* (lista de comidas y el ítem, que se vuelve a llenar al comerlo).
 Uso: python tools/generate.py
@@ -392,7 +392,7 @@ def generate_logs():
     print(f"troncos: {len(LOGS)} tipos")
 
 
-# --- Hito 18: minar en las cuevas profundas, y la DeepMine Crown
+# --- Hito 19: minar en las cuevas profundas, y la DeepMine Crown
 # (bloque, meta, nombre en el panel, cómo se protege)
 # Metas según cuánto sale de cada uno por chunk en deepslate (datos de 26.4): diamante ~29,
 # hierro ~28 más las vetas, oro ~26, redstone ~41, lapislázuli ~17, cobre ~8 (casi todo está sobre Y=0).
@@ -580,7 +580,7 @@ def generate_dash():
     print(f"dash: {len(entries)} direcciones")
 
 
-# Hito 16 (Aegis Heart): daño recibido antes de la armadura (damage.dealt de entity_hurt_player).
+# Hito 17 (Aegis Heart): daño recibido antes de la armadura (damage.dealt de entity_hurt_player).
 # Ninguna estadística guarda ese daño, así que cada tipo tiene un advancement con un criterio por
 # tramo de daño, y gen/hurt_<k> suma el valor del tramo que se cumplió. Todo va en décimas de vida
 # (1 corazón = 20). Tramos: de 0,5 en 0,5 hasta 40 de vida (exacto para el daño vanilla, que va
@@ -983,7 +983,7 @@ def generate_loot():
     print(f"botín: {len(LOOT)} tipos de cofre")
 
 
-# --- Hito 17: minar las menas de piedra (las de deepslate son del hito 18), y la Forge Pick que funde al minar
+# --- Hito 18: minar las menas de piedra (las de deepslate son del hito 19), y la Forge Pick que funde al minar
 # Las mismas reglas que las menas del DeepMine: con Toque de seda no cuentan (la mena solo se consigue así,
 # y al romperla sin él ya no vuelve), así cada mena natural cuenta una sola vez. Fortuna no ayuda: se
 # cuentan bloques. Metas según cuánto sale de cada una en piedra: el oro y la redstone salen sobre todo en
@@ -1105,7 +1105,7 @@ def generate_forge():
     print(f"forge pick: {n} tablas de bloques funden")
 
 
-# --- Hitos 17 y 18: las menas colocadas no cuentan al minarlas (el mismo método que el debris del hito 11)
+# --- Hitos 18 y 19: las menas colocadas no cuentan al minarlas (el mismo método que el debris del hito 11)
 # Con o sin Toque de seda cuentan las menas naturales. Cada mena colocada se anota por su posición exacta
 # y de qué mena es (storage ore_marks), para todo el server: al minarla no cuenta para nadie, y colocar no
 # resta progreso. placed_block evalúa con origen en el centro del bloque: la distancia al jugador en cada eje
@@ -1247,6 +1247,9 @@ def stats_list():
         ("movement", "Moverte agachado, corriendo y saltando", I, "item/feather",
          [part("Agachado", "moves", ".c", f="d", g=30000000), part("Corriendo", "moves", ".s", f="d", g=100000000),
           part("Saltos", "moves", ".j", g=100000)]),
+        ("villager_deal", "Tradear, curar aldeanos zombi y matar aldeanos", I, "item/emerald",
+         [part("Trades", "villagers", ".t", g=20000), part("Curas", "villagers", ".c", g=200),
+          part("Aldeanos matados", "villagers", ".k", g=1000)]),
         ("hurt", "Aguantar daño de los mobs (antes de la armadura)", I, "item/golden_apple",
          [part("Golpes", "hurt", ".mel", f="h", g=1000000), part("Proyectiles", "hurt", ".pro", f="h", g=500000),
           part("Explosiones", "hurt", ".exp", f="h", g=200000), part("Fuego y lava", "hurt", ".fir", f="h", g=200000),

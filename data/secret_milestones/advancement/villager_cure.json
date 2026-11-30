@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "cure": {
+      "trigger": "minecraft:cured_zombie_villager"
+    }
+  },
+  "rewards": {
+    "function": "secret_milestones:milestone/villager_deal/cure"
+  }
+}
