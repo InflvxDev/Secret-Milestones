@@ -1,5 +1,10 @@
 # Interno: cada tick, para cada boomerang (@s), en su posición.
 scoreboard players add @s sm.hage 1
+# Estela dorada y un zumbido cada 4 ticks mientras gira
+particle minecraft:dust{color:[1.0,0.7,0.1],scale:0.8} ~ ~ ~ 0.1 0.1 0.1 0 1
+scoreboard players operation #w sm.calc = @s sm.hage
+scoreboard players operation #w sm.calc %= #4 sm.calc
+execute if score #w sm.calc matches 0 run playsound minecraft:entity.player.attack.sweep player @a ~ ~ ~ 0.3 1.8
 data modify storage secret_milestones:tmp th set value {}
 execute store result storage secret_milestones:tmp th.own int 1 run scoreboard players get @s sm.id
 scoreboard players operation #own sm.calc = @s sm.id

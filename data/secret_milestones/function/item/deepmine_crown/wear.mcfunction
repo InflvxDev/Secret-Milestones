@@ -4,5 +4,9 @@
 execute unless score @s sm.crown matches 1.. run effect give @s minecraft:night_vision 13 0 true
 execute if score #t sm.calc matches 0 run effect give @s minecraft:night_vision 13 0 true
 # Inmune a la Oscuridad (Warden y sculk shrieker)
+execute if predicate secret_milestones:has_darkness run function secret_milestones:item/deepmine_crown/ward
 effect clear @s minecraft:darkness
 scoreboard players set @s sm.crown 2
+# Efecto al ponérsela o sacarla (si no la tenía desde hace 10 s)
+execute unless score @s sm.wc matches 1.. run function secret_milestones:item/deepmine_crown/awaken
+scoreboard players set @s sm.wc 200

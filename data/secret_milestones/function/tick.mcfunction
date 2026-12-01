@@ -100,3 +100,23 @@ scoreboard players remove @a[scores={sm.aworn=1..}] sm.aworn 1
 execute as @a[gamemode=!spectator] if items entity @s armor.chest minecraft:netherite_chestplate[minecraft:custom_data~{secret_milestones:"aegis_heart"}] run function secret_milestones:item/aegis_heart/wear
 # Dash Shadow en creativo no: ahí el doble espacio es para volar
 execute as @a[gamemode=!spectator,gamemode=!creative] if items entity @s armor.legs minecraft:netherite_leggings[minecraft:custom_data~{secret_milestones:"dash_shadow"}] run function secret_milestones:item/dash_shadow/wear
+# Efectos al usar las recompensas (ver item/*/awaken): cuenta atrás de 10 s desde la última vez que la tuvo
+# puesta o en la mano. Mientras la tiene, wear/hold la vuelven a poner en 200.
+scoreboard players remove @a[scores={sm.wf=1..}] sm.wf 1
+scoreboard players remove @a[scores={sm.wa=1..}] sm.wa 1
+scoreboard players remove @a[scores={sm.wc=1..}] sm.wc 1
+scoreboard players remove @a[scores={sm.wd=1..}] sm.wd 1
+scoreboard players remove @a[scores={sm.ws=1..}] sm.ws 1
+scoreboard players remove @a[scores={sm.wg=1..}] sm.wg 1
+scoreboard players remove @a[scores={sm.wdf=1..}] sm.wdf 1
+# Españita Chaos Bow y Trident: estela mientras vuelan (cada flecha nueva se revisa una vez)
+execute as @e[type=minecraft:arrow,tag=!sm.aseen] run function secret_milestones:item/chaos_bow/shot
+execute as @e[type=minecraft:arrow,tag=sm.carrow] at @s run function secret_milestones:item/chaos_bow/trail
+execute as @e[type=minecraft:trident,tag=sm.ctrail] at @s if predicate secret_milestones:moving run function secret_milestones:item/chaos_trident/trail
+# Forge Pick: lo que sale fundido humea (sm.fpu cuenta bloques minados con cualquier pico de netherita)
+scoreboard players remove @a[scores={sm.fpcd=1..}] sm.fpcd 1
+execute as @a[scores={sm.fpu=1..}] at @s run function secret_milestones:item/forge_pick/mined
+# TheMasterKey y Control Gem: avisan cuando termina la recarga (una vez por segundo)
+execute if score #t sm.calc matches 0 store result score #now sm.calc run time query gametime
+execute if score #t sm.calc matches 0 as @a[scores={sm.mkcd=1..}] if score @s sm.mkcd <= #now sm.calc run function secret_milestones:item/master_key/ready
+execute if score #t sm.calc matches 0 as @a[scores={sm.cgcd=1..}] if score @s sm.cgcd <= #now sm.calc run function secret_milestones:item/control_gem/ready

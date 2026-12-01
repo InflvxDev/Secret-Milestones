@@ -7,7 +7,8 @@ Hito 5 (Españita Chaos Bow): advancement/bow_kill.json y gen/bow_*.
 Hito 11 (Debris Finder): advancement/debris_place.json, gen/debris_* y gen/radar.
 Hito 9 (RedKeyStone): gen/red_* (lista de componentes y qué gira la llave).
 Hito 8 (Woodozer): gen/log_*, gen/fell_start y gen/fell/ (tipos de tronco y la tala).
-Hito 18 (Forge Pick): gen/ore_* y loot_table/blocks/ (lo que funde el pico, copiado del jar de Minecraft).
+Hito 18 (Forge Pick): gen/ore_*, loot_table/blocks/ (lo que funde el pico, copiado del jar de Minecraft)
+  y tags/item/forge_out.json (lo que sale fundido, para el humo).
 Hito 19 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
 Hito 6 (Terra Magnet): gen/soil_* y tags/item/soil.json (bloques blandos y lo que atrae).
 Hito 14 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada dirección).
@@ -1039,7 +1040,7 @@ def generate_ores():
 
 
 def smelt_inputs(z):
-    """Ítems que tienen receta de horno (smelting), con los tags resueltos."""
+    """Ítems que tienen receta de horno (smelting), con los tags resueltos: {ítem: {lo que sale al fundirlo}}."""
     def tag(name, seen=()):
         ns, path = name.split(":") if ":" in name else ("minecraft", name)
         data = json.loads(z.read(f"data/{ns}/tags/item/{path}.json"))
@@ -1049,7 +1050,7 @@ def smelt_inputs(z):
             out |= tag(v[1:], seen) if v.startswith("#") else {v}
         return out
 
-    items = set()
+    items = {}
     for f in z.namelist():
         if f.startswith("data/minecraft/recipe/") and f.endswith(".json"):
             r = json.loads(z.read(f))
@@ -1057,7 +1058,8 @@ def smelt_inputs(z):
                 continue
             ing = r["ingredient"]
             for v in ing if isinstance(ing, list) else [ing]:
-                items |= tag(v[1:]) if v.startswith("#") else {v}
+                for i in tag(v[1:]) if v.startswith("#") else {v}:
+                    items.setdefault(i, set()).add(r["result"]["id"])
     return items
 
 
@@ -1092,18 +1094,25 @@ def generate_forge():
         for f in os.listdir(full):
             os.remove(os.path.join(full, f))
     n = 0
+    outs = set()
     prefix = "data/minecraft/loot_table/blocks/"
     for f in sorted(z.namelist()):
         if not (f.startswith(prefix) and f.endswith(".json")):
             continue
         table = json.loads(z.read(f))
-        if not any(i in smeltable for i in names(table.get("pools", []))):
+        found = [i for i in names(table.get("pools", [])) if i in smeltable]
+        if not found:
             continue
+        for i in found:
+            outs |= smeltable[i]
         mods = table.get("modifier", [])
         table["modifier"] = (mods if isinstance(mods, list) else [mods]) + [smelt]
         write(os.path.join(out, f[len(prefix):]), json.dumps(table, indent=2) + "\n")
         n += 1
-    print(f"forge pick: {n} tablas de bloques funden")
+    # Lo que puede salir fundido: item/forge_pick/mined lo hace salir humeando
+    write(os.path.join("data", NS, "tags", "item", "forge_out.json"),
+          json.dumps({"values": sorted(outs)}, indent=2) + "\n")
+    print(f"forge pick: {n} tablas de bloques funden ({len(outs)} ítems fundidos posibles)")
 
 
 # --- Hitos 18 y 19: las menas colocadas no cuentan al minarlas (el mismo método que el debris del hito 11)

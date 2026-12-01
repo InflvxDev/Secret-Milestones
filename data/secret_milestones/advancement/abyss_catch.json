@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "plain": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "rod": {
+          "items": "minecraft:fishing_rod",
+          "predicates": {"minecraft:custom_data": "{secret_milestones:\"abyss_hook\"}"}
+        },
+        "item": {
+          "items": [
+            "minecraft:name_tag",
+            "minecraft:saddle",
+            "minecraft:nautilus_shell",
+            "minecraft:enchanted_book",
+            "minecraft:bow"
+          ]
+        }
+      }
+    },
+    "rod": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "rod": {
+          "items": "minecraft:fishing_rod",
+          "predicates": {"minecraft:custom_data": "{secret_milestones:\"abyss_hook\"}"}
+        },
+        "item": {
+          "items": "minecraft:fishing_rod",
+          "predicates": {"minecraft:enchantments": [{}]}
+        }
+      }
+    }
+  },
+  "requirements": [["plain", "rod"]],
+  "rewards": {"function": "secret_milestones:item/abyss_hook/catch"}
+}

@@ -34,3 +34,5 @@ scoreboard players operation @s sm.dcd = #dash_cd sm.calc
 scoreboard players set @s sm.dair 1
 execute at @s run playsound minecraft:entity.breeze.wind_burst player @a ~ ~ ~ 0.6 1.4
 execute at @s run particle minecraft:cloud ~ ~0.3 ~ 0.3 0.1 0.3 0.02 12
+# La sombra que deja atrás: una silueta oscura donde estaba
+execute at @s run particle minecraft:dust{color:[0.08,0.05,0.12],scale:1.5} ~ ~0.9 ~ 0.2 0.5 0.2 0 14

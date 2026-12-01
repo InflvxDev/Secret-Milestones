@@ -215,6 +215,20 @@ execute unless data storage secret_milestones:players list run data modify stora
 # Una sola vez: devuelve lo que la versión anterior restó por colocar
 execute unless data storage secret_milestones:db {refunded:1b} run function secret_milestones:milestone/stone_1m/refund
 
+# Efectos al usar las recompensas. "Despertar": un efecto corto al ponerse o sacar una recompensa que no tenía
+# puesta o en la mano desde hace 10 s (cuenta atrás en ticks: armaduras sm.wf/wa/wc/wd, en la mano sm.ws/wg/wdf).
+scoreboard objectives add sm.wf dummy
+scoreboard objectives add sm.wa dummy
+scoreboard objectives add sm.wc dummy
+scoreboard objectives add sm.wd dummy
+scoreboard objectives add sm.ws dummy
+scoreboard objectives add sm.wg dummy
+scoreboard objectives add sm.wdf dummy
+# Forge Pick: bloques minados con un pico de netherita en este tick, y la espera del siseo (que no suene en cada bloque)
+scoreboard objectives add sm.fpu minecraft.used:minecraft.netherite_pickaxe
+scoreboard objectives add sm.fpcd dummy
+scoreboard players set #4 sm.calc 4
+
 # Quién obtuvo cada hito, por UUID (así no se repite al cambiar de nick)
 execute unless data storage secret_milestones:claimed stone_1m run data modify storage secret_milestones:claimed stone_1m set value []
 execute unless data storage secret_milestones:claimed death_all run data modify storage secret_milestones:claimed death_all set value []

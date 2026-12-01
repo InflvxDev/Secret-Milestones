@@ -25,4 +25,6 @@ execute if score #b sm.calc matches 8 run data modify storage secret_milestones:
 title @s actionbar [{text:"¡El banquete te bendice! ",color:"#FFA94D",bold:true},{storage:"secret_milestones:tmp",nbt:"feast.e",color:"yellow"},{text:" por 1 minuto",color:"gray"}]
 execute at @s run playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.8 1.4
 execute at @s run particle minecraft:happy_villager ~ ~1 ~ 0.4 0.6 0.4 0 25 normal @a
+execute at @s run playsound minecraft:block.beacon.power_select player @s ~ ~ ~ 0.7 1.5
+execute at @s run particle minecraft:totem_of_undying ~ ~1 ~ 0.3 0.6 0.3 0.25 30
 data remove storage secret_milestones:tmp feast

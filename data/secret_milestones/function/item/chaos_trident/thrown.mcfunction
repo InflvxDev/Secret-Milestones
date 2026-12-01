@@ -6,3 +6,5 @@ execute unless items entity @s contents minecraft:trident[minecraft:custom_data~
 tag @s add sm.tnow
 execute on origin if entity @s[type=minecraft:player,gamemode=!creative,gamemode=!spectator] unless predicate secret_milestones:sneaking run function secret_milestones:item/chaos_trident/tide
 tag @s remove sm.tnow
+# Si no salió con Propulsión (sigue existiendo) vuela con estela (item/chaos_trident/trail)
+tag @s add sm.ctrail

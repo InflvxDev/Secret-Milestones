@@ -9,4 +9,5 @@ $data modify storage secret_milestones:relic $(id) append value {u:$(u)}
 $function secret_milestones:reward/$(reward)
 $tellraw @s [{text:"Relicario: ",color:"#E5E4E2"},{text:"recuperaste ",color:"gray"},{text:"$(name)",color:"$(color)"},{text:". Ya no la podrás recuperar otra vez.",color:"gray"}]
 execute at @s run playsound minecraft:block.beacon.power_select player @s ~ ~ ~ 1 1.4
+execute at @s run playsound minecraft:block.end_portal_frame.fill player @s ~ ~ ~ 1 1
 execute at @s run particle minecraft:end_rod ~ ~1 ~ 0.4 0.6 0.4 0.05 30 force @s

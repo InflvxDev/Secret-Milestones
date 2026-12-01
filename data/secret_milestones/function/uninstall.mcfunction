@@ -149,4 +149,18 @@ data remove storage secret_milestones:tmp marks
 data remove storage secret_milestones:tmp be
 data remove storage secret_milestones:tmp deep
 data remove storage secret_milestones:db milestones
+scoreboard objectives remove sm.wf
+scoreboard objectives remove sm.wa
+scoreboard objectives remove sm.wc
+scoreboard objectives remove sm.wd
+scoreboard objectives remove sm.ws
+scoreboard objectives remove sm.wg
+scoreboard objectives remove sm.wdf
+scoreboard objectives remove sm.fpu
+scoreboard objectives remove sm.fpcd
+tag @e[type=minecraft:arrow] remove sm.aseen
+tag @e[type=minecraft:arrow] remove sm.carrow
+tag @e[type=minecraft:trident] remove sm.ctrail
+tag @a remove sm.kfx
+tag @a remove sm.abme
 tellraw @s {text:"Secret-Milestones desinstalado. Ahora quita el datapack de la carpeta datapacks y usa /reload.",color:"green"}

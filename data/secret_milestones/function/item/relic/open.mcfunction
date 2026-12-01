@@ -7,4 +7,5 @@ execute store result score #total sm.calc run data get storage secret_milestones
 scoreboard players set #i sm.calc 0
 function secret_milestones:item/relic/loop
 scoreboard players enable @s sm.relic
+execute at @s run playsound minecraft:block.amethyst_block.resonate player @s ~ ~ ~ 0.6 1.5
 function secret_milestones:admin/show with storage secret_milestones:tmp
