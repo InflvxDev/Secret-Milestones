@@ -3,6 +3,8 @@
 $execute if data storage secret_milestones:claimed platinum[{u:$(u)}] run return 0
 function secret_milestones:gen/platinum with storage secret_milestones:tmp who
 execute if score #n sm.calc < #plat_goal sm.calc run return 0
+# Durante la ceremonia de otro hito espera (se reintenta cada segundo): cada hito tiene su momento
+execute if score @s sm.cer matches 1.. run return 0
 # Sin espacio no se marca como obtenido: se reintenta cada segundo
 execute unless function secret_milestones:player/space run return run title @s actionbar {text:"Te espera una recompensa secreta: libera un espacio del inventario",color:"#E5E4E2"}
 $data modify storage secret_milestones:claimed platinum append value {u:$(u)}

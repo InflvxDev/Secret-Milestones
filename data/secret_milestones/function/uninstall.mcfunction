@@ -158,6 +158,8 @@ scoreboard objectives remove sm.wg
 scoreboard objectives remove sm.wdf
 scoreboard objectives remove sm.fpu
 scoreboard objectives remove sm.fpcd
+scoreboard objectives remove sm.cer
+data remove storage secret_milestones:cer list
 tag @e[type=minecraft:arrow] remove sm.aseen
 tag @e[type=minecraft:arrow] remove sm.carrow
 tag @e[type=minecraft:trident] remove sm.ctrail

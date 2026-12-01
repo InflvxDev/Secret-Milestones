@@ -228,6 +228,9 @@ scoreboard objectives add sm.wdf dummy
 scoreboard objectives add sm.fpu minecraft.used:minecraft.netherite_pickaxe
 scoreboard objectives add sm.fpcd dummy
 scoreboard players set #4 sm.calc 4
+# Ceremonia al completar un hito: en qué tick va (0 = ninguna). El tema de cada una, en storage secret_milestones:cer
+scoreboard objectives add sm.cer dummy
+execute unless data storage secret_milestones:cer list run data modify storage secret_milestones:cer list set value []
 
 # Quién obtuvo cada hito, por UUID (así no se repite al cambiar de nick)
 execute unless data storage secret_milestones:claimed stone_1m run data modify storage secret_milestones:claimed stone_1m set value []

@@ -6,6 +6,8 @@ $execute unless data storage secret_milestones:claimed stone_1m[{u:$(u)}] unless
 $execute unless data storage secret_milestones:claimed log_100k[{u:$(u)}] run return 0
 $execute unless data storage secret_milestones:claimed soil_250k[{u:$(u)}] run return 0
 $execute unless data storage secret_milestones:claimed harvest[{u:$(u)}] run return 0
+# Durante la ceremonia de otro hito espera (se reintenta cada segundo): cada hito tiene su momento
+execute if score @s sm.cer matches 1.. run return 0
 # Sin espacio no se marca como obtenido: se reintenta cada segundo
 execute unless function secret_milestones:player/space run return run title @s actionbar {text:"Te espera una recompensa secreta: libera un espacio del inventario",color:"#7FE9FF"}
 # El primero en completarlo revela la meta en StatsCraft para todos (link/reveal)

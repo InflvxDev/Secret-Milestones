@@ -34,7 +34,7 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 - Cada jugador obtiene cada hito **una sola vez**.
 - **Cuenta desde que se instala** el datapack: todos empiezan en 0.
 - Del hito 10 solo cuenta `stone`: no deepslate, granito, cobblestone ni otras variantes. En creativo no suma.
-- El aviso solo lo ve quien lo consigue.
+- El aviso solo lo ve quien lo consigue: una ceremonia de 3 segundos con el color, la partícula y el sonido de su recompensa (anillos que se cierran, la revelación con el título y un cierre suave). Si consigue dos hitos seguidos, el segundo espera a que termine la ceremonia del primero.
 - Con el inventario lleno, muerto o en espectador, la recompensa queda esperando.
 
 ## Return by Death
@@ -365,9 +365,9 @@ Si también está instalado [StatsCraft](../StatsCraft), el admin puede mostrarl
 ## Agregar un hito
 1. La condición: un score (como `sm.valid`) o un predicate.
 2. `function/reward/<recompensa>.mcfunction`: el premio.
-3. `function/milestone/<hito>/`: `check`, `check_run`, `complete` y `progress` (deja en `tmp line` el texto de la fila del panel).
+3. `function/milestone/<hito>/`: `check`, `check_run`, `complete`, `announce` y `progress` (deja en `tmp line` el texto de la fila del panel). `complete` da la recompensa y llama a `ceremony/start {id:"<hito>"}`; `announce` tiene el título y el mensaje, que la ceremonia muestra en la revelación. En `check_run`, antes de marcarlo como obtenido: `execute if score @s sm.cer matches 1.. run return 0` (espera a que termine otra ceremonia) y la llamada a `link/reveal`.
 4. Una línea en `milestone/check_all` y su lista en `load`.
-5. Un bloque en `milestone/registry`. El panel lo muestra solo: no hay que tocar `admin/`.
+5. Un bloque en `milestone/registry`, con su `fx` (color del polvo, partícula y sonido de la ceremonia) después de `reward`. El panel lo muestra solo: no hay que tocar `admin/`.
 6. Su entrada en `stats_list` de `tools/generate.py`, para StatsCraft (el número lo toma del registry solo).
 
 El ícono se genera con `python tools/icon.py`.

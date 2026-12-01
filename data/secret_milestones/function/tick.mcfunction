@@ -120,3 +120,5 @@ execute as @a[scores={sm.fpu=1..}] at @s run function secret_milestones:item/for
 execute if score #t sm.calc matches 0 store result score #now sm.calc run time query gametime
 execute if score #t sm.calc matches 0 as @a[scores={sm.mkcd=1..}] if score @s sm.mkcd <= #now sm.calc run function secret_milestones:item/master_key/ready
 execute if score #t sm.calc matches 0 as @a[scores={sm.cgcd=1..}] if score @s sm.cgcd <= #now sm.calc run function secret_milestones:item/control_gem/ready
+# Ceremonia al completar un hito (ceremony/): 3 segundos, la ve y la oye solo quien lo completó
+execute as @a[scores={sm.cer=1..}] at @s run function secret_milestones:ceremony/tick
