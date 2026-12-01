@@ -1004,7 +1004,7 @@ ORES = [
 # patata asada, hierro crudo -> lingote...). Se copian las tablas de loot_table/blocks/ del jar de Minecraft y se
 # les añade un furnace_smelt solo con este pico. La Fortuna queda como en vanilla: donde ya aplicaba (menas,
 # cultivos) sale la misma cantidad, ya fundida; donde no aplicaba sigue sin aplicar.
-JAR = os.environ.get("MC_JAR", os.path.expandvars(r"%APPDATA%/.minecraft/versions/26.4-pre-2/26.4-pre-2.jar"))
+JAR = os.environ.get("MC_JAR", os.path.expandvars(r"%APPDATA%/.minecraft/versions/26.4-pre-3/26.4-pre-3.jar"))
 
 
 def generate_ores():
