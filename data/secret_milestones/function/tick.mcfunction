@@ -35,6 +35,11 @@ execute as @e[type=minecraft:player,scores={sm.rzback=1..}] run function secret_
 # Eternal Feast: al comerlo queda una copia en la mano; se vuelve a llenar antes de sumar lo comido
 execute as @a if items entity @s weapon.* minecraft:rabbit_stew[minecraft:custom_data~{secret_milestones:"eternal_feast",refill:1b}] run function secret_milestones:gen/feast_refill
 execute as @a[scores={sm.fsync=1..}] run function secret_milestones:item/eternal_feast/sync
+# Fruta Interdimensional: igual, y al comerla viaja de dimensión (item/dimension_chorus): espera a que cargue el destino
+execute as @a if items entity @s weapon.* minecraft:chorus_fruit[minecraft:custom_data~{secret_milestones:"dimension_chorus",refill:1b}] run function secret_milestones:gen/chorus_refill
+execute as @a[scores={sm.csync=1..}] run function secret_milestones:item/dimension_chorus/sync
+execute as @a[scores={sm.chw=1..}] run function secret_milestones:item/dimension_chorus/try
+execute as @a[scores={sm.chfx=1..}] run function secret_milestones:item/dimension_chorus/arrive
 
 # Los hitos se revisan una vez por segundo
 scoreboard players add #t sm.calc 1
@@ -75,7 +80,7 @@ execute as @a[scores={sm.vt.k=1..}] run function secret_milestones:milestone/vil
 execute as @e[type=minecraft:player,scores={sm.cgq=1..}] at @s run function secret_milestones:item/control_gem/drop
 execute as @a[gamemode=!spectator] if items entity @s weapon.* minecraft:emerald[minecraft:custom_data~{secret_milestones:"control_gem"}] run function secret_milestones:item/control_gem/hold
 scoreboard players remove @a[scores={sm.cgheld=1..}] sm.cgheld 1
-# Hito 23: botones del Relicario, y su clic derecho mantenido (baja a 0 al soltar)
+# Hito 24: botones del Relicario, y su clic derecho mantenido (baja a 0 al soltar)
 execute as @a[scores={sm.relic=1..}] run function secret_milestones:item/relic/pick
 scoreboard players remove @a[scores={sm.ruse=1..}] sm.ruse 1
 # Objetos de hito: quien no obtuvo ese hito no los puede tener. Exentos: creativo, espectador y los OP
@@ -120,5 +125,11 @@ execute as @a[scores={sm.fpu=1..}] at @s run function secret_milestones:item/for
 execute if score #t sm.calc matches 0 store result score #now sm.calc run time query gametime
 execute if score #t sm.calc matches 0 as @a[scores={sm.mkcd=1..}] if score @s sm.mkcd <= #now sm.calc run function secret_milestones:item/master_key/ready
 execute if score #t sm.calc matches 0 as @a[scores={sm.cgcd=1..}] if score @s sm.cgcd <= #now sm.calc run function secret_milestones:item/control_gem/ready
+# Fruta Interdimensional: la recarga se mira cada tick (es corta). Las que quedaron recargando sin dueño en recarga
+# (guardadas en un cofre, o después de /reload) se arreglan una vez por segundo.
+execute as @a[scores={sm.chcd=1..}] run function secret_milestones:item/dimension_chorus/cooldown
+execute if score #t sm.calc matches 0 as @a unless score @s sm.chcd matches 1.. if items entity @s container.* minecraft:chorus_fruit[minecraft:custom_data~{secret_milestones:"dimension_chorus",cd:1b}] run function secret_milestones:gen/chorus_ready
+execute if score #t sm.calc matches 0 as @a unless score @s sm.chcd matches 1.. if items entity @s weapon.offhand minecraft:chorus_fruit[minecraft:custom_data~{secret_milestones:"dimension_chorus",cd:1b}] run function secret_milestones:gen/chorus_ready
+scoreboard players remove @a[scores={sm.chuse=1..}] sm.chuse 1
 # Ceremonia al completar un hito (ceremony/): 3 segundos, la ve y la oye solo quien lo completó
 execute as @a[scores={sm.cer=1..}] at @s run function secret_milestones:ceremony/tick

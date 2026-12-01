@@ -21,5 +21,6 @@ $execute if data storage secret_milestones:claimed hurt[{u:$(u)}] run scoreboard
 $execute if data storage secret_milestones:claimed ore_mine[{u:$(u)}] run scoreboard players add #n sm.calc 1
 $execute if data storage secret_milestones:claimed deep_mine[{u:$(u)}] run scoreboard players add #n sm.calc 1
 $execute if data storage secret_milestones:claimed armor_set[{u:$(u)}] run scoreboard players add #n sm.calc 1
+$execute if data storage secret_milestones:claimed explore_all[{u:$(u)}] run scoreboard players add #n sm.calc 1
 $execute if data storage secret_milestones:claimed life_1000[{u:$(u)}] run scoreboard players add #n sm.calc 1
 $execute if data storage secret_milestones:claimed weapon_set[{u:$(u)}] run scoreboard players add #n sm.calc 1

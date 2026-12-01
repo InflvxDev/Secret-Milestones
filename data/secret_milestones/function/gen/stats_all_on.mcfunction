@@ -20,6 +20,7 @@ data modify storage secret_milestones:link on.hurt set value 1b
 data modify storage secret_milestones:link on.ore_mine set value 1b
 data modify storage secret_milestones:link on.deep_mine set value 1b
 data modify storage secret_milestones:link on.armor_set set value 1b
+data modify storage secret_milestones:link on.explore_all set value 1b
 data modify storage secret_milestones:link on.life_1000 set value 1b
 data modify storage secret_milestones:link on.weapon_set set value 1b
 data modify storage secret_milestones:link on.platinum set value 1b

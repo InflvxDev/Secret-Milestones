@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:location_check",
+  "predicate": {
+    "structures": [
+      "minecraft:shipwreck",
+      "minecraft:shipwreck_beached"
+    ]
+  }
+}

@@ -27,9 +27,10 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 | 18 | Minar menas de piedra (no de deepslate): 15.000 de carbón, 15.000 de cobre, 8000 de hierro, 2000 de redstone, 1500 de lapislázuli, 1500 de oro y 500 de esmeralda | **Forge Pick**: pico de netherita irrompible con Fortuna III y Eficiencia V con **Fundición**: todo lo que mina y se puede hornear sale ya fundido |
 | 19 | Minar en las cuevas profundas: 100.000 de deepslate, 25.000 de tuff y menas de deepslate: 3500 de diamante, 5000 de redstone, 3000 de oro, 3000 de hierro, 2000 de lapislázuli y 1000 de cobre | **DeepMine Crown**: casco de netherita irrompible con todas las protecciones, Respiración III, Afinidad acuática y Espinas III, da Visión nocturna e inmunidad a la Oscuridad puesto |
 | 20 | Conseguir las 4 piezas de armadura secretas (hitos 7, 14, 17 y 19) | **Españita Chaos Sword**: espada de netherita irrompible con Filo V, Castigo V, Perdición de los artrópodos V, Botín V y Barrido V; en la mano da Fuerza II, y sus golpes a veces dan un efecto negativo |
-| 21 | Sobrevivir 1000 días del juego sin morir, en tiempo jugado | **Kars Totem**: tótem encantado que vuelve cada vez que te salva y da Regeneración I en la segunda mano |
-| 22 | Conseguir las 3 armas secretas (hitos 5, 13 y 20) | **Españita Chaos Trident**: tridente irrompible con Lealtad III, Canalización, Empalamiento V y Botín V; lanzado normal sale con Propulsión aunque no llueva, y agachado al lanzarlo vuela y a veces le cae un rayo a lo que golpea aunque no haya tormenta |
-| 23 | **Hito de Platino:** completar todos los demás hitos (se anuncia a todo el servidor) | **Relicario de Platino**: estrella del Nether encantada; clic derecho para recuperar una recompensa de hito perdida, cada una una sola vez |
+| 21 | Explorar todos los biomas (67) y estructuras (28) de las tres dimensiones | **Fruta Interdimensional**: fruta de chorus encantada que no se gasta; al comerla te lleva del Overworld al Nether (X y Z ÷ 8), del Nether al Overworld (× 8) o del End al Overworld (mismas X y Z) |
+| 22 | Sobrevivir 1000 días del juego sin morir, en tiempo jugado | **Kars Totem**: tótem encantado que vuelve cada vez que te salva y da Regeneración I en la segunda mano |
+| 23 | Conseguir las 3 armas secretas (hitos 5, 13 y 20) | **Españita Chaos Trident**: tridente irrompible con Lealtad III, Canalización, Empalamiento V y Botín V; lanzado normal sale con Propulsión aunque no llueva, y agachado al lanzarlo vuela y a veces le cae un rayo a lo que golpea aunque no haya tormenta |
+| 24 | **Hito de Platino:** completar todos los demás hitos (se anuncia a todo el servidor) | **Relicario de Platino**: estrella del Nether encantada; clic derecho para recuperar una recompensa de hito perdida, cada una una sola vez |
 
 - Cada jugador obtiene cada hito **una sola vez**.
 - **Cuenta desde que se instala** el datapack: todos empiezan en 0.
@@ -314,6 +315,25 @@ Por Thorfinn, de Vinland Saga.
 - **No entra la manzana de oro encantada:** no se craftea y solo sale en cofres, así que 500 sería casi imposible.
 - En creativo no suma. La lista está en `tools/generate.py` (`FOODS`). Después de editarla ejecuta `python tools/generate.py`, y cambia también los textos en `milestone/registry`.
 
+## Fruta Interdimensional
+- **Cómela** (como una fruta de chorus, 1,6 segundos) y cruzas de dimensión:
+  - **Overworld → Nether:** X y Z divididas por 8, como un portal. Aterriza en el aire más cercano a la altura a la que estabas (entre 16 y 110), sobre un bloque firme.
+  - **Nether → Overworld:** X y Z multiplicadas por 8, en la superficie.
+  - **End → Overworld:** las mismas X y Z, en la superficie. Desde el Overworld no lleva al End.
+- **Siempre en un lugar seguro:** busca hasta 8 bloques alrededor del destino (y 56 arriba o abajo en el Nether), nunca sobre lava, fuego, magma, cactus, nieve polvo ni el techo de bedrock. En el Overworld prefiere el suelo a las copas de los árboles, y el agua sí vale. Si no hay ningún lugar (roca maciza, un lago de lava), hace un hueco, como el portal de vanilla: rompe 2 bloques (sueltan lo suyo como al minarlos), tapa la lava y el fuego de alrededor y pone piso si hace falta.
+- **El destino carga primero:** si el chunk no estaba cargado, la fruta lo fuerza (como un portal) y te lleva apenas termina, casi siempre al instante; lo suelta al llegar. Si en 8 segundos no cargó, avisa y no viaja. Muerto o al desconectarte, el viaje se cancela.
+- **No se gasta ni alimenta:** vuelve a la misma mano al comerla y no llena el hambre (no es comida infinita). No hace el teletransporte al azar de la chorus normal. Lo que comes con ella no suma para el hito del banquete.
+- **Recarga:** 10 segundos (`CHORUS_COOLDOWN` en `tools/generate.py`). Mientras recarga la fruta se apaga (sin brillo, gris con el resource pack, "Recargando…" en la descripción) y no se puede comer: el clic derecho dice cuántos segundos faltan. Un tintineo avisa cuando está lista. Si el viaje falla, no gasta la recarga. No usa la recarga de vanilla porque el cliente la olvida al cambiar de dimensión (se veía lista y se quedaba comiendo sin terminar). No funciona en dimensiones de otros datapacks.
+- Si el server achicó el borde con `/worldborder`, en el Overworld igual puede llevarte hasta 29.999.000 (`item/dimension_chorus/to_surface`).
+- El ítem se arma en `tools/generate.py` (`CHORUS_*`): después de editarlo ejecuta `python tools/generate.py` y cambia también su item en `milestone/registry`.
+
+## Reglas del hito de exploración
+- Hay que **pisar los 67 biomas** que genera el juego (57 del Overworld, también los de cueva: cuevas frondosas, de goteo, de azufre y de hielo, y la oscuridad profunda; 5 del Nether y 5 del End) y **entrar en las 28 estructuras** (23 del Overworld, 4 del Nether y 1 del End). No entra el vacío (`the_void`), que solo sale en mundos planos.
+- **Estructuras:** cuenta estar **dentro** de una de sus piezas, no cerca: una casa o un camino de la aldea, un pasillo de la mina, la ciudad del End. En el **tesoro enterrado**, párate donde estaba el cofre (la estructura es ese bloque).
+- **Las variantes cuentan como una:** cualquier campamento abandonado, mina (normal o de badlands), naufragio (también varado) y portal en ruinas del Overworld. Cuentan aparte las 5 aldeas (llanura, desierto, sabana, nieve y taiga), las 2 ruinas oceánicas (fría y templada) y el portal en ruinas del Nether.
+- Se revisa una vez por segundo dónde está cada uno. En creativo y espectador no suma.
+- Las listas están en `tools/generate.py` (`EXPLORE_*`, de 26.4). Después de editarlas ejecuta `python tools/generate.py`, y cambia también los textos en `milestone/registry`.
+
 ## Relicario de Platino
 - **Clic derecho:** abre una lista con las recompensas de los hitos que obtuviste. Elige una y la recibes.
 - **Cada recompensa se recupera una sola vez.** Las que ya recuperaste salen tachadas.
@@ -355,7 +375,7 @@ Si también está instalado [StatsCraft](../StatsCraft), el admin puede mostrarl
 - **Sin spoilers:** el hito sale como **Hito Secreto #N** (su número en esta lista), con el ícono de lo que se pide (piedra, trigo...), nunca con el nombre ni el ícono de la recompensa.
 - Cada jugador ve **qué se pide** y **cuánto lleva**, pero la meta sale como **???**: `12345 / ???`. Al llegar a la meta de una parte sale **✔ Completado** (sin el número, para no revelarla). En la lista de hitos, **✔** marca los que ya obtuvo.
 - **La meta se revela** cuando alguien completa el hito: desde ahí todos ven `12345 / 1000000` (todas las partes a la vez). La primera vez se avisa a los demás jugadores en el chat, sin decir quién fue: *Alguien completó el Hito Secreto #N (lo que pide). Su meta ya se ve en StatsCraft.* Solo si la estadística está activa y StatsCraft está instalado; si se activa después, sale ya revelada y sin aviso. El Hito de Platino no avisa (ya se anuncia con nombre). "Probar hito" del panel no revela nada.
-- Los hitos que piden varias cosas abren una lista con cada parte y lo que lleva en cada una, y cada parte tiene su ranking: cuevas profundas (8), menas de piedra (7), bóvedas (2), aldeanos (3), cosecha (7), daño (5), movimiento (3), redstone (16 + total) y banquete (40 + total). El ranking incluye a los desconectados.
+- Los hitos que piden varias cosas abren una lista con cada parte y lo que lleva en cada una, y cada parte tiene su ranking: cuevas profundas (8), menas de piedra (7), bóvedas (2), aldeanos (3), cosecha (7), exploración (6: biomas y estructuras de cada dimensión), daño (5), movimiento (3), redstone (16 + total) y banquete (40 + total). El ranking incluye a los desconectados.
 - Lo que muestra cada hito está en `tools/generate.py` (`stats_list`; el número de cada hito es su posición en `milestone/registry`, que va de más fácil a más difícil). Después de editarlo ejecuta `python tools/generate.py`.
 - **Si falta StatsCraft:** el panel avisa arriba en rojo y los botones de estadísticas dan un error de admin sin cambiar nada. Todo lo demás funciona igual. Lo activado queda guardado para cuando se instale.
 - Cómo se conectan: StatsCraft agrega `statscraft:api/ping` al tag `#secret_milestones:link/statscraft`, y este datapack agrega `link/export`, `link/values` y `link/me` a los tags `#statscraft:ext/*`. Sin el otro datapack los tags solo tienen una función vacía, así que ninguno da error.

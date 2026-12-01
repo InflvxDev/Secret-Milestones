@@ -1,5 +1,5 @@
 # Desinstalar: /function secret_milestones:uninstall y después quitar el datapack.
-# No borra claimed, players, stone, zones, bow, deaths, loot, vaults, villagers, relic, ores, ore_marks, ore_orphans, debris*, fishing, farlands, redstone, life, logs, log_zones, deep, deep_zones, soils, soil_zones, moves, jump_zones, hurt, hurt_zones, harvest, fruit_marks, feast ni link (qué estadísticas activó el admin): sin esos registros, al reinstalar se
+# No borra claimed, players, stone, zones, bow, deaths, loot, vaults, villagers, relic, ores, ore_marks, ore_orphans, debris*, fishing, farlands, redstone, life, logs, log_zones, deep, deep_zones, soils, soil_zones, moves, jump_zones, hurt, hurt_zones, harvest, fruit_marks, feast, explore ni link (qué estadísticas activó el admin): sin esos registros, al reinstalar se
 # repetirían premios, se perdería el progreso y se vaciarían los cupos de los generadores.
 scoreboard objectives remove sm.calc
 scoreboard objectives remove sm.leave
@@ -98,6 +98,16 @@ scoreboard objectives remove sm.tgo
 scoreboard objectives remove sm.tfall
 scoreboard objectives remove sm.tcd
 scoreboard objectives remove sm.fsync
+scoreboard objectives remove sm.exp
+function secret_milestones:item/dimension_chorus/cleanup
+scoreboard objectives remove sm.chw
+scoreboard objectives remove sm.chcd
+scoreboard objectives remove sm.chfx
+scoreboard objectives remove sm.csync
+scoreboard objectives remove sm.chuse
+data remove storage secret_milestones:chorus wait
+data remove storage secret_milestones:tmp ex
+data remove storage secret_milestones:tmp ch
 function secret_milestones:gen/feast_uninstall
 scoreboard objectives remove sm.food
 kill @e[type=minecraft:marker,tag=sm.mimp]

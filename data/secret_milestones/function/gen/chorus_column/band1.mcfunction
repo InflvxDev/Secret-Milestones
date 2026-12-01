@@ -1,0 +1,34 @@
+# GENERADO por tools/generate.py: no editar a mano
+# Interno: una columna del Nether, de ±8 a ±24 bloques de la altura de salida (la más cercana primero)
+execute positioned ~ ~-9 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~9 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-10 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~10 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-11 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~11 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-12 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~12 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-13 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~13 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-14 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~14 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-15 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~15 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-16 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~16 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-17 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~17 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-18 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~18 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-19 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~19 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-20 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~20 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-21 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~21 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-22 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~22 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-23 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~23 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~-24 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land
+execute positioned ~ ~24 ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air unless block ~ ~-1 ~ #secret_milestones:chorus_unsafe run return run function secret_milestones:item/dimension_chorus/land

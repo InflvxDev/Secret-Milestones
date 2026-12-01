@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Secret-Milestones - genera lo repetitivo de los hitos 1, 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18 y 19.
+"""Secret-Milestones - genera lo repetitivo de los hitos 1, 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18, 19 y 21.
 
 Hito 3 (Return by Death): advancement/death.json, gen/death_* y tags/damage_type/death/ (formas de morir).
 Hito 1 (CleptoKey): advancement/loot_open.json y gen/loot_hits (cofres de botín).
@@ -15,7 +15,9 @@ Hito 14 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada direcci
 Hito 17 (Aegis Heart): advancement/hurt_*, gen/hurt_* y tags/entity_type/ (tramos de daño y atacantes).
 Hito 12 (Thorfinn Harvest): gen/harvest_*, tags/block/harvest_* y tags/item/harvest_* (cultivos, metas y la cadena).
 Hito 15 (Eternal Feast): gen/feast_* (lista de comidas y el ítem, que se vuelve a llenar al comerlo).
-Hito 23 (Platino): gen/platinum* (cuenta los otros hitos), gen/reward_has/, gen/reward_ender/ y gen/guard* (objetos de hito).
+Hito 21 (Fruta Interdimensional): gen/explore_*, predicate/explore/ (biomas y estructuras) y gen/chorus_* (el ítem,
+  que se vuelve a llenar al comerlo, y dónde aterriza).
+Hito 24 (Platino): gen/platinum* (cuenta los otros hitos), gen/reward_has/, gen/reward_ender/ y gen/guard* (objetos de hito).
 Uso: python tools/generate.py
 
 Casos especiales:
@@ -869,6 +871,258 @@ def generate_food():
     print(f"banquete: {len(keys)} comidas")
 
 
+# --- Hito 21: explorar todos los biomas y estructuras de las tres dimensiones, y la Fruta Interdimensional
+# Una vez por segundo se mira dónde está cada jugador (gen/explore_scan): el bioma con execute if biome y las
+# estructuras con un predicate location_check, que cuenta estar DENTRO de una pieza de la estructura (no cerca).
+# Listas de 26.4 (data/minecraft/worldgen/ del jar). No entra the_void: solo sale en mundos planos.
+# Las variantes de una misma estructura cuentan como una: (clave, [estructuras], nombre).
+# Categorías: (clave en storage explore p<id>.<c>, dimensión, nombre para el panel y StatsCraft)
+EXPLORE_BIOMES = {
+    "ob": """
+badlands bamboo_jungle beach birch_forest cherry_grove cold_ocean dappled_forest dark_forest deep_cold_ocean
+deep_dark deep_frozen_ocean deep_lukewarm_ocean deep_ocean desert dripstone_caves eroded_badlands flower_forest
+forest frozen_ocean frozen_peaks frozen_river grove ice_caves ice_spikes jagged_peaks jungle lukewarm_ocean
+lush_caves mangrove_swamp meadow mushroom_fields ocean old_growth_birch_forest old_growth_pine_taiga
+old_growth_spruce_taiga pale_garden plains river savanna savanna_plateau snowy_beach snowy_plains snowy_slopes
+snowy_taiga sparse_jungle stony_peaks stony_shore sulfur_caves sunflower_plains swamp taiga warm_ocean
+windswept_forest windswept_gravelly_hills windswept_hills windswept_savanna wooded_badlands
+""".split(),
+    "nb": "basalt_deltas crimson_forest nether_wastes soul_sand_valley warped_forest".split(),
+    "eb": "end_barrens end_highlands end_midlands small_end_islands the_end".split(),
+}
+CAMPS = """
+bamboo_jungle birch_forest cherry_grove dappled_forest flower_forest forest meadow old_growth_birch_forest
+old_growth_pine_taiga old_growth_spruce_taiga pale_garden savanna snowy_taiga sparse_jungle swamp taiga
+windswept_forest wooded_badlands
+""".split()
+EXPLORE_STRUCTURES = {
+    "os": [
+        ("abandoned_camp", [f"abandoned_camp_{b}" for b in CAMPS]),
+        ("ancient_city", ["ancient_city"]),
+        ("buried_treasure", ["buried_treasure"]),
+        ("desert_pyramid", ["desert_pyramid"]),
+        ("igloo", ["igloo"]),
+        ("jungle_pyramid", ["jungle_pyramid"]),
+        ("mansion", ["mansion"]),
+        ("mineshaft", ["mineshaft", "mineshaft_mesa"]),
+        ("monument", ["monument"]),
+        ("ocean_ruin_cold", ["ocean_ruin_cold"]),
+        ("ocean_ruin_warm", ["ocean_ruin_warm"]),
+        ("pillager_outpost", ["pillager_outpost"]),
+        ("ruined_portal", ["ruined_portal", "ruined_portal_desert", "ruined_portal_jungle", "ruined_portal_mountain",
+                           "ruined_portal_ocean", "ruined_portal_swamp"]),
+        ("shipwreck", ["shipwreck", "shipwreck_beached"]),
+        ("stronghold", ["stronghold"]),
+        ("swamp_hut", ["swamp_hut"]),
+        ("trail_ruins", ["trail_ruins"]),
+        ("trial_chambers", ["trial_chambers"]),
+        ("village_desert", ["village_desert"]),
+        ("village_plains", ["village_plains"]),
+        ("village_savanna", ["village_savanna"]),
+        ("village_snowy", ["village_snowy"]),
+        ("village_taiga", ["village_taiga"]),
+    ],
+    "ns": [
+        ("bastion_remnant", ["bastion_remnant"]),
+        ("fortress", ["fortress"]),
+        ("nether_fossil", ["nether_fossil"]),
+        ("ruined_portal_nether", ["ruined_portal_nether"]),
+    ],
+    "es": [("end_city", ["end_city"])],
+}
+EXPLORE_DIMS = [("overworld", "ob", "os"), ("the_nether", "nb", "ns"), ("the_end", "eb", "es")]
+EXPLORE_NAMES = {"ob": "Biomas del Overworld", "nb": "Biomas del Nether", "eb": "Biomas del End",
+                 "os": "Estructuras del Overworld", "ns": "Estructuras del Nether", "es": "Estructuras del End"}
+
+
+def explore_goals():
+    return {c: len(v) for c, v in EXPLORE_BIOMES.items()} | {c: len(v) for c, v in EXPLORE_STRUCTURES.items()}
+
+
+def generate_explore():
+    base = os.path.join("data", NS)
+    fn = os.path.join(base, "function", "gen")
+    pred = os.path.join(base, "predicate", "explore")
+    full = os.path.join(ROOT, pred)
+    if os.path.isdir(full):
+        for f in os.listdir(full):
+            os.remove(os.path.join(full, f))
+    scan = [HEADER, "# Interno: una vez por segundo, como un jugador en survival o aventura y en su posición.\n",
+            "data modify storage secret_milestones:tmp ex set value {}\n",
+            "execute store result storage secret_milestones:tmp ex.id int 1 run scoreboard players get @s sm.id\n"]
+    for dim, cb, cs in EXPLORE_DIMS:
+        scan.append(f"execute if dimension minecraft:{dim} run return run function {NS}:gen/explore_{dim}\n")
+        lines = [HEADER, f"# Interno: el bioma y las estructuras donde está @s, en {dim}\n"]
+        for b in EXPLORE_BIOMES[cb]:
+            lines.append(f'execute if biome ~ ~ ~ minecraft:{b} run function {NS}:milestone/explore_all/hit {{c:"{cb}",k:"{b}"}}\n')
+        for k, ids in EXPLORE_STRUCTURES[cs]:
+            write(os.path.join(pred, f"{k}.json"), json.dumps(
+                {"type": "minecraft:location_check",
+                 "predicate": {"structures": [f"minecraft:{i}" for i in ids] if len(ids) > 1 else f"minecraft:{ids[0]}"}},
+                indent=2) + "\n")
+            lines.append(f'execute if predicate {NS}:explore/{k} run function {NS}:milestone/explore_all/hit {{c:"{cs}",k:"{k}"}}\n')
+        write(os.path.join(fn, f"explore_{dim}.mcfunction"), "".join(lines))
+    write(os.path.join(fn, "explore_scan.mcfunction"), "".join(scan))
+    goals = explore_goals()
+    write(os.path.join(fn, "explore_goal.mcfunction"),
+          HEADER + "# Biomas y estructuras de las tres dimensiones\n"
+          + f"scoreboard players set #explore_goal sm.calc {sum(goals.values())}\n")
+    # El panel muestra también a los desconectados: todo sale de storage, no de los scores
+    prog = [HEADER, "# Interno: {id}. Fila del panel\n",
+            f"$function {NS}:milestone/explore_all/sum {{id:$(id)}}\n",
+            f"execute store result storage {NS}:tmp row.t int 1 run scoreboard players get #s sm.calc\n"]
+    for c in goals:
+        prog.append(f"$execute store result storage {NS}:tmp row.{c} int 1 run data get storage {NS}:explore p$(id).{c}\n")
+    prog.append(f"function {NS}:gen/explore_progress_text with storage {NS}:tmp row\n")
+    write(os.path.join(fn, "explore_progress.mcfunction"), "".join(prog))
+    g = goals
+    write(
+        os.path.join(fn, "explore_progress_text.mcfunction"),
+        HEADER + "# Interno: lo que dejó gen/explore_progress en tmp row\n"
+        + f'$data modify storage {NS}:tmp line set value {{text:"  $(t)/{sum(g.values())} lugares",color:"{CHORUS_COLOR}",extra:['
+        + f'{{text:"\\nBiomas: Overworld $(ob)/{g["ob"]}  ·  Nether $(nb)/{g["nb"]}  ·  End $(eb)/{g["eb"]}",color:"gray"}},'
+        + f'{{text:"\\nEstructuras: Overworld $(os)/{g["os"]}  ·  Nether $(ns)/{g["ns"]}  ·  End $(es)/{g["es"]}",color:"gray"}}]}}\n',
+    )
+    print(f"exploración: {sum(len(v) for v in EXPLORE_BIOMES.values())} biomas y "
+          f"{sum(len(v) for v in EXPLORE_STRUCTURES.values())} estructuras")
+
+
+# La Fruta Interdimensional: una fruta de chorus que no se gasta (como el Eternal Feast: al comerla queda una copia
+# marcada con refill:1b y gen/chorus_refill la cambia al tick siguiente). No alimenta (sin food, para no ser comida
+# infinita) y no hace el teletransporte al azar de vanilla (consumable sin efectos): lo hace item/dimension_chorus.
+# La recarga es propia, no el use_cooldown de vanilla: al cambiar de dimensión el cliente olvida sus recargas, y
+# se quedaba comiendo sin terminar. Mientras recarga, la fruta es otra (cd:1b): no se puede comer (consumable que
+# nunca termina, sin animación), sin brillo y gris en el resource pack; el clic derecho dice cuánto falta
+# (advancement chorus_wait). Al terminar, gen/chorus_ready la vuelve a la normal.
+# Si la cambias, cambia también su item en milestone/registry.
+CHORUS_BASE = "minecraft:chorus_fruit"
+CHORUS_COLOR = "#C77DFF"
+CHORUS_COOLDOWN = 10  # segundos entre usos (gen/chorus_load)
+# Dónde aterriza: la columna de destino y las de alrededor hasta CHORUS_RADIUS bloques, la más cercana primero.
+#   Nether: el aire (pies y cabeza) más cercano a la altura de salida (entre 16 y 110), hasta CHORUS_DEPTH bloques
+#           arriba o abajo, sobre un bloque firme (no lava, fuego, magma, bedrock del techo, enredaderas...).
+#           Por tramos de altura: primero ±8 en todas las columnas, luego ±24, luego ±CHORUS_DEPTH.
+#   Overworld: la superficie (heightmap), sin hojas a la altura del jugador; si no hay, encima de los árboles.
+# Si no hay ninguno (roca maciza, un lago de lava), hace un hueco seguro en el destino, como el portal de vanilla
+# cuando no encuentra lugar (item/dimension_chorus/carve): rompe 2 bloques (sueltan lo suyo) y tapa la lava y el fuego.
+CHORUS_RADIUS = 8
+CHORUS_DEPTH = 56
+CHORUS_BANDS = [8, 24, CHORUS_DEPTH]
+# El suelo donde no se aterriza
+CHORUS_UNSAFE = ["#minecraft:air", "#minecraft:replaceable", "#minecraft:climbable", "#minecraft:fire",
+                 "#minecraft:campfires", "minecraft:lava", "minecraft:magma_block", "minecraft:cactus",
+                 "minecraft:sweet_berry_bush", "minecraft:wither_rose", "minecraft:powder_snow",
+                 "minecraft:pointed_dripstone", "minecraft:bedrock"]
+# En el Overworld el agua sí sirve (se cae al agua) y el aire no puede ser el suelo del heightmap
+CHORUS_UNSAFE_OW = ["#minecraft:fire", "#minecraft:campfires", "minecraft:lava", "minecraft:magma_block",
+                    "minecraft:cactus", "minecraft:sweet_berry_bush", "minecraft:wither_rose", "minecraft:powder_snow",
+                    "minecraft:pointed_dripstone"]
+
+
+def chorus_components(state):
+    """state: "ready" (la que se come), "refill" (la copia que queda al comerla) o "cd" (recargando)."""
+    data = {"ready": "", "refill": ",refill:1b", "cd": ",cd:1b"}[state]
+    last = (f'{{text:"Recarga: {CHORUS_COOLDOWN} s",color:"dark_gray",italic:false}}' if state != "cd"
+            else '{text:"Recargando…",color:"dark_gray",italic:true}')
+    use = ('{consume_seconds:1.6f,animation:"eat",sound:"minecraft:entity.generic.eat",has_consume_particles:true}'
+           if state != "cd" else '{consume_seconds:100000,animation:"none",has_consume_particles:false}')
+    return [
+        ("minecraft:custom_name", f'{{text:"Fruta Interdimensional",color:"{CHORUS_COLOR}",italic:false}}'),
+        ("minecraft:lore", '[{text:"Cómela para cruzar de dimensión:",color:"gray",italic:false},'
+                           '{text:"Overworld → Nether (X y Z ÷ 8)",color:"gray",italic:false},'
+                           '{text:"Nether → Overworld (X y Z × 8)",color:"gray",italic:false},'
+                           '{text:"End → Overworld (mismas X y Z)",color:"gray",italic:false},' + last + ']'),
+        ("minecraft:enchantment_glint_override", "false" if state == "cd" else "true"),
+        ("minecraft:max_stack_size", "1"),
+        ("!minecraft:food", "{}"),
+        ("minecraft:consumable", use),
+        ("minecraft:custom_data", '{secret_milestones:"dimension_chorus"' + data + '}'),
+    ]
+
+
+def chorus_item(state="ready"):
+    """El ítem completo, como en /give: [componente=valor,...]. La lista lleva su copia de use_remainder."""
+    comps = chorus_components(state)
+    if state == "ready":
+        copy = ",".join(f'"{k}":{v}' for k, v in chorus_components("refill"))
+        comps += [("minecraft:use_remainder", f'{{id:"{CHORUS_BASE}",count:1,components:{{{copy}}}}}')]
+    return CHORUS_BASE + "[" + ",".join(k if k.startswith("!") else f"{k}={v}" for k, v in comps) + "]"
+
+
+def generate_chorus():
+    fn = os.path.join("data", NS, "function", "gen")
+    item, cd = chorus_item(), chorus_item("cd")
+    write(os.path.join(fn, "chorus_give.mcfunction"),
+          HEADER + "# Interno: da la Fruta Interdimensional a @s (lo usa reward/dimension_chorus)\n" + f"give @s {item} 1\n")
+    write(os.path.join(fn, "chorus_load.mcfunction"),
+          HEADER + "# Recarga de la Fruta Interdimensional, en ticks\n"
+          + f"scoreboard players set #chorus_cd sm.calc {CHORUS_COOLDOWN * 20}\n")
+    mark = f'{CHORUS_BASE}[minecraft:custom_data~{{secret_milestones:"dimension_chorus",refill:1b}}]'
+    base = CHORUS_BASE.split(":")[1]
+    write(
+        os.path.join(fn, "chorus_refill.mcfunction"),
+        HEADER + "# Interno: cada tick, para quien tiene en una mano la copia que dejó al comerla.\n"
+        + "# La cambia por la fruta recargando y viaja. Lo comido con ella no suma para el hito del banquete.\n"
+        + f"execute if items entity @s weapon.mainhand {mark} run item replace entity @s weapon.mainhand with {cd}\n"
+        + f"execute if items entity @s weapon.offhand {mark} run item replace entity @s weapon.offhand with {cd}\n"
+        + "scoreboard players set @s sm.csync 20\n"
+        + (f"scoreboard players remove @s[scores={{sm.f.{base}=1..}}] sm.f.{base} 1\n" if base in FOOD_STATS else "")
+        + f"execute at @s run function {NS}:item/dimension_chorus/eaten\n",
+    )
+    cdp = f'{CHORUS_BASE}[minecraft:custom_data~{{secret_milestones:"dimension_chorus",cd:1b}}]'
+    slots = [f"container.{i}" for i in range(36)] + ["weapon.offhand", "player.cursor"]
+    write(
+        os.path.join(fn, "chorus_ready.mcfunction"),
+        HEADER + "# Interno: terminó la recarga de @s: las frutas que lleva vuelven a poder comerse\n"
+        + "".join(f"execute if items entity @s {sl} {cdp} run item replace entity @s {sl} with {item}\n" for sl in slots),
+    )
+    write(os.path.join("data", NS, "advancement", "chorus_wait.json"), json.dumps({
+        "criteria": {"use": {"trigger": "minecraft:using_item", "conditions": {"item": {
+            "items": CHORUS_BASE, "predicates": {"minecraft:custom_data": '{secret_milestones:"dimension_chorus",cd:1b}'}}}}},
+        "rewards": {"function": f"{NS}:item/dimension_chorus/wait"}}, indent=2) + "\n")
+    tags = os.path.join("data", NS, "tags", "block")
+    write(os.path.join(tags, "chorus_unsafe.json"), json.dumps({"values": CHORUS_UNSAFE}, indent=2) + "\n")
+    write(os.path.join(tags, "chorus_unsafe_ow.json"), json.dumps({"values": CHORUS_UNSAFE_OW}, indent=2) + "\n")
+    # Lo que tapa item/dimension_chorus/carve alrededor del hueco
+    write(os.path.join(tags, "chorus_hazard.json"), json.dumps({"values": ["minecraft:lava", "#minecraft:fire"]}, indent=2) + "\n")
+
+    r = CHORUS_RADIUS
+    cols = sorted([(x, z) for x in range(-r, r + 1) for z in range(-r, r + 1) if x * x + z * z <= r * r],
+                  key=lambda c: (c[0] ** 2 + c[1] ** 2, c))
+    off = lambda v: f"~{v}" if v else "~"  # noqa: E731
+    land = f"function {NS}:item/dimension_chorus/land"
+    # Nether: tramos de altura, y en cada uno todas las columnas de la más cercana a la más lejana
+    nether = [HEADER, "# Interno: en el destino del Nether (centro del bloque, a la altura de salida). #cf = 1 si aterrizó.\n"]
+    lo = 0
+    for i, hi in enumerate(CHORUS_BANDS):
+        # Primero abajo: en el Nether lo de arriba suele ser el techo
+        ys = ([0] if lo == 0 else []) + [y for d in range(lo + 1, hi + 1) for y in (-d, d)]
+        col = [HEADER, f"# Interno: una columna del Nether, de ±{lo} a ±{hi} bloques de la altura de salida (la más cercana primero)\n"]
+        for y in ys:
+            col.append(f"execute positioned ~ {off(y)} ~ if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air "
+                       f"unless block ~ ~-1 ~ #{NS}:chorus_unsafe run return run {land}\n")
+        write(os.path.join(fn, "chorus_column", f"band{i}.mcfunction"), "".join(col))
+        for x, z in cols:
+            nether.append(f"execute if score #cf sm.calc matches 0 positioned {off(x)} ~ {off(z)} if loaded ~ ~ ~ "
+                          f"run function {NS}:gen/chorus_column/band{i}\n")
+        lo = hi
+    nether.append(f'execute if score #cf sm.calc matches 0 run function {NS}:item/dimension_chorus/carve {{b:"minecraft:netherrack"}}\n')
+    write(os.path.join(fn, "chorus_nether.mcfunction"), "".join(nether))
+    over = [HEADER, "# Interno: en el destino del Overworld. Primero en el suelo (sin hojas donde quedaría el jugador),\n",
+            "# si no hay, encima de los árboles. #cf = 1 si aterrizó.\n"]
+    for x, z in cols:
+        over.append(f"execute if score #cf sm.calc matches 0 positioned {off(x)} ~ {off(z)} if loaded ~ ~ ~ "
+                    f"positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ #{NS}:chorus_unsafe_ow "
+                    f"unless block ~ ~ ~ #minecraft:leaves unless block ~ ~1 ~ #minecraft:leaves run {land}\n")
+    for x, z in cols:
+        over.append(f"execute if score #cf sm.calc matches 0 positioned {off(x)} ~ {off(z)} if loaded ~ ~ ~ "
+                    f"positioned over motion_blocking unless block ~ ~-1 ~ #{NS}:chorus_unsafe_ow run {land}\n")
+    over.append(f"execute if score #cf sm.calc matches 0 positioned over motion_blocking run function {NS}:item/dimension_chorus/carve "
+                '{b:"minecraft:cobblestone"}\n')
+    write(os.path.join(fn, "chorus_overworld.mcfunction"), "".join(over))
+    print(f"fruta interdimensional: {len(cols)} columnas donde puede aterrizar")
+
+
 # --- Hito 3: morir de todas las formas posibles en survival, y el Return by Death
 # Una forma = un tipo de daño (damage_type) que da el golpe final. El predicate de daño solo mira tags,
 # así que cada tipo tiene su propio tag en tags/damage_type/death/. El advancement death salta con el
@@ -1269,6 +1523,8 @@ def stats_list():
         ("harvest", "Cosechar cultivos maduros", I, "item/wheat", crops),
         ("tool_set", "Conseguir las herramientas secretas", I, "item/iron_pickaxe", [part("Herramientas conseguidas", fn="tool_set", g=4)]),
         ("feast_500", "Comer de cada comida del juego", I, "item/cooked_beef", food),
+        ("explore_all", "Explorar los biomas y las estructuras de las tres dimensiones", I, "item/spyglass",
+         [part(EXPLORE_NAMES[c], "explore", "." + c, g=g) for c, g in explore_goals().items()]),
         ("weapon_set", "Conseguir las armas secretas", I, "item/iron_sword", [part("Armas conseguidas", fn="weapon_set", g=3)]),
         ("platinum", "Completar todos los hitos secretos", I, "item/nether_star",
          [part("Hitos obtenidos", fn="platinum", g=len(registry()) - 1)]),
@@ -1309,7 +1565,7 @@ def generate_stats():
     print(f"estadísticas: {len(hitos)} hitos, {sum(len(h['parts']) for h in hitos)} rankings")
 
 
-# --- Hito 23 (Platino) y los objetos de hito ---------------------------------------------------------
+# --- Hito 24 (Platino) y los objetos de hito ---------------------------------------------------------
 # Cómo se reconoce cada recompensa en un inventario. Casi todas llevan custom_data con su nombre; el arco y el
 # Chunk Destroyer no, y se reconocen por encantamientos que en survival no se pueden juntar.
 REWARD_PRED = {
@@ -1379,6 +1635,8 @@ generate_ores()
 generate_forge()
 generate_ore_marks()
 generate_food()
+generate_explore()
+generate_chorus()
 generate_harvest()
 generate_hurt()
 generate_dash()

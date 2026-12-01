@@ -20,6 +20,7 @@ execute if function secret_milestones:gen/reward_has/aegis_heart run function se
 execute if function secret_milestones:gen/reward_has/forge_pick run function secret_milestones:guard/check {m:"ore_mine",p:'*[minecraft:custom_data~{secret_milestones:"forge_pick"}]'}
 execute if function secret_milestones:gen/reward_has/deepmine_crown run function secret_milestones:guard/check {m:"deep_mine",p:'*[minecraft:custom_data~{secret_milestones:"deepmine_crown"}]'}
 execute if function secret_milestones:gen/reward_has/chaos_sword run function secret_milestones:guard/check {m:"armor_set",p:'*[minecraft:custom_data~{secret_milestones:"chaos_sword"}]'}
+execute if function secret_milestones:gen/reward_has/dimension_chorus run function secret_milestones:guard/check {m:"explore_all",p:'*[minecraft:custom_data~{secret_milestones:"dimension_chorus"}]'}
 execute if function secret_milestones:gen/reward_has/kars_totem run function secret_milestones:guard/check {m:"life_1000",p:'*[minecraft:custom_data~{secret_milestones:"kars_totem"}]'}
 execute if function secret_milestones:gen/reward_has/chaos_trident run function secret_milestones:guard/check {m:"weapon_set",p:'*[minecraft:custom_data~{secret_milestones:"chaos_trident"}]'}
 execute if function secret_milestones:gen/reward_has/platinum_relic run function secret_milestones:guard/check {m:"platinum",p:'*[minecraft:custom_data~{secret_milestones:"platinum_relic"}]'}

@@ -23,7 +23,7 @@ execute as @a run function secret_milestones:milestone/redstone_1000/tally
 execute as @a if items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{secret_milestones:"red_power"}] run function secret_milestones:item/red_power/migrate
 execute as @a if items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{secret_milestones:"red_power"}] run function secret_milestones:item/red_power/migrate
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.red=1..}] if score @s sm.red >= #red_goal sm.calc run function secret_milestones:milestone/redstone_1000/check
-# Hito 21: morir reinicia la cuenta. Solo suma el tiempo vivo en survival o aventura.
+# Hito 22: morir reinicia la cuenta. Solo suma el tiempo vivo en survival o aventura.
 execute as @a[scores={sm.died=1..}] run function secret_milestones:milestone/life_1000/died
 execute as @e[type=minecraft:player,gamemode=!spectator,gamemode=!creative] run function secret_milestones:milestone/life_1000/alive
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.life=1..}] if score @s sm.life >= #life_goal sm.calc run function secret_milestones:milestone/life_1000/check
@@ -52,11 +52,14 @@ execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.harv=1..}] if
 # Hito 15: primero se suma lo comido
 execute as @a run function secret_milestones:milestone/feast_500/tally
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.food=1..}] if score @s sm.food >= #food_goal sm.calc run function secret_milestones:milestone/feast_500/check
+# Hito 21: el bioma y las estructuras donde está cada uno. En creativo y espectador no suma.
+execute as @e[type=minecraft:player,gamemode=!spectator,gamemode=!creative] at @s run function secret_milestones:gen/explore_scan
+execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.exp=1..}] if score @s sm.exp >= #explore_goal sm.calc run function secret_milestones:milestone/explore_all/check
 # Hito 20: va al final para que, si una pieza se obtiene en este segundo, la espada llegue en el mismo
 execute as @e[type=minecraft:player,gamemode=!spectator] run function secret_milestones:milestone/armor_set/check
 # Hito 13: igual, con las 4 herramientas
 execute as @e[type=minecraft:player,gamemode=!spectator] run function secret_milestones:milestone/tool_set/check
-# Hito 22: después de la espada y el mazo, para que si uno se obtiene en este segundo el tridente llegue en el mismo
+# Hito 23: después de la espada y el mazo, para que si uno se obtiene en este segundo el tridente llegue en el mismo
 execute as @e[type=minecraft:player,gamemode=!spectator] run function secret_milestones:milestone/weapon_set/check
-# Hito 23: al final de todo, para que si el último hito se obtiene en este segundo el platino llegue en el mismo
+# Hito 24: al final de todo, para que si el último hito se obtiene en este segundo el platino llegue en el mismo
 execute as @e[type=minecraft:player,gamemode=!spectator] run function secret_milestones:milestone/platinum/check

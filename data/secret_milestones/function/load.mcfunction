@@ -48,7 +48,7 @@ scoreboard objectives add sm.vgk dummy
 scoreboard objectives add sm.cgq minecraft.dropped:minecraft.emerald
 scoreboard objectives add sm.cgcd dummy
 scoreboard objectives add sm.cgheld dummy
-# Hito 23: meta (gen/platinum_load), botones del Relicario y su clic derecho mantenido (como sm.huse)
+# Hito 24: meta (gen/platinum_load), botones del Relicario y su clic derecho mantenido (como sm.huse)
 function secret_milestones:gen/platinum_load
 scoreboard objectives add sm.relic trigger
 scoreboard objectives add sm.ruse dummy
@@ -83,7 +83,7 @@ scoreboard objectives add sm.red dummy
 # caña con zanahoria de antes: ya no se usa
 scoreboard objectives remove sm.wrench
 scoreboard objectives add sm.wcd dummy
-# Hito 21: ticks vivo desde la última muerte (solo conectado), y muertes desde el último segundo.
+# Hito 22: ticks vivo desde la última muerte (solo conectado), y muertes desde el último segundo.
 # Meta: 1000 días de 24000 ticks.
 scoreboard objectives add sm.life dummy
 scoreboard objectives add sm.died deathCount
@@ -195,7 +195,22 @@ scoreboard objectives add sm.food dummy
 scoreboard players set #feast_boost sm.calc 20
 # sm.fsync: ticks que faltan para volver a mandarle el Eternal Feast al cliente (item/eternal_feast/sync)
 scoreboard objectives add sm.fsync dummy
-# Hito 22: Españita Chaos Trident. Probabilidad de caos de cada impacto del tridente lanzado, en milésimas (como el mazo):
+# Hito 21: biomas y estructuras que lleva cada jugador (de las tres dimensiones), y la meta
+scoreboard objectives add sm.exp dummy
+function secret_milestones:gen/explore_goal
+# Fruta Interdimensional: ticks que le quedan al viaje pendiente (esperando que cargue el destino), tick del mundo en
+# que termina la recarga (0 = lista), efectos de llegada (ticks) y el arreglo visual del cliente (como sm.fsync).
+# Los viajes que quedaron a medias se cancelan y se liberan sus chunks.
+scoreboard objectives add sm.chw dummy
+scoreboard objectives add sm.chcd dummy
+scoreboard objectives add sm.chfx dummy
+scoreboard objectives add sm.csync dummy
+# sm.chuse: 5 mientras mantiene el clic derecho con la fruta recargando (como sm.mkuse). Duración de la recarga
+scoreboard objectives add sm.chuse dummy
+function secret_milestones:gen/chorus_load
+function secret_milestones:item/dimension_chorus/cleanup
+scoreboard players reset * sm.chw
+# Hito 23: Españita Chaos Trident. Probabilidad de caos de cada impacto del tridente lanzado, en milésimas (como el mazo):
 # empieza en #tchaos_base, sube #tchaos_step por impacto sin suerte hasta #tchaos_max. sm.tproc: el rayo va a salir.
 # Propulsión (lanzarlo sin agacharse): sm.tgo = empujar este tick, sm.tfall = sin daño de caída (ticks),
 # sm.tcd = espera hasta la siguiente (#tide_cd, en ticks; 0 = sin espera, se puede spamear como la vanilla).
@@ -257,6 +272,7 @@ execute unless data storage secret_milestones:claimed harvest run data modify st
 execute unless data storage secret_milestones:claimed tool_set run data modify storage secret_milestones:claimed tool_set set value []
 execute unless data storage secret_milestones:claimed feast_500 run data modify storage secret_milestones:claimed feast_500 set value []
 execute unless data storage secret_milestones:claimed weapon_set run data modify storage secret_milestones:claimed weapon_set set value []
+execute unless data storage secret_milestones:claimed explore_all run data modify storage secret_milestones:claimed explore_all set value []
 execute unless data storage secret_milestones:claimed platinum run data modify storage secret_milestones:claimed platinum set value []
 
 # Estadísticas para StatsCraft (si está instalado): qué muestra cada hito, y cuáles activó el admin
