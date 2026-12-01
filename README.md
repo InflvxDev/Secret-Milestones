@@ -336,11 +336,11 @@ Por Thorfinn, de Vinland Saga.
 ## Panel de admin
 `/function secret_milestones:menu` (requiere OP)
 
-La pantalla principal es la lista de hitos (8 por página). Al tocar uno se abre su detalle, con vista previa y:
+La pantalla principal es la lista de todos los hitos en una sola pantalla, a dos columnas. Arriba hay un resumen (hitos, cuántos salen en StatsCraft y jugadores registrados), y cada botón dice **#N**, el nombre, **◆** si su estadística está activa y **✔N** si N jugadores ya lo obtuvieron. Al tocar uno se abre su detalle, con vista previa, quién lo obtuvo, su estado en StatsCraft (con qué número sale y si su meta ya se reveló) y:
 
 - **Obtener recompensa:** te da solo el ítem.
-- **Probar hito:** cierra el panel y reproduce lo que verá el jugador, con el ítem incluido.
-- **Ver progreso:** cuánto lleva cada jugador, también los desconectados.
+- **Probar hito:** cierra el panel y reproduce la ceremonia que verá el jugador, con el ítem incluido.
+- **Ver progreso:** cuánto lleva cada jugador, también los desconectados. Primero salen con **✔** quienes ya lo obtuvieron.
 - **Activar estadística:** lo muestra a los jugadores en StatsCraft (ver *Estadísticas en StatsCraft*).
 
 Probar las recompensas no marca el hito como conseguido. Los botones solo funcionan para quien abrió el panel él mismo, durante **2 minutos desde el último botón**, o hasta que sale o se usa `/reload`. Al quitarle el OP a alguien usa `/reload` para cortarle el permiso al instante.

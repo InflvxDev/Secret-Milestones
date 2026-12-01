@@ -12,7 +12,8 @@ scoreboard players reset * sm.admin
 scoreboard players reset * sm.time
 # Panel: hitos que muestra, cuántos por página y constantes para los valores de los botones
 function secret_milestones:milestone/registry
-scoreboard players set #page sm.calc 8
+# Hitos por página del panel: todos en una pantalla, a dos columnas (si algún día son más, pagina sola)
+scoreboard players set #page sm.calc 24
 scoreboard players set #10 sm.calc 10
 scoreboard players set #100000 sm.calc 100000
 # Id numérico de cada jugador (sale de su UUID) y si ya se guardó su nombre

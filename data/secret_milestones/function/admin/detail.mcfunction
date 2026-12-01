@@ -15,6 +15,7 @@ scoreboard players operation #v sm.calc = #i sm.calc
 scoreboard players operation #v sm.calc /= #page sm.calc
 scoreboard players operation #v sm.calc += #100000 sm.calc
 execute store result storage secret_milestones:tmp b.back int 1 run scoreboard players get #v sm.calc
+data modify storage secret_milestones:tmp b.id set from storage secret_milestones:tmp m.id
 function secret_milestones:admin/detail_ui with storage secret_milestones:tmp b
 
 data modify storage secret_milestones:tmp ui.title.text set from storage secret_milestones:tmp m.name
@@ -22,6 +23,9 @@ data modify storage secret_milestones:tmp ui.title.color set from storage secret
 data modify storage secret_milestones:tmp ui.body[0].item set from storage secret_milestones:tmp m.item
 data modify storage secret_milestones:tmp ui.body[0].description.contents.text set from storage secret_milestones:tmp m.goal
 data modify storage secret_milestones:tmp ui.body[1].contents.text set from storage secret_milestones:tmp m.rules
+# Quién lo obtuvo y su estado en StatsCraft
+function secret_milestones:admin/owners with storage secret_milestones:tmp m
+function secret_milestones:admin/stat_state with storage secret_milestones:tmp b
 # Botón de la estadística de StatsCraft: activa o no, y si StatsCraft está instalado
 function secret_milestones:link/check
 function secret_milestones:admin/stat_label with storage secret_milestones:tmp m

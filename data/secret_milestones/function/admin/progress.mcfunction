@@ -11,6 +11,11 @@ data modify storage secret_milestones:tmp ui.title.text set from storage secret_
 data modify storage secret_milestones:tmp ui.title.color set from storage secret_milestones:tmp m.color
 data modify storage secret_milestones:tmp ui.body[0].contents.text set from storage secret_milestones:tmp m.goal
 
+# Dos pasadas: primero quienes ya lo obtuvieron (#pp 1), después los demás (#pp 0)
+scoreboard players set #pp sm.calc 1
+data modify storage secret_milestones:tmp queue set from storage secret_milestones:players list
+execute if data storage secret_milestones:tmp queue[0] run function secret_milestones:admin/progress_loop
+scoreboard players set #pp sm.calc 0
 data modify storage secret_milestones:tmp queue set from storage secret_milestones:players list
 execute if data storage secret_milestones:tmp queue[0] run function secret_milestones:admin/progress_loop
 execute unless data storage secret_milestones:tmp ui.body[1] run data modify storage secret_milestones:tmp ui.body append value {type:"minecraft:plain_message",contents:{text:"Todavía no hay jugadores registrados.",color:"gray",italic:true}}

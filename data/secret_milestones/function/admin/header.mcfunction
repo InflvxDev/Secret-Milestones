@@ -1,3 +1,4 @@
-# Interno: {k, p, t} cabecera de la lista
-$data modify storage secret_milestones:tmp ui.body append value {type:"minecraft:plain_message",width:310,contents:[{text:""},{text:"Elige un hito",color:"white"},{text:"  ·  $(k) en total  ·  página $(p) de $(t)",color:"gray"}]}
-data modify storage secret_milestones:tmp ui.body append value {type:"minecraft:plain_message",width:310,contents:[{text:"Pulsa ",color:"gray",italic:true},{text:"Esc",color:"yellow",italic:true},{text:" para salir.",color:"gray",italic:true}]}
+# Interno: {k, p, t, s, j} cabecera de la lista: resumen y leyenda
+$data modify storage secret_milestones:tmp ui.body append value {type:"minecraft:plain_message",width:400,contents:[{text:""},{text:"$(k) hitos",color:"white"},{text:"  ·  ",color:"dark_gray"},{text:"$(s) en StatsCraft",color:"green"},{text:"  ·  ",color:"dark_gray"},{text:"$(j) jugadores",color:"aqua"}]}
+execute if score #pages sm.calc matches 2.. run function secret_milestones:admin/header_page with storage secret_milestones:tmp h
+data modify storage secret_milestones:tmp ui.body append value {type:"minecraft:plain_message",width:400,contents:[{text:"",color:"gray",italic:true},{text:"◆",color:"green",italic:false},{text:" estadística activa  ·  "},{text:"✔N",color:"aqua",italic:false},{text:" jugadores que lo obtuvieron  ·  "},{text:"Esc",color:"yellow"},{text:" para salir"}]}
