@@ -163,4 +163,6 @@ tag @e[type=minecraft:arrow] remove sm.carrow
 tag @e[type=minecraft:trident] remove sm.ctrail
 tag @a remove sm.kfx
 tag @a remove sm.abme
+tag @a remove sm.rvme
+data remove storage secret_milestones:tmp rv
 tellraw @s {text:"Secret-Milestones desinstalado. Ahora quita el datapack de la carpeta datapacks y usa /reload.",color:"green"}

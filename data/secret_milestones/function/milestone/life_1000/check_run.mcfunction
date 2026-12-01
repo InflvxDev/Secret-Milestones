@@ -2,5 +2,7 @@
 $execute if data storage secret_milestones:claimed life_1000[{u:$(u)}] run return 0
 # Sin espacio no se marca como obtenido: se reintenta cada segundo
 execute unless function secret_milestones:player/space run return run title @s actionbar {text:"Te espera una recompensa secreta: libera un espacio del inventario",color:"gold"}
+# El primero en completarlo revela la meta en StatsCraft para todos (link/reveal)
+execute unless data storage secret_milestones:claimed life_1000[0] run function secret_milestones:link/reveal {id:"life_1000"}
 $data modify storage secret_milestones:claimed life_1000 append value {u:$(u)}
 function secret_milestones:milestone/life_1000/complete

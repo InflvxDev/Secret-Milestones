@@ -8,5 +8,7 @@ $execute unless data storage secret_milestones:claimed soil_250k[{u:$(u)}] run r
 $execute unless data storage secret_milestones:claimed harvest[{u:$(u)}] run return 0
 # Sin espacio no se marca como obtenido: se reintenta cada segundo
 execute unless function secret_milestones:player/space run return run title @s actionbar {text:"Te espera una recompensa secreta: libera un espacio del inventario",color:"#7FE9FF"}
+# El primero en completarlo revela la meta en StatsCraft para todos (link/reveal)
+execute unless data storage secret_milestones:claimed tool_set[0] run function secret_milestones:link/reveal {id:"tool_set"}
 $data modify storage secret_milestones:claimed tool_set append value {u:$(u)}
 function secret_milestones:milestone/tool_set/complete
