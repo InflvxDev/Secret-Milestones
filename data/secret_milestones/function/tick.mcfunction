@@ -99,6 +99,7 @@ scoreboard players remove @a[scores={sm.aworn=1..}] sm.aworn 1
 execute as @a[gamemode=!spectator] if items entity @s armor.chest minecraft:netherite_chestplate[minecraft:custom_data~{secret_milestones:"aegis_heart"}] run function secret_milestones:item/aegis_heart/wear
 # Dash Shadow en creativo no: ahí el doble espacio es para volar
 execute as @a[gamemode=!spectator,gamemode=!creative] if items entity @s armor.legs minecraft:netherite_leggings[minecraft:custom_data~{secret_milestones:"dash_shadow"}] run function secret_milestones:item/dash_shadow/wear
+execute as @a[gamemode=!spectator] if items entity @s armor.legs minecraft:netherite_leggings[minecraft:custom_data~{secret_milestones:"dash_shadow"}] run function secret_milestones:item/dash_shadow/asset
 # Efectos al usar las recompensas (ver item/*/awaken): cuenta atrás de 10 s desde la última vez que la tuvo
 # puesta o en la mano. Mientras la tiene, wear/hold la vuelven a poner en 200.
 scoreboard players remove @a[scores={sm.wf=1..}] sm.wf 1
