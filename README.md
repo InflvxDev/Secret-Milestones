@@ -37,6 +37,9 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 - El aviso solo lo ve quien lo consigue: una ceremonia de 3 segundos con el color, la partícula y el sonido de su recompensa (anillos que se cierran, la revelación con el título y un cierre suave). Si consigue dos hitos seguidos, el segundo espera a que termine la ceremonia del primero.
 - Con el inventario lleno, muerto o en espectador, la recompensa queda esperando.
 
+## Resource pack
+[Secret-Milestones-RP](../Secret-Milestones-RP) le da una textura propia a cada recompensa. Sin él los ítems se ven como vanilla, **salvo la armadura puesta** de las 4 piezas del set (DeepMine Crown, Aegis Heart, Dash Shadow y Farlands Explorer): usan el asset de equipamiento `secret_milestones:milestone_set`, que solo existe en el pack, así que sin él no se ven puestas. En un servidor conviene obligar el pack (`require-resource-pack=true` en `server.properties`). Las piezas que ya existían se actualizan solas al ponérselas.
+
 ## Return by Death
 Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 - **Volver:** al soltarla (Q, o arrastrándola fuera del inventario) vuelve sola a tu mano, o al inventario si la mano ya estaba ocupada, y te lleva al bloque donde moriste la última vez (el mismo que marca la brújula), también en otra dimensión.
