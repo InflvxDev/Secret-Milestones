@@ -51,7 +51,6 @@ execute as @a[scores={sm.khand=0}] if items entity @s weapon.offhand minecraft:t
 execute as @a[gamemode=!spectator] if items entity @s weapon.offhand minecraft:totem_of_undying[minecraft:custom_data~{secret_milestones:"kars_totem"}] run function secret_milestones:item/kars_totem/hold
 # RedKeyStone
 scoreboard players remove @a[scores={sm.wcd=1..}] sm.wcd 1
-execute as @a[scores={sm.wrench=1..}] run function secret_milestones:item/red_power/use
 # DeepMine Crown (igual que las Farlands Explorer)
 scoreboard players remove @a[scores={sm.crown=1..}] sm.crown 1
 execute as @a[gamemode=!spectator] if items entity @s armor.head minecraft:netherite_helmet[minecraft:custom_data~{secret_milestones:"deepmine_crown"}] run function secret_milestones:item/deepmine_crown/wear

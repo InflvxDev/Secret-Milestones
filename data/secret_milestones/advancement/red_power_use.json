@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:trial_key",
+          "predicates": {
+            "minecraft:custom_data": "{secret_milestones:\"red_power\"}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "secret_milestones:item/red_power/use"
+  }
+}

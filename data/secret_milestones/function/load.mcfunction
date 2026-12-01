@@ -79,8 +79,9 @@ scoreboard objectives add sm.worn dummy
 # Hito 9: lo crafteado de cada componente desde el último segundo, y cuántos llegaron a 1000
 function secret_milestones:gen/red_load
 scoreboard objectives add sm.red dummy
-# RedKeyStone: clic derecho con la caña con zanahoria y espera entre giros
-scoreboard objectives add sm.wrench minecraft.used:minecraft.carrot_on_a_stick
+# RedKeyStone: espera entre giros (el clic derecho va por advancement/red_power_use). sm.wrench era el de la
+# caña con zanahoria de antes: ya no se usa
+scoreboard objectives remove sm.wrench
 scoreboard objectives add sm.wcd dummy
 # Hito 21: ticks vivo desde la última muerte (solo conectado), y muertes desde el último segundo.
 # Meta: 1000 días de 24000 ticks.

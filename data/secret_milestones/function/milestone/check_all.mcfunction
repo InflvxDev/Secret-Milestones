@@ -19,6 +19,9 @@ execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.vgt=20000..,s
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.fish=500..}] run function secret_milestones:milestone/treasure_500/check
 # Hito 9: primero se suma lo crafteado
 execute as @a run function secret_milestones:milestone/redstone_1000/tally
+# RedKeyStone: la vieja (caña con zanahoria) se cambia por la llave
+execute as @a if items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{secret_milestones:"red_power"}] run function secret_milestones:item/red_power/migrate
+execute as @a if items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{secret_milestones:"red_power"}] run function secret_milestones:item/red_power/migrate
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.red=1..}] if score @s sm.red >= #red_goal sm.calc run function secret_milestones:milestone/redstone_1000/check
 # Hito 21: morir reinicia la cuenta. Solo suma el tiempo vivo en survival o aventura.
 execute as @a[scores={sm.died=1..}] run function secret_milestones:milestone/life_1000/died
