@@ -8,21 +8,21 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 | # | Hito | Recompensa |
 |---|---|---|
 | 1 | Abrir 500 cofres de botín de estructuras que nadie había abierto | **CleptoKey**: llave encantada que en la segunda mano duplica el botín de los cofres que nadie había abierto; no abre bóvedas |
-| 2 | Pescar 500 tesoros en aguas abiertas | **Anzuelo del Abismo**: caña irrompible con Suerte marina V y Atracción III, saca tesoros también en agua cerrada (revive las fish farms antiguas) |
+| 2 | Pescar 500 tesoros en aguas abiertas | **Anzuelo del Abismo**: caña irrompible con Suerte marina V y Atracción III, saca tesoros también en agua cerrada (revive las fish farms antiguas); fuera del agua es un gancho: el corcho se clava donde choca y al recoger el sedal te impulsa hacia ahí |
 | 3 | Morir de todas las formas posibles en survival (43) | **Return by Death**: brújula de recuperación que no se pierde al morir; al soltarla vuelve a tu inventario y te lleva a donde moriste, una vez por muerte |
 | 4 | Abrir 100 bóvedas normales y 30 ominosas de las trial chambers | **TheMasterKey**: llave ominosa encantada que abre cualquier bóveda, normal u ominosa, aunque ya la hayas abierto; nunca se gasta, con recarga de 5 min (normal) o 10 min (ominosa) |
 | 5 | Matar con arco cada tipo de mob (88) | **Españita Chaos Bow**: arco con Poder V, Irrompibilidad III, Infinidad y Reparación |
 | 6 | Excavar 250.000 bloques blandos (tierra, arena, grava, nieve, barro...) | **Terra Magnet**: pala de netherita irrompible con Eficiencia V y Toque de seda; lo que excava con ella va directo al inventario |
 | 7 | Llegar al borde del mundo (las Farlands): 29.999.900 bloques en X o Z | **Farlands Explorer**: botas de netherita irrompibles con todas las protecciones y todos los encantamientos de botas, dan Velocidad II puestas |
 | 8 | Talar 100.000 troncos | **Woodozer**: hacha de netherita irrompible con Filo V, Eficiencia V y Fortuna III que tala el árbol entero |
-| 9 | Craftear 1000 de cada componente de redstone (16) | **RedKeyStone**: llave de bóveda roja (no abre bóvedas) que gira repetidores, comparadores, pistones, observadores, dispensadores, droppers y tolvas sin romperlos |
+| 9 | Craftear 1000 de cada componente de redstone (16) | **RedKeyStone**: llave de bóveda roja (no abre bóvedas) que gira repetidores, comparadores, pistones, observadores, dispensadores, droppers, tolvas, crafters, palancas, ganchos de cuerda, antorchas de redstone de pared, pararrayos, sensores de sculk calibrados y rieles sin romperlos |
 | 10 | Minar 1.000.000 de piedra (`minecraft:stone`) | **Chunk Destroyer Infinitum**: pico de netherita irrompible con Eficiencia X y Toque de seda |
 | 11 | Minar 5904 de ancient debris: un beacon de netherita completo (164 bloques x 36) | **Debris Finder**: pico de netherita irrompible con Eficiencia V, Fortuna V, radar de debris y Resistencia al fuego en la mano |
 | 12 | Cosechar cultivos maduros: 10.000 de trigo, zanahoria, papa, remolacha y verruga del Nether, y 5.000 melones y calabazas | **Thorfinn Harvest**: azada de netherita irrompible con Fortuna V y Eficiencia V; clic derecho en un cultivo la lanza como un boomerang que cosecha en cadena, replanta y vuelve con lo cosechado |
 | 13 | Conseguir las 4 herramientas secretas (un pico de los hitos 10, 11 o 18, y los hitos 6, 8 y 12) | **Españita Chaos Mace**: mazo irrompible con Densidad V, Brecha IV y Carga de viento III; sus golpes pesados a veces lanzan por el aire a los mobs cercanos |
 | 14 | Recorrer 300 km agachado, 1000 km corriendo y saltar 100.000 veces | **Dash Shadow**: pantalones de netherita irrompibles con todas las protecciones, Sigilo rápido V y Espinas III; doble espacio con WASD apretada da un dash hacia esa dirección |
 | 15 | Comer 500 de cada comida del juego (40) | **Eternal Feast**: estofado que nunca se acaba; llena el hambre y la saturación y quita los efectos negativos, cada 15 segundos |
-| 16 | Hacer 20.000 trades, curar 200 aldeanos zombi y matar 1000 aldeanos | **Control Gem**: esmeralda encantada que en la mano da Héroe de la aldea V; al soltarla vuelve a tu inventario y repone el stock de los aldeanos a 16 bloques (recarga de 5 min) |
+| 16 | Hacer 20.000 trades, curar 200 aldeanos zombi y matar 1000 aldeanos | **Control Gem**: esmeralda encantada que en la mano da Héroe de la aldea V; al soltarla vuelve a tu inventario y repone el stock de los aldeanos a 32 bloques, con un reloj que retrocede dibujado en el suelo (recarga de 5 min) |
 | 17 | Aguantar daño (antes de la armadura): 50.000 corazones de golpes, 25.000 de proyectiles, 10.000 de explosiones, 10.000 de fuego y lava y 5.000 de jefes | **Aegis Heart**: pechera de netherita irrompible con todas las protecciones y Espinas III; puesta da Resistencia II y te hace inmune al Wither |
 | 18 | Minar menas de piedra (no de deepslate): 15.000 de carbón, 15.000 de cobre, 8000 de hierro, 2000 de redstone, 1500 de lapislázuli, 1500 de oro y 500 de esmeralda | **Forge Pick**: pico de netherita irrompible con Fortuna III y Eficiencia V con **Fundición**: todo lo que mina y se puede hornear sale ya fundido |
 | 19 | Minar en las cuevas profundas: 100.000 de deepslate, 25.000 de tuff y menas de deepslate: 3500 de diamante, 5000 de redstone, 3000 de oro, 3000 de hierro, 2000 de lapislázuli y 1000 de cobre | **DeepMine Crown**: casco de netherita irrompible con todas las protecciones, Respiración III, Afinidad acuática y Espinas III, da Visión nocturna e inmunidad a la Oscuridad puesto |
@@ -37,6 +37,9 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 - Del hito 10 solo cuenta `stone`: no deepslate, granito, cobblestone ni otras variantes. En creativo no suma.
 - El aviso solo lo ve quien lo consigue: una ceremonia de 3 segundos con el color, la partícula y el sonido de su recompensa (anillos que se cierran, la revelación con el título y un cierre suave). Si consigue dos hitos seguidos, el segundo espera a que termine la ceremonia del primero.
 - Con el inventario lleno, muerto o en espectador, la recompensa queda esperando.
+
+## Lore
+El lore de cada recompensa es una frase, no instrucciones (cómo se usa está aquí y en el aviso al obtenerla). Las recompensas que ya existían con el lore viejo se actualizan solas al tenerlas encima (`gen/relore`, `RELORE` en `tools/generate.py`).
 
 ## Resource pack
 [Secret-Milestones-RP](../Secret-Milestones-RP) le da una textura propia a cada recompensa. Sin él los ítems se ven como vanilla, **salvo la armadura puesta** de las 4 piezas del set (DeepMine Crown, Aegis Heart, Dash Shadow y Farlands Explorer): usan el asset de equipamiento `secret_milestones:milestone_set`, que solo existe en el pack, así que sin él no se ven puestas. En un servidor conviene obligar el pack (`require-resource-pack=true` en `server.properties`). Las piezas que ya existían se actualizan solas al ponérselas.
@@ -76,7 +79,8 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 
 ## TheMasterKey
 - **Clic derecho en una bóveda** (normal u ominosa) con la llave: suelta encima el botín de esa bóveda, el mismo que daría con su llave. Funciona aunque ya la hayas abierto, y la llave **nunca se gasta**.
-- **Recarga:** 5 minutos después de abrir una bóveda normal y 10 después de una ominosa. Corre en tiempo del mundo (sigue aunque te desconectes). Si la usas antes, te dice cuánto falta. Se cambia en `item/master_key/open` (y el lore en `reward/master_key`).
+- **Recarga:** 5 minutos después de abrir una bóveda normal y 10 después de una ominosa. Corre en tiempo del mundo (sigue aunque te desconectes). Si la usas antes, te dice cuánto falta. Se cambia en `item/master_key/open`.
+- **Recargando se ve apagada:** sin brillo y, con el resource pack, gris. Al terminar vuelve sola (también la que estaba guardada, al tenerla encima).
 - No marca la bóveda como abierta: si nunca la abriste, todavía la puedes abrir con una llave normal.
 - La bóveda la rechaza como llave (no es idéntica a una normal), por eso suena el rechazo de vanilla al usarla en una bóveda activa.
 
@@ -88,8 +92,10 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 
 ## Control Gem
 - **En la mano** (principal o secundaria): **Héroe de la aldea V**, el máximo de vanilla. Los aldeanos calculan el descuento al abrir la tienda: tenla en la mano al abrirla.
-- **Suéltala** (Q): vuelve a tu inventario al instante y **repone el stock** de todos los aldeanos a 16 bloques que gastaron algún trade, como si hubieran trabajado en su bloque.
-- **Recarga:** 5 minutos en tiempo del mundo, y solo cuenta si repuso al menos un aldeano. Si la sueltas antes, te dice cuánto falta. Se cambia en `item/control_gem/pulse` (y el lore en `reward/control_gem`).
+- **Suéltala** (Q): vuelve a tu inventario al instante y **repone el stock** de todos los aldeanos a 32 bloques que gastaron algún trade, como si hubieran trabajado en su bloque.
+- **El reloj:** al reponer se dibuja en el suelo, durante 3 segundos, un círculo verde del tamaño del alcance (32 bloques) con las marcas de las horas y dos manecillas que giran hacia atrás, con un tic-tac. Lo ven todos hasta a 128 bloques. Se dibuja a la altura de los pies, así que en terreno con desnivel queda flotando o enterrado. Las partículas salen de `tools/generate.py` (`CLOCK_*`).
+- **Recargando se ve apagada:** sin brillo y, con el resource pack, gris. Al terminar vuelve sola.
+- **Recarga:** 5 minutos en tiempo del mundo, y solo cuenta si repuso al menos un aldeano. Si la sueltas antes, te dice cuánto falta. Se cambia en `item/control_gem/pulse`.
 - No repone al comerciante errante.
 
 ## Reglas del hito de los aldeanos
@@ -121,6 +127,9 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 ## Anzuelo del Abismo
 - **Tesoros en cualquier agua:** con esta caña no hacen falta aguas abiertas. Las demás cañas siguen como en vanilla.
 - **Quién gana:** vale la caña con la que se recoge el sedal. Con dos cañas en las manos se usa la principal.
+- **Gancho:** si el corcho choca con un bloque fuera del agua (una pared, el techo, el suelo), **se clava** ahí. Al recoger el sedal te da **un impulso** hacia ese punto (no tira de forma continua): más fuerte cuanto más lejos, un poco hacia arriba, hasta 3 bloques por tick. Como el sedal de vanilla, se corta si te alejas más de 32 bloques o cambias de ítem, y ahí no impulsa.
+  - En el agua o la lava pesca como siempre, y si engancha un mob o un ítem sigue como en vanilla.
+  - El impulso lo da el encantamiento propio `secret_milestones:grapple` (Gancho), que las cañas de antes reciben solas al usarlas. Caer después del impulso hace daño de caída normal. Más allá de 20.000.000 de bloques no impulsa.
 - **Otros packs:** esto reemplaza `minecraft:gameplay/fishing`. Si otro datapack también la cambia solo funciona el que carga de último.
 
 ## Reglas del hito de pesca
@@ -139,8 +148,11 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 - Si el server achicó el borde con `/worldborder`, cambia `#farlands` en `load` y el texto `rules` en `milestone/registry`.
 
 ## RedKeyStone
-- **Clic derecho** sobre el bloque para girarlo un paso. Repetidores, comparadores, dispensadores, droppers y tolvas se abren o cambian al tocarlos: con esos hay que estar **agachado**.
-- Gira a: norte, este, sur, oeste, arriba, abajo (la tolva: abajo y los 4 lados; repetidor y comparador: los 4 lados). Lo demás se queda igual: retardo, modo y el contenido de los contenedores.
+- **Clic derecho** sobre el bloque para girarlo un paso. Repetidores, comparadores, dispensadores, droppers, tolvas, crafters y palancas se abren o cambian al tocarlos: con esos hay que estar **agachado**.
+- Gira: repetidores, comparadores, pistones, observadores, dispensadores, droppers, tolvas, **crafters**, **palancas**, **ganchos de cuerda**, **antorchas de redstone de pared**, **pararrayos**, **sensores de sculk calibrados** y **rieles** (normales, propulsores, detectores y activadores).
+- Gira a: norte, este, sur, oeste, arriba, abajo (la tolva: abajo y los 4 lados; repetidor, comparador y sensor calibrado: los 4 lados). El crafter pasa por sus 12 orientaciones (el frente a cada lado y arriba o abajo). Los rieles planos cambian de norte-sur a este-oeste, y las curvas giran un cuarto de vuelta; los que suben no. Lo demás se queda igual: retardo, modo, encendido y el contenido de los contenedores (también las ranuras bloqueadas del crafter).
+- **Lo que cuelga de una pared** (palanca en la pared, gancho de cuerda, antorcha) solo gira hacia un lado donde tenga un bloque del que colgarse; si no hay ninguno no gira. La palanca en el suelo o el techo gira libre.
+- La lista está en `tools/generate.py` (`ROTATE`). Después de editarla ejecuta `python tools/generate.py`.
 - Los pistones extendidos no se giran. Alcance de 5 bloques, no funciona en aventura.
 - Al girarlo el bloque no se actualiza solo: si queda prendido o apagado de más, cualquier cambio al lado lo corrige.
 - Es una llave de bóveda, pero no abre bóvedas. Las RedKeyStone de antes (con forma de antorcha) se cambian solas por la llave al tenerlas en el inventario.
@@ -258,9 +270,9 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 ## Thorfinn Harvest
 Por Thorfinn, de Vinland Saga.
 - **Es una azada normal:** el clic izquierdo rompe y el clic derecho en tierra ara, como siempre.
-- **Boomerang:** clic derecho en un cultivo (trigo, zanahoria, papa, remolacha, verruga del Nether, melón, calabaza o sus tallos). La azada sale volando, girando, hasta ese cultivo y desde ahí cosecha en **reacción en cadena**: cada 2 ticks pasa a los cultivos de al lado (también en diagonal y un bloque más arriba o abajo), hasta 12 bloques del primero (`#harvest_reach` en `load`). Después vuelve al jugador y trae lo cosechado.
-- **Solo corta lo maduro.** Los verdes y los tallos no se tocan, pero la cadena pasa por ellos.
-- **No toca la decoración:** solo corta un melón o una calabaza si su tallo lo está mirando (creció de ahí). La cadena no pasa por los frutos, sino por los tallos: una pared de calabazas al lado del campo queda entera.
+- **Boomerang:** clic derecho en un cultivo (trigo, zanahoria, papa, remolacha, verruga del Nether, melón, calabaza o sus tallos). Tiene que estar **maduro** (si no, avisa y no se lanza). La azada sale volando, girando, hasta ese cultivo y desde ahí cosecha en **reacción en cadena**: cada 2 ticks pasa a los cultivos **maduros** de al lado (también en diagonal y un bloque más arriba o abajo), y de esos a los maduros de al lado, hasta que no quede ninguno (o a 64 bloques del primero, `#harvest_reach` en `load`). En el aire va de cada corte al más cercano de la ola siguiente. Después vuelve al jugador y trae lo cosechado.
+- **Solo corta y sigue lo maduro.** Los verdes y los tallos sin fruto no se tocan y cortan la cadena: un campo con una franja verde en el medio se cosecha hasta la franja.
+- **No toca la decoración:** solo corta un melón o una calabaza si su tallo lo está mirando (creció de ahí). La cadena pasa por los frutos con su tallo y por esos tallos: una pared de calabazas al lado del campo queda entera.
 - **Replanta** cada cultivo con una de sus propias semillas (se descuenta de lo que soltó). Los melones y calabazas se cortan y el tallo sigue dando.
 - Corta con **Fortuna V**, igual que si la rompieras con la azada.
 - Un boomerang por jugador: hasta que vuelve no se puede lanzar otro. Si el jugador se va lejos, a otra dimensión o se desconecta, la cosecha queda tirada en el campo. Si algo falla, a los 30 segundos termina solo.
@@ -306,7 +318,7 @@ Por Thorfinn, de Vinland Saga.
 - **No se gasta:** al comerlo vuelve a la misma mano, listo para el siguiente. Se come como cualquier comida (1,6 segundos) y **siempre se puede comer**, aunque no tengas hambre. Si justo al terminar de comer ves un cuenco vacío, es solo visual: en menos de un segundo vuelve a verse lleno.
 - **Al comerlo:** llena el hambre y la saturación al máximo y quita los efectos negativos: Lentitud, Cansancio, Náusea, Ceguera, Hambre, Debilidad, Veneno, Wither, Levitación, Mala suerte, Oscuridad y los de las pociones de 1.21 (Infestación, Supuración, Tejido y Carga de viento). Los efectos buenos se quedan.
 - **Bendición:** cada vez que lo comes hay un **2%** de probabilidad de un efecto bueno al azar por **1 minuto**, más fuerte que cualquier poción, faro o manzana: Fuerza V, Velocidad III, Prisa III, Resistencia III, Regeneración III, Salto III, Absorción V o Vida extra III. Ninguno llega a perjudicar: no hay Velocidad que no se controla, Salto que mata al caer ni Resistencia V. Avisa en la barra de acción. Se cambia en `load` (`#feast_boost`, en milésimas) y la lista en `item/eternal_feast/boost`.
-- **Espera:** 15 segundos entre usos (`FEAST_COOLDOWN` en `tools/generate.py`).
+- **Espera:** 15 segundos entre usos (`FEAST_COOLDOWN` en `tools/generate.py`). Con el resource pack, mientras espera el plato se ve vacío y se va llenando.
 - Es un estofado de conejo por dentro, pero lo que comes con él no suma para el hito. El ítem se arma en `tools/generate.py` (`FEAST_*`): después de editarlo ejecuta `python tools/generate.py` y cambia también su item en `milestone/registry`.
 
 ## Reglas del hito del banquete
@@ -323,7 +335,7 @@ Por Thorfinn, de Vinland Saga.
 - **Siempre en un lugar seguro:** busca hasta 8 bloques alrededor del destino (y 56 arriba o abajo en el Nether), nunca sobre lava, fuego, magma, cactus, nieve polvo ni el techo de bedrock. En el Overworld prefiere el suelo a las copas de los árboles, y el agua sí vale. Si no hay ningún lugar (roca maciza, un lago de lava), hace un hueco, como el portal de vanilla: rompe 2 bloques (sueltan lo suyo como al minarlos), tapa la lava y el fuego de alrededor y pone piso si hace falta.
 - **El destino carga primero:** si el chunk no estaba cargado, la fruta lo fuerza (como un portal) y te lleva apenas termina, casi siempre al instante; lo suelta al llegar. Si en 8 segundos no cargó, avisa y no viaja. Muerto o al desconectarte, el viaje se cancela.
 - **No se gasta ni alimenta:** vuelve a la misma mano al comerla y no llena el hambre (no es comida infinita). No hace el teletransporte al azar de la chorus normal. Lo que comes con ella no suma para el hito del banquete.
-- **Recarga:** 10 segundos (`CHORUS_COOLDOWN` en `tools/generate.py`). Mientras recarga la fruta se apaga (sin brillo, gris con el resource pack, "Recargando…" en la descripción) y no se puede comer: el clic derecho dice cuántos segundos faltan. Un tintineo avisa cuando está lista. Si el viaje falla, no gasta la recarga. No usa la recarga de vanilla porque el cliente la olvida al cambiar de dimensión (se veía lista y se quedaba comiendo sin terminar). No funciona en dimensiones de otros datapacks.
+- **Recarga:** 10 segundos (`CHORUS_COOLDOWN` en `tools/generate.py`). Mientras recarga la fruta se apaga (sin brillo, gris con el resource pack, "Recargando…" en el lore) y no se puede comer: el clic derecho dice cuántos segundos faltan. Un tintineo avisa cuando está lista. Si el viaje falla, no gasta la recarga. No usa la recarga de vanilla porque el cliente la olvida al cambiar de dimensión (se veía lista y se quedaba comiendo sin terminar). No funciona en dimensiones de otros datapacks.
 - Si el server achicó el borde con `/worldborder`, en el Overworld igual puede llevarte hasta 29.999.000 (`item/dimension_chorus/to_surface`).
 - El ítem se arma en `tools/generate.py` (`CHORUS_*`): después de editarlo ejecuta `python tools/generate.py` y cambia también su item en `milestone/registry`.
 

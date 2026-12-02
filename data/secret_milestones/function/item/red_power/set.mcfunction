@@ -11,6 +11,10 @@ execute if data storage secret_milestones:tmp be.LootTable run data modify block
 execute if data storage secret_milestones:tmp be.LootTableSeed run data modify block ~ ~ ~ LootTableSeed set from storage secret_milestones:tmp be.LootTableSeed
 execute if data storage secret_milestones:tmp be.TransferCooldown run data modify block ~ ~ ~ TransferCooldown set from storage secret_milestones:tmp be.TransferCooldown
 execute if data storage secret_milestones:tmp be.OutputSignal run data modify block ~ ~ ~ OutputSignal set from storage secret_milestones:tmp be.OutputSignal
+# Crafter: las ranuras bloqueadas y su estado
+execute if data storage secret_milestones:tmp be.disabled_slots run data modify block ~ ~ ~ disabled_slots set from storage secret_milestones:tmp be.disabled_slots
+execute if data storage secret_milestones:tmp be.triggered run data modify block ~ ~ ~ triggered set from storage secret_milestones:tmp be.triggered
+execute if data storage secret_milestones:tmp be.crafting_ticks_remaining run data modify block ~ ~ ~ crafting_ticks_remaining set from storage secret_milestones:tmp be.crafting_ticks_remaining
 data remove storage secret_milestones:tmp be
 playsound minecraft:block.lever.click block @a ~ ~ ~ 0.5 1.6
 particle minecraft:dust{color:[1.0,0.1,0.1],scale:0.8} ~ ~ ~ 0.3 0.3 0.3 0 8

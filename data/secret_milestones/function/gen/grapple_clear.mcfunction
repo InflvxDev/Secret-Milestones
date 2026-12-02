@@ -1,0 +1,30 @@
+# GENERADO por tools/generate.py: no editar a mano
+# Interno: borra el empuje pendiente de @s (ya lo dio el encantamiento, o no llegó a darlo)
+scoreboard players set @s sm.gx0 0
+scoreboard players set @s sm.gx1 0
+scoreboard players set @s sm.gx2 0
+scoreboard players set @s sm.gx3 0
+scoreboard players set @s sm.gx4 0
+scoreboard players set @s sm.gx5 0
+scoreboard players set @s sm.gx6 0
+scoreboard players set @s sm.gx7 0
+scoreboard players set @s sm.gx8 0
+scoreboard players set @s sm.gy0 0
+scoreboard players set @s sm.gy1 0
+scoreboard players set @s sm.gy2 0
+scoreboard players set @s sm.gy3 0
+scoreboard players set @s sm.gy4 0
+scoreboard players set @s sm.gy5 0
+scoreboard players set @s sm.gy6 0
+scoreboard players set @s sm.gy7 0
+scoreboard players set @s sm.gy8 0
+scoreboard players set @s sm.gz0 0
+scoreboard players set @s sm.gz1 0
+scoreboard players set @s sm.gz2 0
+scoreboard players set @s sm.gz3 0
+scoreboard players set @s sm.gz4 0
+scoreboard players set @s sm.gz5 0
+scoreboard players set @s sm.gz6 0
+scoreboard players set @s sm.gz7 0
+scoreboard players set @s sm.gz8 0
+scoreboard players set @s sm.gp 0

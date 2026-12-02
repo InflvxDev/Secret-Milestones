@@ -17,6 +17,9 @@ Hito 12 (Thorfinn Harvest): gen/harvest_*, tags/block/harvest_* y tags/item/harv
 Hito 15 (Eternal Feast): gen/feast_* (lista de comidas y el ítem, que se vuelve a llenar al comerlo).
 Hito 21 (Fruta Interdimensional): gen/explore_*, predicate/explore/ (biomas y estructuras) y gen/chorus_* (el ítem,
   que se vuelve a llenar al comerlo, y dónde aterriza).
+Hito 2 (Anzuelo del Abismo): enchantment/grapple.json y gen/grapple_* (el impulso del gancho).
+Hitos 4 y 16 (TheMasterKey, Control Gem): gen/cd/ (se ven apagadas mientras recargan) y gen/clock_* (el reloj de la gema).
+Lore: gen/relore* (las recompensas con el lore viejo pasan al nuevo).
 Hito 24 (Platino): gen/platinum* (cuenta los otros hitos), gen/reward_has/, gen/reward_ender/ y gen/guard* (objetos de hito).
 Uso: python tools/generate.py
 
@@ -237,23 +240,46 @@ redstone_torch redstone_lamp lever target daylight_detector tripwire_hook note_b
 """.split()
 RED_GOAL = 1000
 
-# La llave gira al siguiente valor de facing y deja igual los demás estados
+# La llave gira al siguiente valor de su dirección y deja igual los demás estados.
+# (bloque, propiedad que gira, sus valores en orden, los demás estados, si cuelga de una pared)
+# Lo que cuelga de una pared (palanca en la pared, gancho, antorcha) solo gira hacia donde tiene un bloque
+# del que colgarse; si no hay ninguno, no gira.
 SIX = ["north", "east", "south", "west", "up", "down"]
 FOUR = ["north", "east", "south", "west"]
 HOPPER = ["down", "north", "east", "south", "west"]
+# El crafter: hacia dónde mira el frente y dónde queda la parte de arriba
+CRAFTER = ["north_up", "east_up", "south_up", "west_up", "up_north", "up_east", "up_south", "up_west",
+           "down_north", "down_east", "down_south", "down_west"]
 BOOL = ["false", "true"]
-ROTATE = {
-    "repeater": (FOUR, {"delay": ["1", "2", "3", "4"], "locked": BOOL, "powered": BOOL}),
-    "comparator": (FOUR, {"mode": ["compare", "subtract"], "powered": BOOL}),
+WET = {"waterlogged": BOOL}
+RAIL_STRAIGHT = ["north_south", "east_west"]
+ROTATE = [
+    ("repeater", "facing", FOUR, {"delay": ["1", "2", "3", "4"], "locked": BOOL, "powered": BOOL}, False),
+    ("comparator", "facing", FOUR, {"mode": ["compare", "subtract"], "powered": BOOL}, False),
     # Extendido no: la cabeza quedaría suelta
-    "piston": (SIX, {"extended": ["false"]}),
-    "sticky_piston": (SIX, {"extended": ["false"]}),
-    "observer": (SIX, {"powered": BOOL}),
-    "dispenser": (SIX, {"triggered": BOOL}),
-    "dropper": (SIX, {"triggered": BOOL}),
-    "hopper": (HOPPER, {"enabled": BOOL}),
-}
-
+    ("piston", "facing", SIX, {"extended": ["false"]}, False),
+    ("sticky_piston", "facing", SIX, {"extended": ["false"]}, False),
+    ("observer", "facing", SIX, {"powered": BOOL}, False),
+    ("dispenser", "facing", SIX, {"triggered": BOOL}, False),
+    ("dropper", "facing", SIX, {"triggered": BOOL}, False),
+    ("hopper", "facing", HOPPER, {"enabled": BOOL}, False),
+    ("crafter", "orientation", CRAFTER, {"crafting": BOOL, "triggered": BOOL}, False),
+    ("lever", "facing", FOUR, {"face": ["floor", "ceiling"], "powered": BOOL}, False),
+    ("lever", "facing", FOUR, {"face": ["wall"], "powered": BOOL}, True),
+    ("tripwire_hook", "facing", FOUR, {"attached": BOOL, "powered": BOOL}, True),
+    ("redstone_wall_torch", "facing", FOUR, {"lit": BOOL}, True),
+    ("lightning_rod", "facing", SIX, {"powered": BOOL} | WET, False),
+    ("calibrated_sculk_sensor", "facing", FOUR,
+     {"sculk_sensor_phase": ["inactive", "active", "cooldown"], "power": [str(i) for i in range(16)]} | WET, False),
+    # Rieles planos: de norte-sur a este-oeste, y las curvas giran un cuarto de vuelta. Los que suben no.
+    ("rail", "shape", RAIL_STRAIGHT, WET, False),
+    ("rail", "shape", ["south_east", "south_west", "north_west", "north_east"], WET, False),
+    ("powered_rail", "shape", RAIL_STRAIGHT, {"powered": BOOL} | WET, False),
+    ("detector_rail", "shape", RAIL_STRAIGHT, {"powered": BOOL} | WET, False),
+    ("activator_rail", "shape", RAIL_STRAIGHT, {"powered": BOOL} | WET, False),
+]
+# Lo que cuelga de una pared mirando hacia f está pegado al bloque del lado contrario
+BEHIND = {"north": "~ ~ ~1", "south": "~ ~ ~-1", "east": "~-1 ~ ~", "west": "~1 ~ ~"}
 
 def generate_redstone():
     import itertools
@@ -295,23 +321,30 @@ def generate_redstone():
     )
 
     rot = [HEADER + "# Interno: gira el bloque de esta posición. Falla si no se puede girar\n"]
-    for block, (facings, others) in ROTATE.items():
-        rot.append(f"execute if block ~ ~ ~ minecraft:{block} run return run function {NS}:gen/red_rotate/{block}\n")
-        lines = [HEADER]
+    per_block = {}
+    for block, prop, values, others, wall in ROTATE:
+        lines = per_block.setdefault(block, [HEADER])
         keys = list(others)
         for combo in itertools.product(*(others[k] for k in keys)):
             rest = "".join(f",{k}={v}" for k, v in zip(keys, combo))
-            for n, f in enumerate(facings):
-                nxt = facings[(n + 1) % len(facings)]
-                lines.append(
-                    f"execute if block ~ ~ ~ minecraft:{block}[facing={f}{rest}] run return run "
-                    f'function {NS}:item/red_power/set {{b:"minecraft:{block}[facing={nxt}{rest}]"}}\n'
-                )
+            for n, f in enumerate(values):
+                # Lo que cuelga de una pared prueba las direcciones siguientes hasta una con bloque detrás
+                steps = range(1, len(values)) if wall else [1]
+                for k in steps:
+                    nxt = values[(n + k) % len(values)]
+                    hold = (f" unless block {BEHIND[nxt]} #minecraft:replaceable unless block {BEHIND[nxt]} #minecraft:air"
+                            if wall else "")
+                    lines.append(
+                        f"execute if block ~ ~ ~ minecraft:{block}[{prop}={f}{rest}]{hold} run return run "
+                        f'function {NS}:item/red_power/set {{b:"minecraft:{block}[{prop}={nxt}{rest}]"}}\n'
+                    )
+    for block, lines in per_block.items():
+        rot.append(f"execute if block ~ ~ ~ minecraft:{block} run return run function {NS}:gen/red_rotate/{block}\n")
         lines.append("return fail\n")
         write(os.path.join(fn, "red_rotate", f"{block}.mcfunction"), "".join(lines))
     rot.append("return fail\n")
     write(os.path.join(fn, "red_rotate.mcfunction"), "".join(rot))
-    print(f"redstone: {len(RED_ITEMS)} componentes, {len(ROTATE)} bloques que gira la llave")
+    print(f"redstone: {len(RED_ITEMS)} componentes, {len(per_block)} bloques que gira la llave")
 
 
 # --- Hito 8: talar 100.000 troncos, y el Woodozer que tala el árbol entero
@@ -662,11 +695,10 @@ FRUITS = [
     ("melon", 5000, "Melón", ["melon_slice", "melon"], "melon_stem", "attached_melon_stem"),
     ("pumpkin", 5000, "Calabaza", ["pumpkin"], "pumpkin_stem", "attached_pumpkin_stem"),
 ]
-# Por dónde pasa la cadena: cultivos (también verdes) y tallos. Los frutos no: así una pared de melones
-# de adorno no se corta entera. El fruto se corta desde su tallo.
-CHAIN = [c[0] for c in CROPS] + [s for f in FRUITS for s in f[4:6]]
-# Dónde se puede hacer clic para lanzar el boomerang
-CLICK = CHAIN + [f[0] for f in FRUITS]
+# Dónde se puede hacer clic para lanzar el boomerang. La cadena solo pasa por lo que está maduro
+# (gen/harvest_ripe): los cultivos en su última edad, y los melones y calabazas con el tallo que los mira (y ese
+# tallo). Los verdes, los tallos sin fruto y la decoración (un fruto sin su tallo) cortan la cadena.
+CLICK = [c[0] for c in CROPS] + [s for f in FRUITS for s in f[4:6]] + [f[0] for f in FRUITS]
 # Lado del fruto -> dónde está su tallo y hacia dónde mira (offset x, z del tallo, facing del tallo)
 SIDES = [((1, 0), "west"), ((-1, 0), "east"), ((0, 1), "north"), ((0, -1), "south")]
 
@@ -727,21 +759,27 @@ def generate_harvest():
                 f"execute if block ~ ~ ~ minecraft:{a}[facing={facing}] positioned ~{-dx or ''} ~ ~{-dz or ''}"
                 f" if block ~ ~ ~ minecraft:{b} run return run function {NS}:item/thorfinn/fruit\n")
     write(os.path.join(fn, "harvest_cut.mcfunction"), "".join(cut))
-    spread = [HEADER, "# Interno: como un marker de la cadena. Sigue a los 26 bloques de alrededor que sean cultivos.\n"]
+    # Lo maduro: lo mismo que corta harvest_cut
+    ripe = [HEADER, "# Interno: 1 si el bloque de aquí está maduro (lo cortaría gen/harvest_cut)\n"]
+    for b, _, _, age, _, _, _ in CROPS:
+        ripe.append(f"execute if block ~ ~ ~ minecraft:{b}[age={age}] run return 1\n")
+    for b, _, _, _, _, a in FRUITS:
+        for (dx, dz), facing in SIDES:
+            ripe.append(f"execute if block ~ ~ ~ minecraft:{b} if block ~{dx or ''} ~ ~{dz or ''} minecraft:{a}[facing={facing}] run return 1\n")
+            ripe.append(f"execute if block ~ ~ ~ minecraft:{a}[facing={facing}] if block ~{-dx or ''} ~ ~{-dz or ''} minecraft:{b} run return 1\n")
+    ripe.append("return fail\n")
+    write(os.path.join(fn, "harvest_ripe.mcfunction"), "".join(ripe))
+    spread = [HEADER, "# Interno: como un marker de la cadena. Sigue a los 26 bloques de alrededor que estén maduros.\n"]
     for dx in (-1, 0, 1):
         for dy in (-1, 0, 1):
             for dz in (-1, 0, 1):
                 if dx == dy == dz == 0:
                     continue
                 spread.append(
-                    f"execute positioned ~{dx or ''} ~{dy or ''} ~{dz or ''} if block ~ ~ ~ #{NS}:harvest_chain"
-                    f" unless entity @e[type=minecraft:marker,tag=sm.hx,distance=..0.5]"
+                    f"execute positioned ~{dx or ''} ~{dy or ''} ~{dz or ''} if block ~ ~ ~ #{NS}:harvest_click"
+                    f" unless entity @e[type=minecraft:marker,tag=sm.hx,distance=..0.5] if function {NS}:gen/harvest_ripe"
                     f" summon minecraft:marker run function {NS}:item/thorfinn/new\n")
     write(os.path.join(fn, "harvest_spread.mcfunction"), "".join(spread))
-    write(
-        os.path.join("data", NS, "tags", "block", "harvest_chain.json"),
-        json.dumps({"values": [f"minecraft:{b}" for b in CHAIN]}, indent=2) + "\n",
-    )
     write(
         os.path.join("data", NS, "tags", "block", "harvest_click.json"),
         json.dumps({"values": [f"minecraft:{b}" for b in CLICK]}, indent=2) + "\n",
@@ -1022,16 +1060,14 @@ CHORUS_UNSAFE_OW = ["#minecraft:fire", "#minecraft:campfires", "minecraft:lava",
 def chorus_components(state):
     """state: "ready" (la que se come), "refill" (la copia que queda al comerla) o "cd" (recargando)."""
     data = {"ready": "", "refill": ",refill:1b", "cd": ",cd:1b"}[state]
-    last = (f'{{text:"Recarga: {CHORUS_COOLDOWN} s",color:"dark_gray",italic:false}}' if state != "cd"
-            else '{text:"Recargando…",color:"dark_gray",italic:true}')
+    last = "" if state != "cd" else ',{text:"Recargando…",color:"dark_gray",italic:false}'
     use = ('{consume_seconds:1.6f,animation:"eat",sound:"minecraft:entity.generic.eat",has_consume_particles:true}'
            if state != "cd" else '{consume_seconds:100000,animation:"none",has_consume_particles:false}')
     return [
         ("minecraft:custom_name", f'{{text:"Fruta Interdimensional",color:"{CHORUS_COLOR}",italic:false}}'),
-        ("minecraft:lore", '[{text:"Cómela para cruzar de dimensión:",color:"gray",italic:false},'
-                           '{text:"Overworld → Nether (X y Z ÷ 8)",color:"gray",italic:false},'
-                           '{text:"Nether → Overworld (X y Z × 8)",color:"gray",italic:false},'
-                           '{text:"End → Overworld (mismas X y Z)",color:"gray",italic:false},' + last + ']'),
+        ("minecraft:lore", '[{text:"Más fiable que una pistola de portales.",color:"gray",italic:true},'
+                           '{text:"«Entrar y salir, Morty. Una aventura de 20 minutos.»",color:"dark_gray",italic:true}'
+                           + last + ']'),
         ("minecraft:enchantment_glint_override", "false" if state == "cd" else "true"),
         ("minecraft:max_stack_size", "1"),
         ("!minecraft:food", "{}"),
@@ -1581,6 +1617,193 @@ def registry():
         return re.findall(r'milestones append value \{id:"([a-z0-9_]+)",reward:"([a-z0-9_]+)"', f.read())
 
 
+# --- Lore de las recompensas: los ítems que ya existían con el lore viejo (el que explicaba cómo se usan) se
+# actualizan solos al tenerlos encima (gen/relore, una vez por segundo). Se reconoce el lore viejo exacto, así
+# un ítem ya actualizado no se vuelve a tocar. (recompensa, ítem, lore viejo, lore nuevo); el nuevo es el de
+# reward/<recompensa> (y el de chorus_components para la Fruta Interdimensional).
+def _lore(*lines):
+    return "[" + ",".join(lines) + "]"
+
+
+def _g(t, c="gray", i="true"):
+    return f'{{text:"{t}",color:"{c}",italic:{i}}}'
+
+
+def _old(*t, last=None):
+    return [_g(x, i="false") for x in t] + ([last] if last else [])
+
+
+_CHORUS_OLD = _old("Cómela para cruzar de dimensión:", "Overworld → Nether (X y Z ÷ 8)", "Nether → Overworld (X y Z × 8)",
+                   "End → Overworld (mismas X y Z)")
+_GEM_LORE = _lore(_g("La gema que guarda el tiempo de cada aldea."), _g("«Dormammu, vengo a negociar.»", "dark_gray"))
+RELORE = [
+    ("cleptokey", "minecraft:trial_key",
+     _lore(*_old("En la segunda mano: doble botín en", "los cofres que nadie había abierto"), _g("No abre bóvedas", "dark_gray", "false")),
+     _lore(_g("El caballero ladrón nunca se lleva la mitad."), _g("Donde nadie ha mirado, toma el doble."), _g("— A. L.", "dark_gray"))),
+    ("return_by_death", "minecraft:recovery_compass",
+     _lore(*_old("Suéltala (Q): vuelves a donde moriste", "Una vez por muerte. No se pierde al morir.")),
+     _lore(_g("Todo cazador muere en el primer capítulo."), _g("Él se negó a quedarse muerto."),
+           _g("[ SISTEMA: Regresión disponible ]", "#9B59D0", "false"))),
+    ("master_key", "minecraft:ominous_trial_key",
+     _lore(*_old("Clic derecho en una bóveda: la abre", "Normal u ominosa, aunque ya la hayas abierto"),
+           _g("Recarga: 5 min (normal) / 10 min (ominosa)", "dark_gray", "false")),
+     _lore(_g("Ninguna bóveda le dice que no."), _g("Ni siquiera las ominosas."))),
+    ("red_power", "minecraft:trial_key",
+     _lore(*_old("Clic derecho: gira el bloque", "Agachado en repetidores, comparadores y contenedores")),
+     _lore(_g("La herramienta perfecta del jugador técnico."), _g("Ningún circuito vuelve a mirar al lado equivocado."))),
+    ("control_gem", "minecraft:emerald",
+     _lore(*_old("En la mano: Héroe de la aldea V", "Suéltala: repone el stock de los", "aldeanos a 16 bloques (recarga: 5 min)")),
+     _GEM_LORE),
+    # La primera versión del lore nuevo decía "ojo"
+    ("control_gem", "minecraft:emerald",
+     _lore(_g("El ojo que guarda el tiempo de cada aldea."), _g("«Dormammu, vengo a negociar.»", "dark_gray")), _GEM_LORE),
+    ("platinum_relic", "minecraft:nether_star",
+     _lore(*_old("Clic derecho: recupera una recompensa", "de hito que hayas perdido"), _g("Cada una, una sola vez", "dark_gray", "false")),
+     _lore(_g("Completaste cada secreto de este mundo."), _g("Pocos llegan hasta aquí. Tú lo lograste."),
+           _g("¡Felicidades, leyenda!", "#E5E4E2", "false"))),
+    # La fruta lista y la que recarga (el ítem entero se vuelve a armar al comerla, pero guardada no)
+    ("dimension_chorus", "minecraft:chorus_fruit",
+     _lore(*_CHORUS_OLD, _g("Recarga: 10 s", "dark_gray", "false")), None),
+    ("dimension_chorus", "minecraft:chorus_fruit",
+     _lore(*_CHORUS_OLD, _g("Recargando…", "dark_gray")), "cd"),
+]
+
+
+def generate_relore():
+    fn = os.path.join("data", NS, "function", "gen")
+    slots = [f"container.{i}" for i in range(36)] + ["weapon.offhand"]
+    main = [HEADER, "# Interno: una vez por segundo, para cada jugador. Cambia el lore viejo de las recompensas que lleva.\n"]
+    for k, (r, item, old, new) in enumerate(RELORE):
+        if new is None or new == "cd":  # la Fruta Interdimensional: el lore de chorus_components
+            new = chorus_components(new or "ready")[1][1]
+        pred = f'{item}[minecraft:custom_data~{{{NS}:"{r}"}},minecraft:lore={old}]'
+        mod = f'{{type:"minecraft:set_lore",lore:{new},mode:"replace_all"}}'
+        main.append(f"execute if items entity @s container.* {pred} run function {NS}:gen/relore/{k}\n")
+        main.append(f"execute if items entity @s weapon.offhand {pred} run function {NS}:gen/relore/{k}\n")
+        write(os.path.join(fn, "relore", f"{k}.mcfunction"),
+              HEADER + f"# Interno: el lore nuevo de {r} en cada espacio que tiene el viejo\n"
+              + "".join(f"execute if items entity @s {sl} {pred} run item modify entity @s {sl} {mod}\n" for sl in slots))
+    write(os.path.join(fn, "relore.mcfunction"), "".join(main))
+    print(f"lore: {len(RELORE)} versiones viejas")
+
+
+# --- TheMasterKey y Control Gem recargando: como la Fruta Interdimensional, mientras recarga el ítem lleva cd:1b
+# en su custom_data (sin brillo), y Secret-Milestones-RP lo dibuja apagado. Al terminar pasa a cd:0b.
+# gen/cd/<recompensa>_on y _off cambian todas las que lleva encima @s. (recompensa, ítem)
+CD_MARK = [("master_key", "minecraft:ominous_trial_key"), ("control_gem", "minecraft:emerald")]
+
+
+def generate_cd_mark():
+    fn = os.path.join("data", NS, "function", "gen", "cd")
+    slots = [f"container.{i}" for i in range(36)] + ["weapon.offhand", "player.cursor"]
+    for r, item in CD_MARK:
+        for state, val, glint, sel in (("on", "1b", "false", "unless"), ("off", "0b", "true", "if")):
+            pred = f'{item}[minecraft:custom_data~{{{NS}:"{r}"}}]'
+            marked = f'{item}[minecraft:custom_data~{{{NS}:"{r}",cd:1b}}]'
+            mod = (f'[{{type:"minecraft:set_custom_data",tag:{{cd:{val}}}}},'
+                   f'{{type:"minecraft:set_components",components:{{"minecraft:enchantment_glint_override":{glint}}}}}]')
+            write(os.path.join(fn, f"{r}_{state}.mcfunction"),
+                  HEADER + f"# Interno: {r} de @s {'empieza' if state == 'on' else 'termina'} la recarga\n"
+                  + "".join(f"execute if items entity @s {sl} {pred} {sel} items entity @s {sl} {marked} "
+                            f"run item modify entity @s {sl} {mod}\n" for sl in slots))
+    print(f"recarga visible: {len(CD_MARK)} recompensas")
+
+
+# --- Control Gem: al reponer el stock se dibuja en el suelo un reloj verde del tamaño del alcance, con dos
+# manecillas que giran hacia atrás (item/control_gem/clock). Aquí van el círculo y las manecillas.
+CLOCK_RADIUS = 32      # el alcance de la gema (item/control_gem/pulse)
+CLOCK_POINTS = 112     # puntos del círculo
+CLOCK_RING = "minecraft:dust{color:[0.17,0.85,0.42],scale:1.6}"
+CLOCK_MARK = "minecraft:dust{color:[0.75,1.0,0.8],scale:2.0}"
+CLOCK_MINUTE = ("minecraft:dust{color:[0.55,1.0,0.65],scale:1.3}", 27)  # (partícula, largo)
+CLOCK_HOUR = ("minecraft:dust{color:[0.08,0.62,0.3],scale:2.2}", 17)
+
+
+def generate_clock():
+    import math
+
+    fn = os.path.join("data", NS, "function", "gen")
+    f = lambda v: f"{v:.2f}".rstrip("0").rstrip(".")  # noqa: E731
+    part = lambda p, x, z: f"particle {p} ~{f(x)} ~0.15 ~{f(z)} 0 0 0 0 1 force @a[distance=..128]\n"  # noqa: E731
+    ring = [HEADER, f"# Interno: en el centro del reloj. El círculo de {CLOCK_RADIUS} bloques y las 12 marcas de las horas\n"]
+    for k in range(CLOCK_POINTS):
+        a = 2 * math.pi * k / CLOCK_POINTS
+        ring.append(part(CLOCK_RING, CLOCK_RADIUS * math.sin(a), CLOCK_RADIUS * math.cos(a)))
+    for h in range(12):
+        a = 2 * math.pi * h / 12
+        for d in (1.2, 2.4, 3.6):
+            r = CLOCK_RADIUS - d
+            ring.append(part(CLOCK_MARK, r * math.sin(a), r * math.cos(a)))
+    write(os.path.join(fn, "clock_ring.mcfunction"), "".join(ring))
+    for name, (p, n) in (("minute", CLOCK_MINUTE), ("hour", CLOCK_HOUR)):
+        write(os.path.join(fn, f"clock_{name}.mcfunction"),
+              HEADER + f"# Interno: la manecilla de {'los minutos' if name == 'minute' else 'las horas'}, hacia donde mira la ejecución\n"
+              + "".join(f"particle {p} ^ ^0.2 ^{k} 0 0 0 0 1 force @a[distance=..128]\n" for k in range(1, n + 1)))
+    print(f"reloj: {CLOCK_POINTS} puntos de {CLOCK_RADIUS} bloques")
+
+
+# --- Anzuelo del Abismo: el gancho. El corcho se clava donde choca (fuera del agua) y al recoger el sedal empuja
+# al jugador hacia ahí (item/abyss_hook/pull). El empuje lo da el encantamiento secret_milestones:grapple de la
+# caña, como el del Dash Shadow, pero apply_impulse va en las coordenadas de la cámara (izquierda, arriba,
+# adelante) y la dirección del gancho es cualquiera: pull la pasa a esas coordenadas y cada una se arma sumando
+# potencias de 2 (de 0,01 a 2,56 bloques por tick), un bit por objetivo sm.g<eje><bit> (-1, 0 o 1).
+GRAPPLE_BITS = 9   # hasta 5,11 bloques por tick por eje (pull limita el empuje a 3)
+
+
+def generate_grapple():
+    fn = os.path.join("data", NS, "function", "gen")
+    axes = {"x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}
+    objs = [f"sm.g{a}{i}" for a in axes for i in range(GRAPPLE_BITS)]
+    write(os.path.join(fn, "grapple_load.mcfunction"),
+          HEADER + "# Anzuelo del Abismo: los bits del empuje del gancho (gen/grapple_bits)\n"
+          + "".join(f"scoreboard objectives add {o} dummy\n" for o in objs))
+    write(os.path.join(fn, "grapple_uninstall.mcfunction"),
+          HEADER + "".join(f"scoreboard objectives remove {o}\n" for o in objs))
+    write(os.path.join(fn, "grapple_clear.mcfunction"),
+          HEADER + "# Interno: borra el empuje pendiente de @s (ya lo dio el encantamiento, o no llegó a darlo)\n"
+          + "".join(f"scoreboard players set @s {o} 0\n" for o in objs) + "scoreboard players set @s sm.gp 0\n")
+    bits = [HEADER, "# Interno: #lx, #ly, #lz = el empuje en coordenadas de la cámara (centésimas de bloque por tick).\n",
+            "# Lo pasa a los bits de @s: cada eje es su signo por la suma de las potencias de 2 que lo forman.\n"]
+    top = 2 ** GRAPPLE_BITS - 1
+    for a in axes:
+        bits += [f"scoreboard players operation #s sm.calc = #l{a} sm.calc\n",
+                 "scoreboard players set #sg sm.calc 1\n",
+                 "execute if score #s sm.calc matches ..-1 run scoreboard players set #sg sm.calc -1\n",
+                 "scoreboard players operation #s sm.calc *= #sg sm.calc\n",
+                 f"execute if score #s sm.calc matches {top + 1}.. run scoreboard players set #s sm.calc {top}\n"]
+        for i in range(GRAPPLE_BITS):
+            bits += [f"scoreboard players operation @s sm.g{a}{i} = #s sm.calc\n",
+                     f"scoreboard players operation @s sm.g{a}{i} %= #2 sm.calc\n",
+                     f"scoreboard players operation @s sm.g{a}{i} *= #sg sm.calc\n",
+                     "scoreboard players operation #s sm.calc /= #2 sm.calc\n"]
+    write(os.path.join(fn, "grapple_bits.mcfunction"), "".join(bits))
+    entries = []
+    for a, d in axes.items():
+        for i in range(GRAPPLE_BITS):
+            for sign in (1, -1):
+                entries.append({
+                    "effect": {"type": "minecraft:apply_impulse", "direction": [float(sign * v) for v in d],
+                               "coordinate_scale": [1.0, 1.0, 1.0], "magnitude": round(0.01 * 2 ** i, 2)},
+                    "requirements": {"type": "minecraft:entity_scores", "entity": "this", "scores": {f"sm.g{a}{i}": sign}},
+                })
+    # Al final, ya sumados todos los bits, se borran (así el empuje se da una sola vez)
+    entries.append({"effect": {"type": "minecraft:run_function", "function": f"{NS}:gen/grapple_clear"},
+                    "requirements": {"type": "minecraft:entity_scores", "entity": "this", "scores": {"sm.gp": {"min": 1}}}})
+    enchantment = {
+        "description": {"text": "Gancho"},
+        "supported_items": "minecraft:fishing_rod",
+        "weight": 1,
+        "max_level": 1,
+        "min_cost": {"base": 1, "per_level_above_first": 0},
+        "max_cost": {"base": 1, "per_level_above_first": 0},
+        "anvil_cost": 8,
+        "slots": ["hand"],
+        "effects": {"minecraft:tick": entries},
+    }
+    write(os.path.join("data", NS, "enchantment", "grapple.json"), json.dumps(enchantment, indent=2) + "\n")
+    print(f"gancho: {len(entries) - 1} empujes")
+
+
 def reward_pred(r):
     return REWARD_PRED.get(r, f'*[minecraft:custom_data~{{{NS}:"{r}"}}]')
 
@@ -1637,9 +1860,13 @@ generate_ore_marks()
 generate_food()
 generate_explore()
 generate_chorus()
+generate_relore()
+generate_cd_mark()
+generate_clock()
 generate_harvest()
 generate_hurt()
 generate_dash()
+generate_grapple()
 generate_soil()
 generate_deep()
 generate_logs()

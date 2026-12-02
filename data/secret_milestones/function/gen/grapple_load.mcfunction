@@ -1,0 +1,29 @@
+# GENERADO por tools/generate.py: no editar a mano
+# Anzuelo del Abismo: los bits del empuje del gancho (gen/grapple_bits)
+scoreboard objectives add sm.gx0 dummy
+scoreboard objectives add sm.gx1 dummy
+scoreboard objectives add sm.gx2 dummy
+scoreboard objectives add sm.gx3 dummy
+scoreboard objectives add sm.gx4 dummy
+scoreboard objectives add sm.gx5 dummy
+scoreboard objectives add sm.gx6 dummy
+scoreboard objectives add sm.gx7 dummy
+scoreboard objectives add sm.gx8 dummy
+scoreboard objectives add sm.gy0 dummy
+scoreboard objectives add sm.gy1 dummy
+scoreboard objectives add sm.gy2 dummy
+scoreboard objectives add sm.gy3 dummy
+scoreboard objectives add sm.gy4 dummy
+scoreboard objectives add sm.gy5 dummy
+scoreboard objectives add sm.gy6 dummy
+scoreboard objectives add sm.gy7 dummy
+scoreboard objectives add sm.gy8 dummy
+scoreboard objectives add sm.gz0 dummy
+scoreboard objectives add sm.gz1 dummy
+scoreboard objectives add sm.gz2 dummy
+scoreboard objectives add sm.gz3 dummy
+scoreboard objectives add sm.gz4 dummy
+scoreboard objectives add sm.gz5 dummy
+scoreboard objectives add sm.gz6 dummy
+scoreboard objectives add sm.gz7 dummy
+scoreboard objectives add sm.gz8 dummy

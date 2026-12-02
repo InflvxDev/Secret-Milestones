@@ -1,0 +1,126 @@
+# GENERADO por tools/generate.py: no editar a mano
+# Interno: #lx, #ly, #lz = el empuje en coordenadas de la cámara (centésimas de bloque por tick).
+# Lo pasa a los bits de @s: cada eje es su signo por la suma de las potencias de 2 que lo forman.
+scoreboard players operation #s sm.calc = #lx sm.calc
+scoreboard players set #sg sm.calc 1
+execute if score #s sm.calc matches ..-1 run scoreboard players set #sg sm.calc -1
+scoreboard players operation #s sm.calc *= #sg sm.calc
+execute if score #s sm.calc matches 512.. run scoreboard players set #s sm.calc 511
+scoreboard players operation @s sm.gx0 = #s sm.calc
+scoreboard players operation @s sm.gx0 %= #2 sm.calc
+scoreboard players operation @s sm.gx0 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gx1 = #s sm.calc
+scoreboard players operation @s sm.gx1 %= #2 sm.calc
+scoreboard players operation @s sm.gx1 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gx2 = #s sm.calc
+scoreboard players operation @s sm.gx2 %= #2 sm.calc
+scoreboard players operation @s sm.gx2 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gx3 = #s sm.calc
+scoreboard players operation @s sm.gx3 %= #2 sm.calc
+scoreboard players operation @s sm.gx3 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gx4 = #s sm.calc
+scoreboard players operation @s sm.gx4 %= #2 sm.calc
+scoreboard players operation @s sm.gx4 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gx5 = #s sm.calc
+scoreboard players operation @s sm.gx5 %= #2 sm.calc
+scoreboard players operation @s sm.gx5 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gx6 = #s sm.calc
+scoreboard players operation @s sm.gx6 %= #2 sm.calc
+scoreboard players operation @s sm.gx6 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gx7 = #s sm.calc
+scoreboard players operation @s sm.gx7 %= #2 sm.calc
+scoreboard players operation @s sm.gx7 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gx8 = #s sm.calc
+scoreboard players operation @s sm.gx8 %= #2 sm.calc
+scoreboard players operation @s sm.gx8 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation #s sm.calc = #ly sm.calc
+scoreboard players set #sg sm.calc 1
+execute if score #s sm.calc matches ..-1 run scoreboard players set #sg sm.calc -1
+scoreboard players operation #s sm.calc *= #sg sm.calc
+execute if score #s sm.calc matches 512.. run scoreboard players set #s sm.calc 511
+scoreboard players operation @s sm.gy0 = #s sm.calc
+scoreboard players operation @s sm.gy0 %= #2 sm.calc
+scoreboard players operation @s sm.gy0 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gy1 = #s sm.calc
+scoreboard players operation @s sm.gy1 %= #2 sm.calc
+scoreboard players operation @s sm.gy1 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gy2 = #s sm.calc
+scoreboard players operation @s sm.gy2 %= #2 sm.calc
+scoreboard players operation @s sm.gy2 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gy3 = #s sm.calc
+scoreboard players operation @s sm.gy3 %= #2 sm.calc
+scoreboard players operation @s sm.gy3 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gy4 = #s sm.calc
+scoreboard players operation @s sm.gy4 %= #2 sm.calc
+scoreboard players operation @s sm.gy4 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gy5 = #s sm.calc
+scoreboard players operation @s sm.gy5 %= #2 sm.calc
+scoreboard players operation @s sm.gy5 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gy6 = #s sm.calc
+scoreboard players operation @s sm.gy6 %= #2 sm.calc
+scoreboard players operation @s sm.gy6 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gy7 = #s sm.calc
+scoreboard players operation @s sm.gy7 %= #2 sm.calc
+scoreboard players operation @s sm.gy7 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gy8 = #s sm.calc
+scoreboard players operation @s sm.gy8 %= #2 sm.calc
+scoreboard players operation @s sm.gy8 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation #s sm.calc = #lz sm.calc
+scoreboard players set #sg sm.calc 1
+execute if score #s sm.calc matches ..-1 run scoreboard players set #sg sm.calc -1
+scoreboard players operation #s sm.calc *= #sg sm.calc
+execute if score #s sm.calc matches 512.. run scoreboard players set #s sm.calc 511
+scoreboard players operation @s sm.gz0 = #s sm.calc
+scoreboard players operation @s sm.gz0 %= #2 sm.calc
+scoreboard players operation @s sm.gz0 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gz1 = #s sm.calc
+scoreboard players operation @s sm.gz1 %= #2 sm.calc
+scoreboard players operation @s sm.gz1 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gz2 = #s sm.calc
+scoreboard players operation @s sm.gz2 %= #2 sm.calc
+scoreboard players operation @s sm.gz2 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gz3 = #s sm.calc
+scoreboard players operation @s sm.gz3 %= #2 sm.calc
+scoreboard players operation @s sm.gz3 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gz4 = #s sm.calc
+scoreboard players operation @s sm.gz4 %= #2 sm.calc
+scoreboard players operation @s sm.gz4 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gz5 = #s sm.calc
+scoreboard players operation @s sm.gz5 %= #2 sm.calc
+scoreboard players operation @s sm.gz5 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gz6 = #s sm.calc
+scoreboard players operation @s sm.gz6 %= #2 sm.calc
+scoreboard players operation @s sm.gz6 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gz7 = #s sm.calc
+scoreboard players operation @s sm.gz7 %= #2 sm.calc
+scoreboard players operation @s sm.gz7 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc
+scoreboard players operation @s sm.gz8 = #s sm.calc
+scoreboard players operation @s sm.gz8 %= #2 sm.calc
+scoreboard players operation @s sm.gz8 *= #sg sm.calc
+scoreboard players operation #s sm.calc /= #2 sm.calc

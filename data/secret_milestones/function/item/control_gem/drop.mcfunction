@@ -8,3 +8,5 @@ tag @s remove sm.cgme
 execute if score #n sm.calc matches 0 run return 0
 function secret_milestones:item/control_gem/back
 function secret_milestones:item/control_gem/pulse
+# La que volvió es nueva: si está en recarga, se ve apagada (cd:1b, con Secret-Milestones-RP)
+execute if score @s sm.cgcd matches 1.. run function secret_milestones:gen/cd/control_gem_on

@@ -30,6 +30,11 @@ scoreboard objectives remove sm.vgk
 scoreboard objectives remove sm.cgq
 scoreboard objectives remove sm.cgcd
 scoreboard objectives remove sm.cgheld
+scoreboard objectives remove sm.cgt
+scoreboard objectives remove sm.gp
+function secret_milestones:gen/grapple_uninstall
+kill @e[type=minecraft:marker,tag=sm.ga]
+kill @e[type=minecraft:marker,tag=sm.cgk]
 scoreboard objectives remove sm.mkuse
 data remove storage secret_milestones:tmp mk
 scoreboard objectives remove sm.rzq

@@ -1,0 +1,1281 @@
+{
+  "description": {
+    "text": "Gancho"
+  },
+  "supported_items": "minecraft:fishing_rod",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 1,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 8,
+  "slots": [
+    "hand"
+  ],
+  "effects": {
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.01
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx0": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.01
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx0": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.02
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx1": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.02
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx1": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.04
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx2": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.04
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx2": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.08
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx3": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.08
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx3": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.16
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx4": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.16
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx4": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.32
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx5": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.32
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx5": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.64
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx6": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.64
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx6": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 1.28
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx7": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 1.28
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx7": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 2.56
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx8": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 2.56
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gx8": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.01
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy0": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.01
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy0": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.02
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy1": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.02
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy1": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.04
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy2": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.04
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy2": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.08
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy3": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.08
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy3": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.16
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy4": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.16
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy4": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.32
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy5": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.32
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy5": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.64
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy6": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.64
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy6": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 1.28
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy7": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 1.28
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy7": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 2.56
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy8": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 2.56
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gy8": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.01
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz0": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.01
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz0": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.02
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz1": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.02
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz1": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.04
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz2": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.04
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz2": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.08
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz3": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.08
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz3": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.16
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz4": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.16
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz4": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.32
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz5": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.32
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz5": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.64
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz6": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 0.64
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz6": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 1.28
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz7": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 1.28
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz7": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 2.56
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz8": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "magnitude": 2.56
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gz8": -1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "secret_milestones:gen/grapple_clear"
+        },
+        "requirements": {
+          "type": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "sm.gp": {
+              "min": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

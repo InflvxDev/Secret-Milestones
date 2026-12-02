@@ -48,6 +48,17 @@ scoreboard objectives add sm.vgk dummy
 scoreboard objectives add sm.cgq minecraft.dropped:minecraft.emerald
 scoreboard objectives add sm.cgcd dummy
 scoreboard objectives add sm.cgheld dummy
+# Control Gem: ticks del reloj que dibuja al reponer (item/control_gem/clock)
+scoreboard objectives add sm.cgt dummy
+scoreboard players set #12 sm.calc 12
+scoreboard players set #180 sm.calc 180
+# Anzuelo del Abismo: el empuje pendiente del gancho (ticks que le quedan) y sus bits (gen/grapple_load)
+scoreboard objectives remove sm.gu
+scoreboard objectives add sm.gp dummy
+function secret_milestones:gen/grapple_load
+scoreboard players set #11 sm.calc 11
+scoreboard players set #100 sm.calc 100
+scoreboard players set #1000 sm.calc 1000
 # Hito 24: meta (gen/platinum_load), botones del Relicario y su clic derecho mantenido (como sm.huse)
 function secret_milestones:gen/platinum_load
 scoreboard objectives add sm.relic trigger
@@ -175,7 +186,7 @@ scoreboard players set #2 sm.calc 2
 scoreboard players set #-1 sm.calc -1
 # Thorfinn Harvest: hasta cuántos bloques del cultivo clicado llega la cadena, y el estado de cada
 # boomerang (ola de cada marker, ida o vuelta, ticks en el aire)
-scoreboard players set #harvest_reach sm.calc 12
+scoreboard players set #harvest_reach sm.calc 64
 scoreboard objectives add sm.hg dummy
 scoreboard objectives add sm.hbs dummy
 scoreboard objectives add sm.hage dummy

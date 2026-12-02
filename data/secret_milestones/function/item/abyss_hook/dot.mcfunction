@@ -1,0 +1,10 @@
+# Interno: {a}. #l<a> = el empuje (#wx, #wy, #wz) en el eje a de la cámara (#<a>x, #<a>y, #<a>z, en milésimas)
+$scoreboard players operation #l$(a) sm.calc = #wx sm.calc
+$scoreboard players operation #l$(a) sm.calc *= #$(a)x sm.calc
+scoreboard players operation #a sm.calc = #wy sm.calc
+$scoreboard players operation #a sm.calc *= #$(a)y sm.calc
+$scoreboard players operation #l$(a) sm.calc += #a sm.calc
+scoreboard players operation #a sm.calc = #wz sm.calc
+$scoreboard players operation #a sm.calc *= #$(a)z sm.calc
+$scoreboard players operation #l$(a) sm.calc += #a sm.calc
+$scoreboard players operation #l$(a) sm.calc /= #1000 sm.calc

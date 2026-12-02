@@ -27,6 +27,14 @@ execute as @a[scores={sm.crouch=1..}] run function secret_milestones:milestone/m
 execute as @a[scores={sm.sprint=1..}] run function secret_milestones:milestone/movement/sprint
 execute as @a[scores={sm.jump=1..}] run function secret_milestones:milestone/movement/jump
 
+# Anzuelo del Abismo: el corcho se clava donde choca y al recoger el sedal el gancho empuja hacia ahí
+execute as @a[gamemode=!spectator] if items entity @s weapon.mainhand minecraft:fishing_rod[minecraft:custom_data~{secret_milestones:"abyss_hook"}] at @s run function secret_milestones:item/abyss_hook/hold
+execute as @a[gamemode=!spectator] unless items entity @s weapon.mainhand minecraft:fishing_rod if items entity @s weapon.offhand minecraft:fishing_rod[minecraft:custom_data~{secret_milestones:"abyss_hook"}] at @s run function secret_milestones:item/abyss_hook/hold
+execute as @e[type=minecraft:marker,tag=sm.ga] at @s run function secret_milestones:item/abyss_hook/anchor
+# Si el encantamiento no llegó a dar el empuje (cambió de ítem), se borra igual
+execute as @a[scores={sm.gp=1}] run function secret_milestones:gen/grapple_clear
+scoreboard players remove @a[scores={sm.gp=2..}] sm.gp 1
+
 # Return by Death: soltarlo (Q) lo devuelve y lleva a donde murió; lo que soltó al morir vuelve al reaparecer
 # (@e salta a los muertos). Las muertes van por advancement/death.
 execute as @a[scores={sm.rzq=1..}] at @s run function secret_milestones:item/return_by_death/drop
@@ -80,6 +88,7 @@ execute as @a[scores={sm.vt.k=1..}] run function secret_milestones:milestone/vil
 execute as @e[type=minecraft:player,scores={sm.cgq=1..}] at @s run function secret_milestones:item/control_gem/drop
 execute as @a[gamemode=!spectator] if items entity @s weapon.* minecraft:emerald[minecraft:custom_data~{secret_milestones:"control_gem"}] run function secret_milestones:item/control_gem/hold
 scoreboard players remove @a[scores={sm.cgheld=1..}] sm.cgheld 1
+execute as @e[type=minecraft:marker,tag=sm.cgk] at @s run function secret_milestones:item/control_gem/clock
 # Hito 24: botones del Relicario, y su clic derecho mantenido (baja a 0 al soltar)
 execute as @a[scores={sm.relic=1..}] run function secret_milestones:item/relic/pick
 scoreboard players remove @a[scores={sm.ruse=1..}] sm.ruse 1
@@ -125,6 +134,16 @@ execute as @a[scores={sm.fpu=1..}] at @s run function secret_milestones:item/for
 execute if score #t sm.calc matches 0 store result score #now sm.calc run time query gametime
 execute if score #t sm.calc matches 0 as @a[scores={sm.mkcd=1..}] if score @s sm.mkcd <= #now sm.calc run function secret_milestones:item/master_key/ready
 execute if score #t sm.calc matches 0 as @a[scores={sm.cgcd=1..}] if score @s sm.cgcd <= #now sm.calc run function secret_milestones:item/control_gem/ready
+# Mientras recargan se ven apagadas (cd:1b): las que sacó de un cofre durante la recarga se apagan, y las que
+# quedaron apagadas sin recarga (guardadas, o después de /reload) se encienden. Una vez por segundo.
+execute if score #t sm.calc matches 0 as @a[scores={sm.mkcd=1..}] run function secret_milestones:gen/cd/master_key_on
+execute if score #t sm.calc matches 0 as @a[scores={sm.cgcd=1..}] run function secret_milestones:gen/cd/control_gem_on
+execute if score #t sm.calc matches 0 as @a unless score @s sm.mkcd matches 1.. if items entity @s container.* minecraft:ominous_trial_key[minecraft:custom_data~{secret_milestones:"master_key",cd:1b}] run function secret_milestones:gen/cd/master_key_off
+execute if score #t sm.calc matches 0 as @a unless score @s sm.mkcd matches 1.. if items entity @s weapon.offhand minecraft:ominous_trial_key[minecraft:custom_data~{secret_milestones:"master_key",cd:1b}] run function secret_milestones:gen/cd/master_key_off
+execute if score #t sm.calc matches 0 as @a unless score @s sm.cgcd matches 1.. if items entity @s container.* minecraft:emerald[minecraft:custom_data~{secret_milestones:"control_gem",cd:1b}] run function secret_milestones:gen/cd/control_gem_off
+execute if score #t sm.calc matches 0 as @a unless score @s sm.cgcd matches 1.. if items entity @s weapon.offhand minecraft:emerald[minecraft:custom_data~{secret_milestones:"control_gem",cd:1b}] run function secret_milestones:gen/cd/control_gem_off
+# Las recompensas con el lore viejo (el que explicaba cómo se usan) pasan al nuevo
+execute if score #t sm.calc matches 0 as @a run function secret_milestones:gen/relore
 # Fruta Interdimensional: la recarga se mira cada tick (es corta). Las que quedaron recargando sin dueño en recarga
 # (guardadas en un cofre, o después de /reload) se arreglan una vez por segundo.
 execute as @a[scores={sm.chcd=1..}] run function secret_milestones:item/dimension_chorus/cooldown
