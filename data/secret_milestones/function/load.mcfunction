@@ -174,11 +174,21 @@ scoreboard players set #hcap_bos sm.calc 0
 scoreboard objectives add sm.aworn dummy
 # Hito 20: Españita Chaos Sword. La tenía en la mano el tick anterior, y su probabilidad de caos en milésimas:
 # empieza en #chaos_base, sube #chaos_step por cada golpe sin suerte hasta #chaos_max, y al salir vuelve a empezar.
+# En promedio sale cada unos 12 golpes.
+# Combo (item/chaos_sword/combo): sm.combo = golpes seguidos acertados, sm.clast = cuándo sumó el último (gametime).
+# #combo_gap: ticks mínimos entre golpes para que sumen (la espada carga en 12,5); #combo_window: ticks sin acertar
+# hasta que el combo se pierde.
 scoreboard objectives add sm.sheld dummy
 scoreboard objectives add sm.chaos dummy
-scoreboard players set #chaos_base sm.calc 2
-scoreboard players set #chaos_step sm.calc 2
-scoreboard players set #chaos_max sm.calc 50
+scoreboard objectives add sm.combo dummy
+scoreboard objectives add sm.clast dummy
+scoreboard players set #chaos_base sm.calc 10
+scoreboard players set #chaos_step sm.calc 10
+scoreboard players set #chaos_max sm.calc 200
+scoreboard players set #combo_gap sm.calc 10
+scoreboard players set #combo_window sm.calc 50
+# #combo_bonus: probabilidad de caos extra (milésimas) por cada tramo del combo (hasta +15% en el Nv. MAX)
+scoreboard players set #combo_bonus sm.calc 50
 # Hito 12: lo cosechado de cada cultivo desde el último tick, y cuántos llegaron a su meta (metas en tools/generate.py)
 function secret_milestones:gen/harvest_load
 scoreboard objectives add sm.harv dummy

@@ -258,14 +258,24 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 ## Españita Chaos Sword
 - **Encantamientos:** Filo, Castigo y Perdición de los artrópodos V juntos, Botín V y Barrido V (en vanilla Botín y Barrido llegan a III). Sin maldiciones. Trae también **Caos**, un encantamiento propio del datapack que es el que da los efectos.
 - **Fuerza II:** mientras está en la mano principal. Dura hasta 3 segundos más al guardarla.
-- **Caos:** cada golpe con la espada puede darle a lo golpeado un efecto al azar: Wither (4 s), Náusea (6 s), Ceguera (3 s), Lentitud II (4 s) o Debilidad (5 s). La probabilidad es **acumulable**: empieza en 0,2%, sube 0,2% por cada golpe sin suerte hasta un máximo de 5%, y cuando sale vuelve a 0,2%. En promedio sale cada unos 25 golpes. Se cambia en `load` (`#chaos_base`, `#chaos_step` y `#chaos_max`, en milésimas).
+- **Caos:** cada golpe con la espada puede darle a lo golpeado efectos negativos al azar. La probabilidad es **acumulable**: empieza en 1%, sube 1% por cada golpe sin suerte hasta un máximo de 20%, y cuando sale vuelve a 1%. En promedio sale cada unos 12 golpes. Se cambia en `load` (`#chaos_base`, `#chaos_step` y `#chaos_max`, en milésimas).
+- **Combo:** cada golpe acertado seguido suma al combo, que se ve en la barra de acción. Cuanto más alto, más sale el caos y más fuertes, más largos y más numerosos son sus efectos:
+  - Solo suman los golpes bien cargados: entre uno y otro tiene que pasar al menos medio segundo (`#combo_gap`, 10 ticks). Spamear clic no suma, y los golpes del Barrido del mismo tajo cuentan una sola vez.
+  - **Fallar** es pasar 2,5 s (`#combo_window`, 50 ticks) sin acertar un golpe que sume: el combo vuelve a empezar. Minecraft no avisa de los golpes al aire, así que fallar es dejar pasar ese tiempo. Recibir golpes no lo baja: en un intercambio los dos suben su combo.
+  - **Tramos:** Nv. 1 con 1–2 golpes, Nv. 2 con 3–4, Nv. 3 con 5–6, Nv. MAX con 7 o más. Cada tramo suma +5% a la probabilidad del caos (`#combo_bonus`, hasta +15%) y alarga los efectos; el Nv. 3 les sube el nivel y el MAX más (con topes).
+  - **Acumulación:** si lo golpeado ya tiene ese efecto, sube al menos un nivel sobre el que tenía (sin pasar del tope), y nunca se acorta lo que le quedaba.
+  - **Cuántos efectos a la vez:** a mobs, 2 efectos con 20% / 40% / 60% / siempre según el tramo, y en el MAX 35% de que sean 3. A jugadores, 2 efectos con 20% / 35% / 50% / 75%, y en el MAX 15% de que sean 3.
+  - **Qué efecto sale** no es parejo: el Wither es el más común (30%).
+- **A jugadores** (Nv. 1 → Nv. MAX): Wither 30%: II 5 s → III 8 s; Hambre 20%: XX 4 s → XL 7 s (se come la saturación y la comida y corta la regeneración natural); Lentitud 15%: II 5 s → IV 8 s; Debilidad 15%: I 6 s → II 9 s; Náusea 10%: 7 → 12 s; Ceguera 10%: 3 → 6 s.
+- **A mobs** (Nv. 1 → Nv. MAX): Wither 30%: II 5 s → IV 11 s; Lentitud 20%: III 4 s → V 10 s; Veneno 20%: II 4 s → IV 10 s; Brillo 10 → 25 s con Debilidad II 5 s → III 11 s, 15%; Levitación 15%: I 2 s → II 5 s. Los no-muertos son inmunes al Wither y al Veneno, así que en su lugar reciben Curación instantánea I → II, que a ellos les hace daño. La Náusea, la Ceguera y el Hambre no les hacen nada, por eso no están.
 - Cuentan también los golpes del Barrido, cada uno por su lado. Cada jugador lleva su propia probabilidad; se reinicia con `/reload`.
-- La Náusea solo se nota en jugadores, y los mobs muertos vivientes son inmunes al Wither. La piedra de afilar le quita los encantamientos, también el Caos.
+- La piedra de afilar le quita los encantamientos, también el Caos.
 
 ## Reglas del hito de la armadura
 - Cuenta haber **obtenido** los 4 hitos de armadura: DeepMine Crown (17), Aegis Heart (15), Dash Shadow (13) y Farlands Explorer (6). No hace falta tenerlas encima, y perder una no lo quita.
 - Las que se sacan con "Obtener recompensa" del panel no cuentan.
 - Si ya obtuvo las 4 antes de esta versión, la espada llega sola en el siguiente segundo.
+- **Wind Charge:** la Protección contra explosiones IV de las 4 piezas anularía en vanilla todo el empuje de las explosiones (con 2 piezas o más), también el de las Wind Charge. Cada pieza lleva un modificador (`secret_milestones:wind_fix`, -0,6 de resistencia al empuje de explosiones, se ve en la descripción del item) que lo compensa: el daño de las explosiones se sigue reduciendo, pero el empuje es el normal. Las piezas de antes lo reciben solas al ponérselas (`item/wind_fix`).
 
 ## Thorfinn Harvest
 Por Thorfinn, de Vinland Saga.

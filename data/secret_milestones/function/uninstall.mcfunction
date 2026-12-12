@@ -96,6 +96,8 @@ scoreboard objectives remove sm.hbos
 scoreboard objectives remove sm.aworn
 scoreboard objectives remove sm.sheld
 scoreboard objectives remove sm.chaos
+scoreboard objectives remove sm.combo
+scoreboard objectives remove sm.clast
 scoreboard objectives remove sm.mchaos
 scoreboard objectives remove sm.tchaos
 scoreboard objectives remove sm.tproc
