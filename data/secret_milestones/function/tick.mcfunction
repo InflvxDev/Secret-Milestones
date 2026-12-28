@@ -64,13 +64,13 @@ execute as @a[scores={sm.khand=0}] if items entity @s weapon.offhand minecraft:t
 execute as @a[gamemode=!spectator] if items entity @s weapon.offhand minecraft:totem_of_undying[minecraft:custom_data~{secret_milestones:"kars_totem"}] run function secret_milestones:item/kars_totem/hold
 # RedKeyStone
 scoreboard players remove @a[scores={sm.wcd=1..}] sm.wcd 1
-# DeepMine Crown (igual que las Farlands Explorer)
+# DeepMine Crown (igual que las Horizon Walkers)
 scoreboard players remove @a[scores={sm.crown=1..}] sm.crown 1
 execute as @a[gamemode=!spectator] if items entity @s armor.head minecraft:netherite_helmet[minecraft:custom_data~{secret_milestones:"deepmine_crown"}] run function secret_milestones:item/deepmine_crown/wear
 # Woodozer: después de la tala, anota a qué tronco apunta cada uno para el tick siguiente
 kill @e[type=minecraft:marker,tag=sm.aim]
 execute as @a[gamemode=!spectator,gamemode=!creative] if items entity @s weapon.mainhand minecraft:netherite_axe[minecraft:custom_data~{secret_milestones:"woodozer"}] unless predicate secret_milestones:sneaking at @s anchored eyes positioned ^ ^ ^ run function secret_milestones:item/woodozer/aim
-# Farlands Explorer (igual que el Debris Finder, pero puestas)
+# Horizon Walkers (igual que el Debris Finder, pero puestas)
 scoreboard players remove @a[scores={sm.worn=1..}] sm.worn 1
 execute as @a[gamemode=!spectator] if items entity @s armor.feet minecraft:netherite_boots[minecraft:custom_data~{secret_milestones:"farlands_explorer"}] run function secret_milestones:item/farlands_explorer/wear
 # Dash Shadow: si el encantamiento no llegó a usar la dirección (se los quitó), se borra igual
@@ -108,7 +108,7 @@ execute as @a[scores={sm.tfall=1..90}] if predicate secret_milestones:on_ground 
 # Españita Chaos Sword (igual que el Debris Finder, con Fuerza II). El caos al golpear va por enchantment/chaos.json
 scoreboard players remove @a[scores={sm.sheld=1..}] sm.sheld 1
 execute as @a[gamemode=!spectator] if items entity @s weapon.mainhand minecraft:netherite_sword[minecraft:custom_data~{secret_milestones:"chaos_sword"}] run function secret_milestones:item/chaos_sword/hold
-# Aegis Heart (igual que las Farlands Explorer, con Resistencia II)
+# Aegis Heart (igual que las Horizon Walkers, con Resistencia II)
 scoreboard players remove @a[scores={sm.aworn=1..}] sm.aworn 1
 execute as @a[gamemode=!spectator] if items entity @s armor.chest minecraft:netherite_chestplate[minecraft:custom_data~{secret_milestones:"aegis_heart"}] run function secret_milestones:item/aegis_heart/wear
 # Dash Shadow en creativo no: ahí el doble espacio es para volar

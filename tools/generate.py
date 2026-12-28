@@ -1229,7 +1229,7 @@ def generate_death():
     print(f"muertes: {len(DEATHS)} formas")
 
 
-# --- Hito 1: abrir 500 cofres de botín sin abrir, y la CleptoKey (doble botín)
+# --- Hito 1: abrir 400 cofres de botín sin abrir, y la CleptoKey (doble botín)
 # player_generates_container_loot salta cuando se genera el botín de un contenedor, y eso pasa una sola vez:
 # la primera vez que alguien lo abre. Así solo cuentan los cofres que nadie había abierto. Romperlos o
 # vaciarlos con una tolva también genera el botín, pero sin jugador: no cuenta.
@@ -1247,7 +1247,7 @@ village/village_mason village/village_plains_house village/village_savanna_house
 village/village_snowy_house village/village_taiga_house village/village_tannery village/village_temple
 village/village_toolsmith village/village_weaponsmith woodland_mansion
 """.split()
-LOOT_GOAL = 500
+LOOT_GOAL = 400
 
 
 def generate_loot():
@@ -1534,7 +1534,7 @@ def stats_list():
         ("debris_beacon","Minar ancient debris", B, "block/ancient_debris_side", [part("Ancient debris", "debris", ".valid", g=5904)]),
         ("treasure_500", "Pescar tesoros en aguas abiertas", I, "item/name_tag", [part("Tesoros pescados", "fishing", ".valid", g=500)]),
         ("farlands", "Llegar lejos del centro del mundo (X o Z), en el Overworld o el End", I, "item/map",
-         [part("Distancia máxima", "farlands", "", f="b", g=29999900)]),
+         [part("Distancia máxima", "farlands", "", f="b", g=1000000)]),
         ("redstone_1000", "Craftear cada componente de redstone", I, "item/redstone", red),
         ("life_1000", "Sobrevivir sin morir (tiempo jugado, sin AFK)", I, "item/clock_00",
          [part("Días sin morir", "life", "", f="g", g=24000000)]),

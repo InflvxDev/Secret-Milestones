@@ -7,13 +7,13 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 ## Hitos
 | # | Hito | Recompensa |
 |---|---|---|
-| 1 | Abrir 500 cofres de botín de estructuras que nadie había abierto | **CleptoKey**: llave encantada que en la segunda mano duplica el botín de los cofres que nadie había abierto; no abre bóvedas |
+| 1 | Abrir 400 cofres de botín de estructuras que nadie había abierto | **CleptoKey**: llave encantada que en la segunda mano duplica el botín de los cofres que nadie había abierto; no abre bóvedas |
 | 2 | Pescar 500 tesoros en aguas abiertas | **Anzuelo del Abismo**: caña irrompible con Suerte marina V y Atracción III, saca tesoros también en agua cerrada (revive las fish farms antiguas); fuera del agua es un gancho: el corcho se clava donde choca y al recoger el sedal te impulsa hacia ahí |
 | 3 | Morir de todas las formas posibles en survival (43) | **Return by Death**: brújula de recuperación que no se pierde al morir; al soltarla vuelve a tu inventario y te lleva a donde moriste, una vez por muerte |
 | 4 | Abrir 100 bóvedas normales y 30 ominosas de las trial chambers | **TheMasterKey**: llave ominosa encantada que abre cualquier bóveda, normal u ominosa, aunque ya la hayas abierto; nunca se gasta, con recarga de 5 min (normal) o 10 min (ominosa) |
 | 5 | Matar con arco cada tipo de mob (88) | **Españita Chaos Bow**: arco con Poder V, Irrompibilidad III, Infinidad y Reparación |
 | 6 | Excavar 250.000 bloques blandos (tierra, arena, grava, nieve, barro...) | **Terra Magnet**: pala de netherita irrompible con Eficiencia V y Toque de seda; lo que excava con ella va directo al inventario |
-| 7 | Llegar al borde del mundo (las Farlands): 29.999.900 bloques en X o Z | **Farlands Explorer**: botas de netherita irrompibles con todas las protecciones y todos los encantamientos de botas, dan Velocidad II puestas |
+| 7 | Llegar a las tierras lejanas: 1.000.000 de bloques en X o Z | **Horizon Walkers**: botas de netherita irrompibles con todas las protecciones y todos los encantamientos de botas, dan Velocidad II puestas |
 | 8 | Talar 100.000 troncos | **Woodozer**: hacha de netherita irrompible con Filo V, Eficiencia V y Fortuna III que tala el árbol entero |
 | 9 | Craftear 1000 de cada componente de redstone (16) | **RedKeyStone**: llave de bóveda roja (no abre bóvedas) que gira repetidores, comparadores, pistones, observadores, dispensadores, droppers, tolvas, crafters, palancas, ganchos de cuerda, antorchas de redstone de pared, pararrayos, sensores de sculk calibrados y rieles sin romperlos |
 | 10 | Minar 1.000.000 de piedra (`minecraft:stone`) | **Chunk Destroyer Infinitum**: pico de netherita irrompible con Eficiencia X y Toque de seda |
@@ -42,7 +42,7 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 El lore de cada recompensa es una frase, no instrucciones (cómo se usa está aquí y en el aviso al obtenerla). Las recompensas que ya existían con el lore viejo se actualizan solas al tenerlas encima (`gen/relore`, `RELORE` en `tools/generate.py`).
 
 ## Resource pack
-[Secret-Milestones-RP](../Secret-Milestones-RP) le da una textura propia a cada recompensa. Sin él los ítems se ven como vanilla, **salvo la armadura puesta** de las 4 piezas del set (DeepMine Crown, Aegis Heart, Dash Shadow y Farlands Explorer): usan el asset de equipamiento `secret_milestones:milestone_set`, que solo existe en el pack, así que sin él no se ven puestas. En un servidor conviene obligar el pack (`require-resource-pack=true` en `server.properties`). Las piezas que ya existían se actualizan solas al ponérselas.
+[Secret-Milestones-RP](../Secret-Milestones-RP) le da una textura propia a cada recompensa. Sin él los ítems se ven como vanilla, **salvo la armadura puesta** de las 4 piezas del set (DeepMine Crown, Aegis Heart, Dash Shadow y Horizon Walkers): usan el asset de equipamiento `secret_milestones:milestone_set`, que solo existe en el pack, así que sin él no se ven puestas. En un servidor conviene obligar el pack (`require-resource-pack=true` en `server.properties`). Las piezas que ya existían se actualizan solas al ponérselas.
 
 ## Return by Death
 Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
@@ -137,15 +137,15 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 - **Solo en aguas abiertas**, también con el Anzuelo: uno prestado no sirve para hacer el hito en una farm.
 - Enganchar un ítem tirado no cuenta, y en creativo tampoco.
 
-## Farlands Explorer
+## Horizon Walkers
 - **Encantamientos:** Protección, Protección contra el fuego, contra explosiones y contra proyectiles IV, Caída de pluma IV, Espinas III, Agilidad acuática III, Velocidad de alma III y Sigilo rápido III. Combinaciones imposibles en vanilla. Sin maldiciones.
 - **Velocidad II:** mientras están puestas. Dura hasta 3 segundos más al quitarlas.
 
 ## Reglas del hito de las Farlands
-- Cuenta llegar a **29.999.900** en X o Z (positivo o negativo), en el **Overworld o el End**. El borde vanilla está en 29.999.984.
-- **El Nether no cuenta**, porque sus coordenadas valen x8. Se puede viajar por el Nether y salir por un portal cerca del borde.
+- Cuenta llegar a **1.000.000** en X o Z (positivo o negativo), en el **Overworld o el End**.
+- **El Nether no cuenta**, porque sus coordenadas valen x8. Se puede viajar por el Nether y salir por un portal: son 125.000 bloques allí.
 - Se revisa una vez por segundo y se guarda lo más lejos que llegó cada jugador (se ve en el panel). En creativo no suma.
-- Si el server achicó el borde con `/worldborder`, cambia `#farlands` en `load` y el texto `rules` en `milestone/registry`.
+- Si el server tiene un borde de menos de 1.000.000 (`/worldborder`), cambia `#farlands` en `load` y el texto `rules` en `milestone/registry`.
 
 ## RedKeyStone
 - **Clic derecho** sobre el bloque para girarlo un paso. Repetidores, comparadores, dispensadores, droppers, tolvas, crafters y palancas se abren o cambian al tocarlos: con esos hay que estar **agachado**.
@@ -272,7 +272,7 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 - La piedra de afilar le quita los encantamientos, también el Caos.
 
 ## Reglas del hito de la armadura
-- Cuenta haber **obtenido** los 4 hitos de armadura: DeepMine Crown (17), Aegis Heart (15), Dash Shadow (13) y Farlands Explorer (6). No hace falta tenerlas encima, y perder una no lo quita.
+- Cuenta haber **obtenido** los 4 hitos de armadura: DeepMine Crown (17), Aegis Heart (15), Dash Shadow (13) y Horizon Walkers (6). No hace falta tenerlas encima, y perder una no lo quita.
 - Las que se sacan con "Obtener recompensa" del panel no cuentan.
 - Si ya obtuvo las 4 antes de esta versión, la espada llega sola en el siguiente segundo.
 - **Wind Charge:** la Protección contra explosiones IV de las 4 piezas anularía en vanilla todo el empuje de las explosiones (con 2 piezas o más), también el de las Wind Charge. Cada pieza lleva un modificador (`secret_milestones:wind_fix`, -0,6 de resistencia al empuje de explosiones, se ve en la descripción del item) que lo compensa: el daño de las explosiones se sigue reduciendo, pero el empuje es el normal. Las piezas de antes lo reciben solas al ponérselas (`item/wind_fix`).
@@ -301,7 +301,7 @@ Por Thorfinn, de Vinland Saga.
 - **Encantamientos:** Densidad V, Brecha IV y Carga de viento III. Densidad y Brecha juntos no se pueden en vanilla. Sin maldiciones. Trae también **Caos**, un encantamiento propio del datapack (otro que el de la espada, con el mismo nombre) que es el que lanza a los mobs.
 - **Caos:** cada **golpe pesado** (cayendo 1,5 bloques o más, como el golpe pesado de vanilla) puede lanzar por el aire, hacia afuera desde el golpe, a los mobs que estén a 5 bloques o menos de lo golpeado, incluido lo golpeado. La caída después les hace daño. La probabilidad es **acumulable**, el mismo sistema que la espada: empieza en 1,5%, sube 1,5% por cada golpe pesado sin suerte hasta un máximo de 25%, y cuando sale vuelve a 1,5%. En promedio sale cada unos 10 golpes pesados. Se cambia en `load` (`#mchaos_base`, `#mchaos_step` y `#mchaos_max`, en milésimas; `#mchaos_lift` es la fuerza hacia arriba).
 - **Solo mobs** (`tags/entity_type/attackers.json`): no lanza jugadores ni jefes (Wither, Ender Dragon, Warden, Elder Guardian). Ojo: también lanza a los mobs mansos y a las mascotas que estén cerca.
-- Cada jugador lleva su propia probabilidad, aparte de la de la espada; se reinicia con `/reload`. Más allá de los 2.147.000 bloques (camino a las Farlands) los mobs solo salen hacia arriba.
+- Cada jugador lleva su propia probabilidad, aparte de la de la espada; se reinicia con `/reload`. Más allá de los 2.147.000 bloques los mobs solo salen hacia arriba.
 - **Ojo:** la piedra de afilar le quita los encantamientos, también el Caos.
 
 ## Reglas del hito de las herramientas

@@ -1,5 +1,5 @@
 # Interno: cada tick, como cada jugador. Las 4 piezas de armadura (DeepMine Crown, Aegis Heart, Dash Shadow y
-# Farlands Explorer) traen Protección contra explosiones IV, que en vanilla da +0,6 de resistencia al empuje de
+# Horizon Walkers) traen Protección contra explosiones IV, que en vanilla da +0,6 de resistencia al empuje de
 # explosiones POR PIEZA: con 2 o más puestas el empuje queda anulado del todo, también el de las Wind Charge
 # (y el del golpe del mazo con Carga de viento). Cada pieza lleva un modificador de -0,6 (secret_milestones:wind_fix)
 # que lo compensa: el daño de las explosiones se sigue reduciendo, pero el empuje vuelve a ser el normal.

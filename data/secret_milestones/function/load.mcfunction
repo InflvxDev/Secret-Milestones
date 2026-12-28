@@ -82,10 +82,10 @@ scoreboard objectives add sm.radar dummy
 # Hito 2: tesoros pescados en aguas abiertas
 scoreboard objectives add sm.fish dummy
 # Hito 7: lo más lejos que llegó cada jugador del centro (X o Z), y la meta.
-# El borde del mundo vanilla está en 29999984: 29999900 es llegar a verlo.
+# Un millón: por el Nether son 125000, unos 4 GB de terreno a 32 chunks (el borde del mundo serían unos 110 GB).
 scoreboard objectives add sm.far dummy
-scoreboard players set #farlands sm.calc 29999900
-# Farlands Explorer: las tenía puestas el tick anterior
+scoreboard players set #farlands sm.calc 1000000
+# Horizon Walkers: las tenía puestas el tick anterior
 scoreboard objectives add sm.worn dummy
 # Hito 9: lo crafteado de cada componente desde el último segundo, y cuántos llegaron a 1000
 function secret_milestones:gen/red_load

@@ -11,6 +11,9 @@ execute store result score #diff sm.calc run difficulty
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.death=1..}] if score @s sm.death >= #death_goal sm.calc run function secret_milestones:milestone/death_all/check
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.bow=1..}] if score @s sm.bow >= #bow_goal sm.calc run function secret_milestones:milestone/bow_all/check
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.debris=5904..}] run function secret_milestones:milestone/debris_beacon/check
+# Hito 1: la meta era 500 y ahora es 400. Quien ya estaba entre 400 y 499 no recibe el premio al actualizar,
+# sino al abrir su próximo cofre (tag sm.lootok, de loot_500/on_open_run): así no se nota el cambio.
+execute as @e[type=minecraft:player,gamemode=!spectator,tag=sm.lootok,scores={sm.loot=400..499}] run function secret_milestones:milestone/loot_500/check
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.loot=500..}] run function secret_milestones:milestone/loot_500/check
 # Hito 4: bóvedas
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.vn=100..,sm.vo=30..}] run function secret_milestones:milestone/vault_open/check

@@ -12,6 +12,7 @@ scoreboard objectives remove sm.placed
 scoreboard objectives remove sm.valid
 scoreboard objectives remove sm.bow
 scoreboard objectives remove sm.death
+tag @a remove sm.lootok
 scoreboard objectives remove sm.loot
 scoreboard objectives remove sm.vk.n
 scoreboard objectives remove sm.vk.o
