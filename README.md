@@ -129,6 +129,7 @@ Por Re:Zero: Subaru vuelve a un punto anterior cada vez que muere.
 - **Quién gana:** vale la caña con la que se recoge el sedal. Con dos cañas en las manos se usa la principal.
 - **Gancho:** si el corcho choca con un bloque fuera del agua (una pared, el techo, el suelo), **se clava** ahí. Al recoger el sedal te da **un impulso** hacia ese punto (no tira de forma continua): más fuerte cuanto más lejos, un poco hacia arriba, hasta 3 bloques por tick. Como el sedal de vanilla, se corta si te alejas más de 32 bloques o cambias de ítem, y ahí no impulsa.
   - En el agua o la lava pesca como siempre, y si engancha un mob o un ítem sigue como en vanilla.
+  - **Fish farms antiguas** (bloque musical, placa de presión, valla con agua y trampilla de hierro): si el corcho choca con algo pero tiene agua justo debajo (hasta 2 bloques), no se clava: cae y pesca. Por eso tampoco se clava en una pared a ras del agua; más arriba sí. Y a 2 bloques o menos de una de estas granjas (agua junto a un bloque musical, placa de presión, trampilla o puerta de hierro, o cuerda) no se clava en nada, tampoco en la trampilla al abrirse y cerrarse: así no mueve a quien mantiene el clic derecho.
   - El impulso lo da el encantamiento propio `secret_milestones:grapple` (Gancho), que las cañas de antes reciben solas al usarlas. Caer después del impulso hace daño de caída normal. Más allá de 20.000.000 de bloques no impulsa.
 - **Otros packs:** esto reemplaza `minecraft:gameplay/fishing`. Si otro datapack también la cambia solo funciona el que carga de último.
 

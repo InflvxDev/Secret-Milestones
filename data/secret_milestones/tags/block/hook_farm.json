@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:note_block",
+    "minecraft:iron_trapdoor",
+    "minecraft:iron_door",
+    "minecraft:tripwire",
+    "minecraft:tripwire_hook",
+    "#minecraft:pressure_plates"
+  ]
+}
