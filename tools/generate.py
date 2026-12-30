@@ -972,6 +972,20 @@ EXPLORE_DIMS = [("overworld", "ob", "os"), ("the_nether", "nb", "ns"), ("the_end
 EXPLORE_NAMES = {"ob": "Biomas del Overworld", "nb": "Biomas del Nether", "eb": "Biomas del End",
                  "os": "Estructuras del Overworld", "ns": "Estructuras del Nether", "es": "Estructuras del End"}
 
+# Nombres de las estructuras para la lista de lo que falta (los biomas usan la traducción del juego)
+STRUCTURE_NAMES = {
+    "abandoned_camp": "Campamento abandonado", "ancient_city": "Ciudad antigua", "buried_treasure": "Tesoro enterrado",
+    "desert_pyramid": "Pirámide del desierto", "igloo": "Iglú", "jungle_pyramid": "Templo de la jungla",
+    "mansion": "Mansión del bosque", "mineshaft": "Mina abandonada", "monument": "Monumento oceánico",
+    "ocean_ruin_cold": "Ruina oceánica fría", "ocean_ruin_warm": "Ruina oceánica cálida",
+    "pillager_outpost": "Puesto de saqueadores", "ruined_portal": "Portal en ruinas", "shipwreck": "Naufragio",
+    "stronghold": "Fortaleza del portal del End", "swamp_hut": "Cabaña del pantano", "trail_ruins": "Ruinas del sendero",
+    "trial_chambers": "Cámaras de desafío", "village_desert": "Aldea de desierto", "village_plains": "Aldea de llanura",
+    "village_savanna": "Aldea de sabana", "village_snowy": "Aldea nevada", "village_taiga": "Aldea de taiga",
+    "bastion_remnant": "Bastión en ruinas", "fortress": "Fortaleza del Nether", "nether_fossil": "Fósil del Nether",
+    "ruined_portal_nether": "Portal en ruinas del Nether", "end_city": "Ciudad del End",
+}
+
 
 def explore_goals():
     return {c: len(v) for c, v in EXPLORE_BIOMES.items()} | {c: len(v) for c, v in EXPLORE_STRUCTURES.items()}
@@ -1021,6 +1035,18 @@ def generate_explore():
         + f'{{text:"\\nBiomas: Overworld $(ob)/{g["ob"]}  ·  Nether $(nb)/{g["nb"]}  ·  End $(eb)/{g["eb"]}",color:"gray"}},'
         + f'{{text:"\\nEstructuras: Overworld $(os)/{g["os"]}  ·  Nether $(ns)/{g["ns"]}  ·  End $(es)/{g["es"]}",color:"gray"}}]}}\n',
     )
+    # Lo que le falta a un jugador en cada categoría (StatsCraft, con la meta ya revelada: link/missing)
+    for c in goals:
+        if c in EXPLORE_BIOMES:
+            places = [(b, {"translate": f"biome.minecraft.{b}"}) for b in EXPLORE_BIOMES[c]]
+        else:
+            places = [(k, {"text": STRUCTURE_NAMES[k]}) for k, _ in EXPLORE_STRUCTURES[c]]
+        write(
+            os.path.join(fn, "explore_missing", f"{c}.mcfunction"),
+            HEADER + f"# Interno: {{id}}. {EXPLORE_NAMES[c]} que le faltan al jugador -> tmp lx\n"
+            + "".join(f"$execute unless data storage {NS}:explore p$(id).{c}.{k} run "
+                      f"data modify storage {NS}:tmp lx append value {snbt(t)}\n" for k, t in places),
+        )
     print(f"exploración: {sum(len(v) for v in EXPLORE_BIOMES.values())} biomas y "
           f"{sum(len(v) for v in EXPLORE_STRUCTURES.values())} estructuras")
 
@@ -1560,7 +1586,7 @@ def stats_list():
         ("tool_set", "Conseguir las herramientas secretas", I, "item/iron_pickaxe", [part("Herramientas conseguidas", fn="tool_set", g=4)]),
         ("feast_500", "Comer de cada comida del juego", I, "item/cooked_beef", food),
         ("explore_all", "Explorar los biomas y las estructuras de las tres dimensiones", I, "item/spyglass",
-         [part(EXPLORE_NAMES[c], "explore", "." + c, g=g) for c, g in explore_goals().items()]),
+         [part(EXPLORE_NAMES[c], "explore", "." + c, g=g) | {"miss": f"explore_missing/{c}"} for c, g in explore_goals().items()]),
         ("weapon_set", "Conseguir las armas secretas", I, "item/iron_sword", [part("Armas conseguidas", fn="weapon_set", g=3)]),
         ("platinum", "Completar todos los hitos secretos", I, "item/nether_star",
          [part("Hitos obtenidos", fn="platinum", g=len(registry()) - 1)]),
