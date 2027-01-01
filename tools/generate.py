@@ -51,6 +51,19 @@ wandering_trader warden witch wither wither_skeleton wolf zoglin zombie zombie_h
 zombie_nautilus zombie_villager zombified_piglin
 """.split()
 
+# Los mismos, de más fácil a más difícil de encontrar y matar: StatsCraft muestra los primeros 30 que faltan
+MOBS_EASY = """
+cow pig sheep chicken zombie skeleton spider creeper squid cod salmon rabbit horse bat drowned
+bee donkey wolf villager iron_golem fox slime husk stray glow_squid dolphin zombie_villager enderman witch cat
+goat llama frog turtle tadpole tropical_fish pufferfish armadillo camel polar_bear ocelot parrot panda axolotl
+mooshroom sniffer snow_golem copper_golem allay mule wandering_trader trader_llama cave_spider silverfish
+bogged parched phantom pillager nautilus sulfur_cube frostbite
+zombified_piglin piglin hoglin magma_cube strider ghast blaze wither_skeleton piglin_brute happy_ghast
+endermite shulker breeze guardian vindicator evoker vex ravager
+camel_husk zombie_horse skeleton_horse zombie_nautilus zoglin elder_guardian ender_dragon wither warden
+""".split()
+assert sorted(MOBS_EASY) == sorted(MOBS), "MOBS_EASY y MOBS no tienen los mismos mobs"
+
 # Solo estos se rematan con un golpe directo, con el arco en la mano principal
 MELEE = {"breeze", "wither"}
 
@@ -142,7 +155,7 @@ def generate(folder, mobs):
         os.path.join(base, "function", "gen", "bow_missing.mcfunction"),
         HEADER + "# Interno: {id}. Mobs que le falta matar con arco al jugador -> tmp lx\n"
         + "".join(f'$execute unless data storage {NS}:bow p$(id)."{m}" run data modify storage {NS}:tmp lx append value '
-                  f'{{translate:"entity.minecraft.{m}"}}\n' for m in mobs),
+                  f'{{translate:"entity.minecraft.{m}"}}\n' for m in MOBS_EASY),
     )
 
 
@@ -1214,6 +1227,15 @@ unattributed_fireball wind_charge wither wither_skull
 """.split()
 # El hambre solo mata en Difícil (en Normal deja medio corazón): fuera de Difícil no se pide
 DEATH_HARD = "starve"
+# De más fácil a más difícil: StatsCraft muestra las primeras 30 que faltan
+DEATHS_EASY = """
+fall lava drown mob_attack in_fire on_fire arrow cactus explosion hot_floor campfire sweet_berry_bush in_wall out_of_world
+player_explosion freeze bad_respawn_point falling_anvil stalagmite fly_into_wall indirect_magic ender_pearl
+falling_stalactite sting fireball spear wither trident mob_attack_no_aggro thorns
+fireworks spit unattributed_fireball mob_projectile thrown sulfur_cube_hot wind_charge cramming starve magic
+sonic_boom wither_skull lightning_bolt
+""".split()
+assert sorted(DEATHS_EASY) == sorted(DEATHS), "DEATHS_EASY y DEATHS no tienen las mismas formas"
 # Nombres para la lista de lo que falta en StatsCraft
 DEATH_NAMES = {
     "arrow": "Flecha", "bad_respawn_point": "Cama en el Nether o el End", "cactus": "Cactus", "campfire": "Fogata",
@@ -1282,7 +1304,7 @@ def generate_death():
         HEADER + "# Interno: {id}. Formas de morir que le faltan al jugador -> tmp lx\n"
         + f"execute store result score #diff sm.calc run difficulty\n"
         + "".join(f"$execute {'if score #diff sm.calc matches 3 ' if k == DEATH_HARD else ''}unless data storage {NS}:deaths p$(id).{k} "
-                  f"run data modify storage {NS}:tmp lx append value {snbt({'text': DEATH_NAMES[k]})}\n" for k in DEATHS),
+                  f"run data modify storage {NS}:tmp lx append value {snbt({'text': DEATH_NAMES[k]})}\n" for k in DEATHS_EASY),
     )
     print(f"muertes: {len(DEATHS)} formas")
 
@@ -1573,8 +1595,8 @@ def part(n, s="", k="", f="n", g=0, fn="get"):
     return {"n": n, "s": s, "k": k, "fn": fn, "f": f, "g": g}
 
 
-# Partes con lista de lo que falta (miss) que se ve aunque nadie haya completado el hito, y entera (sin el tope de 30)
-ALWAYS = {"always": 1, "max": 100}
+# Partes con lista de lo que falta (miss) que se ve aunque nadie haya completado el hito
+ALWAYS = {"always": 1}
 
 
 def stats_list():
