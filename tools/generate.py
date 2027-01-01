@@ -64,13 +64,34 @@ camel_husk zombie_horse skeleton_horse zombie_nautilus zoglin elder_guardian end
 """.split()
 assert sorted(MOBS_EASY) == sorted(MOBS), "MOBS_EASY y MOBS no tienen los mismos mobs"
 
-# Mobs con inventario: los resource packs de interfaces (Recolourful Containers...) cambian la traducción de su nombre
-# por un carácter que dibuja el menú, y en la lista salía un hueco. Van con el nombre escrito.
-MOB_TEXT = {
-    "horse": "Caballo", "donkey": "Burro", "mule": "Mula", "llama": "Llama", "trader_llama": "Llama de comerciante",
-    "camel": "Camello", "camel_husk": "Camello disecado", "skeleton_horse": "Caballo esqueleto",
-    "zombie_horse": "Caballo zombi", "nautilus": "Nautilo", "zombie_nautilus": "Nautilo zombi",
+# Nombres para la lista de lo que falta en StatsCraft: los oficiales de Minecraft en español de México (es_mx, 26.4).
+# Van escritos y no como traducción porque los resource packs de interfaces (Recolourful Containers...) cambian el
+# nombre de los mobs con inventario por un carácter que dibuja el menú, y en la lista salía un hueco.
+MOB_NAMES = {
+    "cow": "Vaca", "pig": "Cerdo", "sheep": "Oveja", "chicken": "Gallina", "zombie": "Zombi",
+    "skeleton": "Esqueleto", "spider": "Araña", "creeper": "Creeper", "squid": "Calamar", "cod": "Bacalao",
+    "salmon": "Salmón", "rabbit": "Conejo", "horse": "Caballo", "bat": "Murciélago", "drowned": "Ahogado",
+    "bee": "Abeja", "donkey": "Burro", "wolf": "Lobo", "villager": "Aldeano", "iron_golem": "Gólem de hierro",
+    "fox": "Zorro", "slime": "Slime", "husk": "Disecado", "stray": "Errante", "glow_squid": "Calamar luminoso",
+    "dolphin": "Delfín", "zombie_villager": "Aldeano zombi", "enderman": "Enderman", "witch": "Bruja",
+    "cat": "Gato", "goat": "Cabra", "llama": "Llama", "frog": "Rana", "turtle": "Tortuga",
+    "tadpole": "Renacuajo", "tropical_fish": "Pez tropical", "pufferfish": "Pez globo",
+    "armadillo": "Armadillo", "camel": "Camello", "polar_bear": "Oso polar", "ocelot": "Ocelote",
+    "parrot": "Loro", "panda": "Panda", "axolotl": "Ajolote", "mooshroom": "Mooshroom", "sniffer": "Sniffer",
+    "snow_golem": "Gólem de nieve", "copper_golem": "Gólem de cobre", "allay": "Allay", "mule": "Mula",
+    "wandering_trader": "Comerciante nómada", "trader_llama": "Llama de comerciante",
+    "cave_spider": "Araña de cueva", "silverfish": "Pez de plata", "bogged": "Ciénago", "parched": "Momificado",
+    "phantom": "Phantom", "pillager": "Saqueador", "nautilus": "Nautilo", "sulfur_cube": "Cubo de azufre",
+    "frostbite": "Escarchado", "zombified_piglin": "Piglin zombificado", "piglin": "Piglin", "hoglin": "Hoglin",
+    "magma_cube": "Cubo de magma", "strider": "Strider", "ghast": "Ghast", "blaze": "Blaze",
+    "wither_skeleton": "Esqueleto del Wither", "piglin_brute": "Piglin bruto", "happy_ghast": "Ghast feliz",
+    "endermite": "Endermite", "shulker": "Shulker", "breeze": "Breeze", "guardian": "Guardián",
+    "vindicator": "Vindicador", "evoker": "Evocador", "vex": "Vex", "ravager": "Devastador",
+    "camel_husk": "Camello disecado", "zombie_horse": "Caballo zombi", "skeleton_horse": "Caballo esquelético",
+    "zombie_nautilus": "Nautilo zombi", "zoglin": "Zoglin", "elder_guardian": "Guardián anciano",
+    "ender_dragon": "Enderdragón", "wither": "Wither", "warden": "Warden",
 }
+assert sorted(MOB_NAMES) == sorted(MOBS), "MOB_NAMES y MOBS no tienen los mismos mobs"
 
 # Solo estos se rematan con un golpe directo, con el arco en la mano principal
 MELEE = {"breeze", "wither"}
@@ -158,12 +179,12 @@ def generate(folder, mobs):
         os.path.join(base, "function", "gen", "bow_goal.mcfunction"),
         HEADER + f"scoreboard players set #bow_goal sm.calc {len(mobs)}\n",
     )
-    # Lo que le falta a un jugador (StatsCraft: link/missing). Los nombres salen en el idioma de quien mira.
+    # Lo que le falta a un jugador (StatsCraft: link/missing)
     write(
         os.path.join(base, "function", "gen", "bow_missing.mcfunction"),
         HEADER + "# Interno: {id}. Mobs que le falta matar con arco al jugador -> tmp lx\n"
         + "".join(f'$execute unless data storage {NS}:bow p$(id)."{m}" run data modify storage {NS}:tmp lx append value '
-                  + snbt({"text": MOB_TEXT[m]} if m in MOB_TEXT else {"translate": f"entity.minecraft.{m}"}) + "\n" for m in MOBS_EASY),
+                  + snbt({"text": MOB_NAMES[m]}) + "\n" for m in MOBS_EASY),
     )
 
 
