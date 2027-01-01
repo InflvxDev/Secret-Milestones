@@ -5,6 +5,8 @@ scoreboard players set #t sm.calc 0
 scoreboard players add #t5 sm.calc 1
 execute if score #t5 sm.calc matches 5.. run scoreboard players set #t5 sm.calc 0
 execute as @a unless score @s sm.named matches 1 run function secret_milestones:player/register
+# Hito 10: lo colocado solo se anota para el panel
+function secret_milestones:gen/stone_placed
 execute as @e[type=minecraft:player,gamemode=!spectator,scores={sm.valid=1000000..}] run function secret_milestones:milestone/stone_1m/check
 # Hito 3: el hambre solo mata en Difícil (#diff = 3), y solo ahí se pide (lo mira check_run)
 execute store result score #diff sm.calc run difficulty

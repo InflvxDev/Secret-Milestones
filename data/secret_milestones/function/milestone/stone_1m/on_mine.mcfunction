@@ -1,4 +1,4 @@
-# Interno: @s minó stone. Le cuenta hasta el cupo de la zona donde está parado:
+# Interno: @s minó stone u otra de las piedras que cuentan (gen/stone_mined). Le cuenta hasta el cupo de la zona donde está parado:
 # la piedra natural se acaba y la de un generador no.
 scoreboard players operation #mined sm.calc = @s sm.mined
 scoreboard players set @s sm.mined 0

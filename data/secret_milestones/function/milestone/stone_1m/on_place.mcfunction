@@ -1,4 +1,4 @@
-# Interno: @s colocó stone. No resta: solo se anota para el panel.
+# Interno: @s colocó stone u otra de las piedras que cuentan. No resta: solo se anota para el panel.
 scoreboard players operation #placed sm.calc = @s sm.placed
 scoreboard players set @s sm.placed 0
 # Construir en creativo no se anota

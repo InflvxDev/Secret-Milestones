@@ -23,6 +23,10 @@ scoreboard objectives add sm.named dummy
 scoreboard objectives add sm.mined minecraft.mined:minecraft.stone
 scoreboard objectives add sm.placed minecraft.used:minecraft.stone
 scoreboard objectives add sm.valid dummy
+# Las demás piedras que cuentan (granito, tuff, netherrack...; lista en tools/generate.py), y si al jugador ya se le
+# sumó lo que minó de ellas antes de que contaran (0 falta, 1 ya)
+function secret_milestones:gen/stone_load
+scoreboard objectives add sm.old dummy
 # Hito 3: formas de morir que lleva cada jugador, sin contar el hambre (solo se pide en Difícil), y las metas
 scoreboard objectives add sm.death dummy
 function secret_milestones:gen/death_goal
@@ -247,7 +251,7 @@ scoreboard players set #tide_cd sm.calc 0
 scoreboard players set @a sm.tproc 0
 scoreboard players set @a sm.tgo 0
 scoreboard players set @a sm.tcd 0
-# Cuánto stone le cuenta a cada jugador cada zona de 16x16x16
+# Cuánta piedra (stone y las demás, juntas) le cuenta a cada jugador cada zona de 16x16x16
 scoreboard players set #cap sm.calc 5500
 execute unless data storage secret_milestones:players list run data modify storage secret_milestones:players list set value []
 # Una sola vez: devuelve lo que la versión anterior restó por colocar

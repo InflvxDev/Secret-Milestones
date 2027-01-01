@@ -16,7 +16,7 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 | 7 | Llegar a las tierras lejanas: 1.000.000 de bloques en X o Z | **Horizon Walkers**: botas de netherita irrompibles con todas las protecciones y todos los encantamientos de botas, dan Velocidad II puestas |
 | 8 | Talar 100.000 troncos | **Woodozer**: hacha de netherita irrompible con Filo V, Eficiencia V y Fortuna III que tala el árbol entero |
 | 9 | Craftear 1000 de cada componente de redstone (16) | **RedKeyStone**: llave de bóveda roja (no abre bóvedas) que gira repetidores, comparadores, pistones, observadores, dispensadores, droppers, tolvas, crafters, palancas, ganchos de cuerda, antorchas de redstone de pared, pararrayos, sensores de sculk calibrados y rieles sin romperlos |
-| 10 | Minar 1.000.000 de piedra (`minecraft:stone`) | **Chunk Destroyer Infinitum**: pico de netherita irrompible con Eficiencia X y Toque de seda |
+| 10 | Minar 1.000.000 de piedras: stone, granito, diorita, andesita, tuff, calcita, netherrack, basalto, blackstone y otras | **Chunk Destroyer Infinitum**: pico de netherita irrompible con Eficiencia X y Toque de seda |
 | 11 | Minar 5904 de ancient debris: un beacon de netherita completo (164 bloques x 36) | **Debris Finder**: pico de netherita irrompible con Eficiencia V, Fortuna V, radar de debris y Resistencia al fuego en la mano |
 | 12 | Cosechar cultivos maduros: 10.000 de trigo, zanahoria, papa, remolacha y verruga del Nether, y 5.000 melones y calabazas | **Thorfinn Harvest**: azada de netherita irrompible con Fortuna V y Eficiencia V; clic derecho en un cultivo la lanza como un boomerang que cosecha en cadena, replanta y vuelve con lo cosechado |
 | 13 | Conseguir las 4 herramientas secretas (un pico de los hitos 10, 11 o 18, y los hitos 6, 8 y 12) | **Españita Chaos Mace**: mazo irrompible con Densidad V, Brecha IV y Carga de viento III; sus golpes pesados a veces lanzan por el aire a los mobs cercanos |
@@ -34,7 +34,7 @@ Secretos e easter eggs para SMP (Minecraft 26.4) que dan recompensas al alcanzar
 
 - Cada jugador obtiene cada hito **una sola vez**.
 - **Cuenta desde que se instala** el datapack: todos empiezan en 0.
-- Del hito 10 solo cuenta `stone`: no deepslate, granito, cobblestone ni otras variantes. En creativo no suma.
+- Del hito 10 cuentan la stone y las piedras naturales que se rompen al instante con Eficiencia V y Prisa II: ver [Piedras del Chunk Destroyer](#piedras-del-chunk-destroyer). En creativo no suma.
 - El aviso solo lo ve quien lo consigue: una ceremonia de 3 segundos con el color, la partícula y el sonido de su recompensa (anillos que se cierran, la revelación con el título y un cierre suave). Si consigue dos hitos seguidos, el segundo espera a que termine la ceremonia del primero.
 - Con el inventario lleno, muerto o en espectador, la recompensa queda esperando.
 
@@ -374,9 +374,16 @@ Por Thorfinn, de Vinland Saga.
 - **Exentos:** creativo, espectador y los OP. Un datapack no puede saber quién es OP, así que usa la etiqueta `sm.op`: se pone sola al abrir el panel (`/function secret_milestones:menu`, que requiere OP), o a mano con `/tag <jugador> add sm.op` (y `/tag <jugador> remove sm.op` para quitarla).
 - El arco (Chaos Bow) y el Chunk Destroyer se reconocen por sus encantamientos (Infinidad con Reparación, Eficiencia X), que en survival no se pueden conseguir; el resto, por su marca interna. La lista sale de `milestone/registry` (`tools/generate.py`, `REWARD_PRED`).
 
-## Contra los generadores de stone
-- **Cupo por zona:** cada zona de 16x16x16 (según dónde está parado el jugador) le cuenta hasta 5500 stone a cada jugador. En una zona natural caben 4096 bloques. Un generador fijo deja de sumar a los 5500, sin avisar.
-- **Colocar no resta:** construir y terraformar con stone no afecta el progreso. Poner y romper en el mismo sitio lo frena el cupo de la zona. En el panel, alguien con casi tantas colocadas como minadas es sospechoso.
+## Piedras del Chunk Destroyer
+- **Overworld:** stone, granito, diorita, andesita, tuff, calcita, bloque de espeleotema, azufre, cinabrio, basalto liso, bloque de amatista, arenisca, arenisca roja y la terracota de la mesa (sin teñir, blanca, gris clara, marrón, roja, naranja y amarilla).
+- **Nether:** netherrack, basalto, blackstone, bloque de magma y los dos nylium.
+- **No cuentan:** menas, deepslate, cobblestone, obsidiana, end stone, piedra infestada ni bloques crafteados. El tuff cuenta también para la DeepMine Crown.
+- **Lo minado antes:** al principio solo contaba la stone. Al actualizar, a cada jugador se le suma **una sola vez** lo que ya había minado de las demás, que sale de sus estadísticas de Minecraft (a los desconectados, cuando entren). Va sin cupo, legal o no, porque no se sabe dónde lo minó; en el panel sale como *De antes (sin revisar)*. Desde ahí todas tienen las mismas protecciones que la stone.
+- La lista está en `tools/generate.py` (`STONES`). Después de editarla ejecuta `python tools/generate.py`. Un bloque que se agregue después cuenta desde ese momento.
+
+## Contra los generadores de piedra
+- **Cupo por zona:** cada zona de 16x16x16 (según dónde está parado el jugador) le cuenta hasta 5500 piedras a cada jugador, entre todos los tipos. En una zona natural caben 4096 bloques. Un generador fijo deja de sumar a los 5500, sin avisar.
+- **Colocar no resta:** construir y terraformar con piedra no afecta el progreso. Poner y romper en el mismo sitio lo frena el cupo de la zona. En el panel, alguien con casi tantas colocadas como minadas es sospechoso.
 - El cupo se cambia en `load` (`#cap`). Cambia también el texto `rules` en `milestone/registry`.
 
 ## Panel de admin

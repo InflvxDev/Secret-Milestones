@@ -3,4 +3,4 @@
 title @s times 10 80 20
 title @s subtitle {text:"Chunk Destroyer Infinitum",color:"red"}
 title @s title {text:"¡Hito secreto!",color:"gold",bold:true}
-tellraw @s [{text:""},{text:"¡Hito secreto descubierto! ",color:"gold",bold:true},{text:"Minaste 1.000.000 de piedra. Recompensa: ",color:"gray"},{text:"Chunk Destroyer Infinitum",color:"red"}]
+tellraw @s [{text:""},{text:"¡Hito secreto descubierto! ",color:"gold",bold:true},{text:"Minaste 1.000.000 de piedras. Recompensa: ",color:"gray"},{text:"Chunk Destroyer Infinitum",color:"red"}]

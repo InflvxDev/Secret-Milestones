@@ -5,7 +5,10 @@ execute as @a unless score @s sm.leave matches 0 run function secret_milestones:
 execute as @a[scores={sm.admin=1..}] run function secret_milestones:admin/trigger
 execute as @a[tag=sm.admin] run function secret_milestones:admin/session
 
-# Hito 10: solo corre para quien minó o colocó stone en este tick
+# Hito 10: lo minado antes de que contaran las demás piedras, una vez por jugador (uno por tick, para repartir el trabajo)
+execute as @a[scores={sm.old=0},limit=1] run function secret_milestones:milestone/stone_1m/old
+# Solo corre para quien minó o colocó piedra en este tick
+function secret_milestones:gen/stone_mined
 execute as @a[scores={sm.placed=1..}] run function secret_milestones:milestone/stone_1m/on_place
 execute as @a[scores={sm.mined=1..}] run function secret_milestones:milestone/stone_1m/on_mine
 # Hito 11: solo corre para quien minó debris en este tick

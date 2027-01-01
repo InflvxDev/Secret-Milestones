@@ -10,6 +10,9 @@ scoreboard objectives remove sm.named
 scoreboard objectives remove sm.mined
 scoreboard objectives remove sm.placed
 scoreboard objectives remove sm.valid
+function secret_milestones:gen/stone_uninstall
+scoreboard objectives remove sm.old
+data remove storage secret_milestones:tmp old
 scoreboard objectives remove sm.bow
 scoreboard objectives remove sm.death
 tag @a remove sm.lootok

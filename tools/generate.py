@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Secret-Milestones - genera lo repetitivo de los hitos 1, 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18, 19 y 21.
+"""Secret-Milestones - genera lo repetitivo de los hitos 1, 3, 5, 6, 8, 9, 10, 11, 12, 14, 15, 17, 18, 19 y 21.
 
 Hito 3 (Return by Death): advancement/death.json, gen/death_* y tags/damage_type/death/ (formas de morir).
 Hito 1 (CleptoKey): advancement/loot_open.json y gen/loot_hits (cofres de botín).
@@ -10,6 +10,7 @@ Hito 8 (Woodozer): gen/log_*, gen/fell_start y gen/fell/ (tipos de tronco y la t
 Hito 18 (Forge Pick): gen/ore_*, loot_table/blocks/ (lo que funde el pico, copiado del jar de Minecraft)
   y tags/item/forge_out.json (lo que sale fundido, para el humo).
 Hito 19 (DeepMine Crown): gen/deep_* (bloques, metas y la fila del panel).
+Hito 10 (Chunk Destroyer): gen/stone_* (las piedras que cuentan además de la stone).
 Hito 6 (Terra Magnet): gen/soil_* y tags/item/soil.json (bloques blandos y lo que atrae).
 Hito 14 (Dash Shadow): enchantment/dash.json (el empuje del dash en cada dirección).
 Hito 17 (Aegis Heart): advancement/hurt_*, gen/hurt_* y tags/entity_type/ (tramos de daño y atacantes).
@@ -601,6 +602,63 @@ def generate_soil():
         json.dumps({"values": [f"minecraft:{i}" for i in SOIL + SOIL_DROPS]}, indent=2) + "\n",
     )
     print(f"bloques blandos: {len(SOIL)} tipos")
+
+
+# --- Hito 10: las piedras que cuentan además de la stone (que va aparte, en sm.mined). Son las naturales que el pico
+# rompe al instante con Eficiencia V y Prisa II (dureza de hasta 1.63). Sin menas, deepslate, infestadas ni crafteadas.
+# Ojo: lo minado antes de la versión que las agregó se sumó una sola vez (stone_1m/old). Un bloque que se agregue
+# después cuenta desde que se agrega.
+STONES = """
+granite diorite andesite tuff calcite dripstone_block sulfur cinnabar smooth_basalt amethyst_block
+sandstone red_sandstone terracotta white_terracotta light_gray_terracotta brown_terracotta red_terracotta
+orange_terracotta yellow_terracotta
+netherrack basalt blackstone magma_block crimson_nylium warped_nylium
+""".split()
+
+
+def generate_stone():
+    fn = os.path.join("data", NS, "function", "gen")
+    write(
+        os.path.join(fn, "stone_load.mcfunction"),
+        HEADER + "# Piedras minadas y colocadas de cada tipo (además de la stone), desde el último tick o segundo\n"
+        + "".join(
+            f"scoreboard objectives add sm.q.{b} minecraft.mined:minecraft.{b}\n"
+            f"scoreboard objectives add sm.qp.{b} minecraft.used:minecraft.{b}\n"
+            for b in STONES
+        ),
+    )
+    write(
+        os.path.join(fn, "stone_uninstall.mcfunction"),
+        HEADER + "".join(f"scoreboard objectives remove sm.q.{b}\nscoreboard objectives remove sm.qp.{b}\n" for b in STONES),
+    )
+    write(
+        os.path.join(fn, "stone_mined.mcfunction"),
+        HEADER + "# Cada tick: junta lo minado de cada tipo en sm.mined, con la stone.\n"
+        "# Solo para quien ya recibió lo de antes (sm.old = 1): si no, se sumaría dos veces.\n"
+        + "".join(
+            f'execute as @a[scores={{sm.old=1,sm.q.{b}=1..}}] run function {NS}:milestone/stone_1m/take {{k:"{b}"}}\n'
+            for b in STONES
+        ),
+    )
+    write(
+        os.path.join(fn, "stone_placed.mcfunction"),
+        HEADER + "# Cada segundo: junta lo colocado de cada tipo en sm.placed, solo para el panel\n"
+        + "".join(
+            f'execute as @a[scores={{sm.qp.{b}=1..}}] run function {NS}:milestone/stone_1m/take_placed {{k:"{b}"}}\n'
+            for b in STONES
+        ),
+    )
+    write(
+        os.path.join(fn, "stone_old.mcfunction"),
+        HEADER + "# Interno: suma en #sum lo que @s minó de cada tipo en toda la partida (sus estadísticas de Minecraft).\n"
+        "# Lo pendiente de este tick ya está en la estadística: se borra para no sumarlo dos veces.\n"
+        + "".join(
+            f"scoreboard players reset @s sm.q.{b}\n"
+            f'function {NS}:milestone/stone_1m/old_block {{k:"{b}"}}\n'
+            for b in STONES
+        ),
+    )
+    print(f"piedras: stone y {len(STONES)} tipos más")
 
 
 # Hito 14 (Dash Shadow): el empuje del dash. item/dash_shadow/try deja en sm.dgo la dirección
@@ -1636,7 +1694,8 @@ def stats_list():
     food = [part("Total", fn="feast_sum", g=FOOD_GOAL * len(FOOD_STATS))] + [part(FOOD_NAMES[k], "feast", "." + k, g=FOOD_GOAL) for k in FOOD_STATS]
     B, I = "minecraft:blocks", "minecraft:items"
     return [
-        ("stone_1m", "Minar piedra (stone)", B, "block/stone", [part("Piedra (stone)", "stone", ".valid", g=1000000)]),
+        ("stone_1m", "Minar piedra (stone, granito, diorita, andesita, tuff, netherrack, basalto, blackstone...)", B, "block/stone",
+         [part("Piedras", "stone", ".valid", g=1000000)]),
         ("vault_open", "Abrir bóvedas de las cámaras de pruebas", B, "block/vault_front_on",
          [part("Bóvedas normales", "vaults", ".n", g=100), part("Bóvedas ominosas", "vaults", ".o", g=30)]),
         ("bow_all", "Matar con arco a cada tipo de mob", I, "item/arrow", [part("Tipos de mob", "bow", "") | {"miss": "bow_missing"} | ALWAYS]),
@@ -1980,6 +2039,7 @@ generate_harvest()
 generate_hurt()
 generate_dash()
 generate_grapple()
+generate_stone()
 generate_soil()
 generate_deep()
 generate_logs()
