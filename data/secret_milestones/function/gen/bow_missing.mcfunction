@@ -12,11 +12,11 @@ $execute unless data storage secret_milestones:bow p$(id)."squid" run data modif
 $execute unless data storage secret_milestones:bow p$(id)."cod" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.cod"}
 $execute unless data storage secret_milestones:bow p$(id)."salmon" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.salmon"}
 $execute unless data storage secret_milestones:bow p$(id)."rabbit" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.rabbit"}
-$execute unless data storage secret_milestones:bow p$(id)."horse" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.horse"}
+$execute unless data storage secret_milestones:bow p$(id)."horse" run data modify storage secret_milestones:tmp lx append value {text:"Caballo"}
 $execute unless data storage secret_milestones:bow p$(id)."bat" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.bat"}
 $execute unless data storage secret_milestones:bow p$(id)."drowned" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.drowned"}
 $execute unless data storage secret_milestones:bow p$(id)."bee" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.bee"}
-$execute unless data storage secret_milestones:bow p$(id)."donkey" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.donkey"}
+$execute unless data storage secret_milestones:bow p$(id)."donkey" run data modify storage secret_milestones:tmp lx append value {text:"Burro"}
 $execute unless data storage secret_milestones:bow p$(id)."wolf" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.wolf"}
 $execute unless data storage secret_milestones:bow p$(id)."villager" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.villager"}
 $execute unless data storage secret_milestones:bow p$(id)."iron_golem" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.iron_golem"}
@@ -31,14 +31,14 @@ $execute unless data storage secret_milestones:bow p$(id)."enderman" run data mo
 $execute unless data storage secret_milestones:bow p$(id)."witch" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.witch"}
 $execute unless data storage secret_milestones:bow p$(id)."cat" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.cat"}
 $execute unless data storage secret_milestones:bow p$(id)."goat" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.goat"}
-$execute unless data storage secret_milestones:bow p$(id)."llama" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.llama"}
+$execute unless data storage secret_milestones:bow p$(id)."llama" run data modify storage secret_milestones:tmp lx append value {text:"Llama"}
 $execute unless data storage secret_milestones:bow p$(id)."frog" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.frog"}
 $execute unless data storage secret_milestones:bow p$(id)."turtle" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.turtle"}
 $execute unless data storage secret_milestones:bow p$(id)."tadpole" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.tadpole"}
 $execute unless data storage secret_milestones:bow p$(id)."tropical_fish" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.tropical_fish"}
 $execute unless data storage secret_milestones:bow p$(id)."pufferfish" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.pufferfish"}
 $execute unless data storage secret_milestones:bow p$(id)."armadillo" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.armadillo"}
-$execute unless data storage secret_milestones:bow p$(id)."camel" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.camel"}
+$execute unless data storage secret_milestones:bow p$(id)."camel" run data modify storage secret_milestones:tmp lx append value {text:"Camello"}
 $execute unless data storage secret_milestones:bow p$(id)."polar_bear" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.polar_bear"}
 $execute unless data storage secret_milestones:bow p$(id)."ocelot" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.ocelot"}
 $execute unless data storage secret_milestones:bow p$(id)."parrot" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.parrot"}
@@ -49,16 +49,16 @@ $execute unless data storage secret_milestones:bow p$(id)."sniffer" run data mod
 $execute unless data storage secret_milestones:bow p$(id)."snow_golem" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.snow_golem"}
 $execute unless data storage secret_milestones:bow p$(id)."copper_golem" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.copper_golem"}
 $execute unless data storage secret_milestones:bow p$(id)."allay" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.allay"}
-$execute unless data storage secret_milestones:bow p$(id)."mule" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.mule"}
+$execute unless data storage secret_milestones:bow p$(id)."mule" run data modify storage secret_milestones:tmp lx append value {text:"Mula"}
 $execute unless data storage secret_milestones:bow p$(id)."wandering_trader" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.wandering_trader"}
-$execute unless data storage secret_milestones:bow p$(id)."trader_llama" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.trader_llama"}
+$execute unless data storage secret_milestones:bow p$(id)."trader_llama" run data modify storage secret_milestones:tmp lx append value {text:"Llama de comerciante"}
 $execute unless data storage secret_milestones:bow p$(id)."cave_spider" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.cave_spider"}
 $execute unless data storage secret_milestones:bow p$(id)."silverfish" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.silverfish"}
 $execute unless data storage secret_milestones:bow p$(id)."bogged" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.bogged"}
 $execute unless data storage secret_milestones:bow p$(id)."parched" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.parched"}
 $execute unless data storage secret_milestones:bow p$(id)."phantom" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.phantom"}
 $execute unless data storage secret_milestones:bow p$(id)."pillager" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.pillager"}
-$execute unless data storage secret_milestones:bow p$(id)."nautilus" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.nautilus"}
+$execute unless data storage secret_milestones:bow p$(id)."nautilus" run data modify storage secret_milestones:tmp lx append value {text:"Nautilo"}
 $execute unless data storage secret_milestones:bow p$(id)."sulfur_cube" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.sulfur_cube"}
 $execute unless data storage secret_milestones:bow p$(id)."frostbite" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.frostbite"}
 $execute unless data storage secret_milestones:bow p$(id)."zombified_piglin" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.zombified_piglin"}
@@ -79,10 +79,10 @@ $execute unless data storage secret_milestones:bow p$(id)."vindicator" run data 
 $execute unless data storage secret_milestones:bow p$(id)."evoker" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.evoker"}
 $execute unless data storage secret_milestones:bow p$(id)."vex" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.vex"}
 $execute unless data storage secret_milestones:bow p$(id)."ravager" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.ravager"}
-$execute unless data storage secret_milestones:bow p$(id)."camel_husk" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.camel_husk"}
-$execute unless data storage secret_milestones:bow p$(id)."zombie_horse" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.zombie_horse"}
-$execute unless data storage secret_milestones:bow p$(id)."skeleton_horse" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.skeleton_horse"}
-$execute unless data storage secret_milestones:bow p$(id)."zombie_nautilus" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.zombie_nautilus"}
+$execute unless data storage secret_milestones:bow p$(id)."camel_husk" run data modify storage secret_milestones:tmp lx append value {text:"Camello disecado"}
+$execute unless data storage secret_milestones:bow p$(id)."zombie_horse" run data modify storage secret_milestones:tmp lx append value {text:"Caballo zombi"}
+$execute unless data storage secret_milestones:bow p$(id)."skeleton_horse" run data modify storage secret_milestones:tmp lx append value {text:"Caballo esqueleto"}
+$execute unless data storage secret_milestones:bow p$(id)."zombie_nautilus" run data modify storage secret_milestones:tmp lx append value {text:"Nautilo zombi"}
 $execute unless data storage secret_milestones:bow p$(id)."zoglin" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.zoglin"}
 $execute unless data storage secret_milestones:bow p$(id)."elder_guardian" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.elder_guardian"}
 $execute unless data storage secret_milestones:bow p$(id)."ender_dragon" run data modify storage secret_milestones:tmp lx append value {translate:"entity.minecraft.ender_dragon"}

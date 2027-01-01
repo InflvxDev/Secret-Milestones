@@ -64,6 +64,14 @@ camel_husk zombie_horse skeleton_horse zombie_nautilus zoglin elder_guardian end
 """.split()
 assert sorted(MOBS_EASY) == sorted(MOBS), "MOBS_EASY y MOBS no tienen los mismos mobs"
 
+# Mobs con inventario: los resource packs de interfaces (Recolourful Containers...) cambian la traducción de su nombre
+# por un carácter que dibuja el menú, y en la lista salía un hueco. Van con el nombre escrito.
+MOB_TEXT = {
+    "horse": "Caballo", "donkey": "Burro", "mule": "Mula", "llama": "Llama", "trader_llama": "Llama de comerciante",
+    "camel": "Camello", "camel_husk": "Camello disecado", "skeleton_horse": "Caballo esqueleto",
+    "zombie_horse": "Caballo zombi", "nautilus": "Nautilo", "zombie_nautilus": "Nautilo zombi",
+}
+
 # Solo estos se rematan con un golpe directo, con el arco en la mano principal
 MELEE = {"breeze", "wither"}
 
@@ -155,7 +163,7 @@ def generate(folder, mobs):
         os.path.join(base, "function", "gen", "bow_missing.mcfunction"),
         HEADER + "# Interno: {id}. Mobs que le falta matar con arco al jugador -> tmp lx\n"
         + "".join(f'$execute unless data storage {NS}:bow p$(id)."{m}" run data modify storage {NS}:tmp lx append value '
-                  f'{{translate:"entity.minecraft.{m}"}}\n' for m in MOBS_EASY),
+                  + snbt({"text": MOB_TEXT[m]} if m in MOB_TEXT else {"translate": f"entity.minecraft.{m}"}) + "\n" for m in MOBS_EASY),
     )
 
 
