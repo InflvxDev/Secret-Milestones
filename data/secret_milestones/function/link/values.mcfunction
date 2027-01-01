@@ -1,7 +1,7 @@
 # API para StatsCraft (tag #statscraft:ext/values). Entrada: storage statscraft:ext req {num, p}.
 # Deja en statscraft:ext values [{n, v, d}] de todos los jugadores (también los desconectados) que llevan
 # algo en la parte p del hito num: n nombre, v cuánto lleva, d 1b si llegó a la meta. La meta no se manda.
-# Con la meta revelada, si la parte tiene lista (miss en gen/stats) va también id: con él se pide link/row_missing.
+# Con la meta revelada (o always), si la parte tiene lista (miss en gen/stats) va también id: con él se pide link/row_missing.
 data modify storage statscraft:ext values set value []
 function secret_milestones:link/find with storage statscraft:ext req
 execute unless data storage secret_milestones:tmp lp run return 0

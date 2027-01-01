@@ -1,6 +1,6 @@
 # API para StatsCraft (tag #statscraft:ext/me). Entrada: storage statscraft:ext req {num, u}.
 # Deja en statscraft:ext me [{v, d}], uno por parte del hito num (en orden), con lo que lleva el jugador u.
-# Con la meta revelada, las partes con lista (miss en gen/stats) suman miss: lo que le falta (link/missing).
+# Con la meta revelada (o always), las partes con lista (miss en gen/stats) suman miss: lo que le falta (link/missing).
 data modify storage statscraft:ext me set value []
 data modify storage secret_milestones:tmp lk set value {p:0}
 data modify storage secret_milestones:tmp lk.num set from storage statscraft:ext req.num

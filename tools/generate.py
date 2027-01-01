@@ -137,6 +137,13 @@ def generate(folder, mobs):
         os.path.join(base, "function", "gen", "bow_goal.mcfunction"),
         HEADER + f"scoreboard players set #bow_goal sm.calc {len(mobs)}\n",
     )
+    # Lo que le falta a un jugador (StatsCraft: link/missing). Los nombres salen en el idioma de quien mira.
+    write(
+        os.path.join(base, "function", "gen", "bow_missing.mcfunction"),
+        HEADER + "# Interno: {id}. Mobs que le falta matar con arco al jugador -> tmp lx\n"
+        + "".join(f'$execute unless data storage {NS}:bow p$(id)."{m}" run data modify storage {NS}:tmp lx append value '
+                  f'{{translate:"entity.minecraft.{m}"}}\n' for m in mobs),
+    )
 
 
 # --- Hito 11: posición exacta del debris colocado
@@ -1207,6 +1214,23 @@ unattributed_fireball wind_charge wither wither_skull
 """.split()
 # El hambre solo mata en Difícil (en Normal deja medio corazón): fuera de Difícil no se pide
 DEATH_HARD = "starve"
+# Nombres para la lista de lo que falta en StatsCraft
+DEATH_NAMES = {
+    "arrow": "Flecha", "bad_respawn_point": "Cama en el Nether o el End", "cactus": "Cactus", "campfire": "Fogata",
+    "cramming": "Aplastado por entidades", "drown": "Ahogado", "ender_pearl": "Perla de ender",
+    "explosion": "Explosión ajena", "fall": "Caída", "falling_anvil": "Yunque", "falling_stalactite": "Estalactita",
+    "fireball": "Bola de fuego de un mob", "fireworks": "Cohete", "fly_into_wall": "Chocar con élitros",
+    "freeze": "Congelado", "hot_floor": "Bloque de magma", "in_fire": "Fuego", "in_wall": "Asfixia en un bloque",
+    "indirect_magic": "Magia de un mob o poción", "lava": "Lava", "lightning_bolt": "Rayo",
+    "magic": "Flecha de daño de dispensador", "mob_attack": "Golpe de un mob", "mob_attack_no_aggro": "Embestida de cabra",
+    "mob_projectile": "Bala de shulker", "on_fire": "Quemado", "out_of_world": "Vacío",
+    "player_explosion": "Explosión propia", "sonic_boom": "Grito del Warden", "spear": "Lanza",
+    "spit": "Escupitajo de llama", "stalagmite": "Estalagmita", "starve": "Hambre", "sting": "Abeja",
+    "sulfur_cube_hot": "Cubo de azufre caliente", "sweet_berry_bush": "Bayas dulces", "thorns": "Espinas",
+    "thrown": "Bola de hielo", "trident": "Tridente", "unattributed_fireball": "Bola de fuego de dispensador",
+    "wind_charge": "Carga de viento", "wither": "Efecto Wither", "wither_skull": "Calavera del Wither",
+}
+assert sorted(DEATH_NAMES) == sorted(DEATHS), "DEATH_NAMES y DEATHS no tienen las mismas formas"
 # Del golpe que mata: time_since_death vuelve a 0 al morir, y vivo vale 1 o más
 DEAD = {
     "type": "minecraft:entity_properties",
@@ -1251,6 +1275,14 @@ def generate_death():
         HEADER + f"# Formas de morir sin contar el hambre ({DEATH_HARD}, solo en Difícil), y con ella\n"
         + f"scoreboard players set #death_goal sm.calc {len(DEATHS) - 1}\n"
         + f"scoreboard players set #death_total sm.calc {len(DEATHS)}\n",
+    )
+    # Lo que le falta a un jugador (StatsCraft: link/missing). El hambre, solo si el server está en Difícil.
+    write(
+        os.path.join(base, "function", "gen", "death_missing.mcfunction"),
+        HEADER + "# Interno: {id}. Formas de morir que le faltan al jugador -> tmp lx\n"
+        + f"execute store result score #diff sm.calc run difficulty\n"
+        + "".join(f"$execute {'if score #diff sm.calc matches 3 ' if k == DEATH_HARD else ''}unless data storage {NS}:deaths p$(id).{k} "
+                  f"run data modify storage {NS}:tmp lx append value {snbt({'text': DEATH_NAMES[k]})}\n" for k in DEATHS),
     )
     print(f"muertes: {len(DEATHS)} formas")
 
@@ -1541,6 +1573,10 @@ def part(n, s="", k="", f="n", g=0, fn="get"):
     return {"n": n, "s": s, "k": k, "fn": fn, "f": f, "g": g}
 
 
+# Partes con lista de lo que falta (miss) que se ve aunque nadie haya completado el hito, y entera (sin el tope de 30)
+ALWAYS = {"always": 1, "max": 100}
+
+
 def stats_list():
     """Un hito por entrada. El orden no importa: el número sale de milestone/registry."""
     deep = [part(name, "deep", "." + b, g=goal) for b, goal, name, _ in DEEP]
@@ -1552,9 +1588,9 @@ def stats_list():
         ("stone_1m", "Minar piedra (stone)", B, "block/stone", [part("Piedra (stone)", "stone", ".valid", g=1000000)]),
         ("vault_open", "Abrir bóvedas de las cámaras de pruebas", B, "block/vault_front_on",
          [part("Bóvedas normales", "vaults", ".n", g=100), part("Bóvedas ominosas", "vaults", ".o", g=30)]),
-        ("bow_all", "Matar con arco a cada tipo de mob", I, "item/arrow", [part("Tipos de mob", "bow", "")]),
+        ("bow_all", "Matar con arco a cada tipo de mob", I, "item/arrow", [part("Tipos de mob", "bow", "") | {"miss": "bow_missing"} | ALWAYS]),
         ("death_all", "Morir de cada forma posible en survival", I, "item/bone",
-         [part("Formas de morir", fn="death_all", g=len(DEATHS))]),
+         [part("Formas de morir", fn="death_all", g=len(DEATHS)) | {"miss": "death_missing"} | ALWAYS]),
         ("loot_500", "Abrir cofres de botín de estructuras que nadie había abierto", I, "item/chest_minecart",
          [part("Cofres de botín", "loot", ".valid", g=LOOT_GOAL)]),
         ("debris_beacon","Minar ancient debris", B, "block/ancient_debris_side", [part("Ancient debris", "debris", ".valid", g=5904)]),
